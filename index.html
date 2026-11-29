@@ -297,6 +297,38 @@
       #roomReplyInput { width: 100%; border: 1.5px solid var(--line); border-radius: 13px; background: var(--panel-2); color: var(--ink); font-family: inherit; font-size: 15.5px; line-height: 1.6; padding: 11px 13px; resize: vertical; min-height: 74px; }
       .detail .enter-room { margin-top: 9px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--navy); color: #fff; border: 0; font-weight: 700; font-size: 15px; padding: 11px 14px; border-radius: 12px; min-height: 44px; }
       .detail .enter-room:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      /* ---------- Speech bubbles over people in the 3D scene ---------- */
+      .speech {
+        position: absolute; transform: translate(-50%, -100%); z-index: 4;
+        background: #fffdf7; color: #2c2115; border: 1.5px solid var(--gold);
+        border-radius: 14px; padding: 8px 12px; font-size: 14px; font-weight: 700; line-height: 1.5;
+        max-width: 220px; text-align: center; box-shadow: 0 8px 20px rgba(70, 45, 10, .28);
+        pointer-events: none; white-space: normal;
+      }
+      .speech::after {
+        content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px;
+        background: inherit; border-inline-end: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold);
+        transform: translateX(-50%) rotate(45deg);
+      }
+      .speech.angry { border-color: #dc2626; background: #fef2f2; }
+      .speech.angry::after { border-inline-end-color: #dc2626; border-bottom-color: #dc2626; }
+      #makePeaceBtn[hidden] { display: none; }
+      /* ---------- Finance panel ---------- */
+      .fin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+      .fin-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
+      .fin-card span { display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
+      .fin-card b { display: block; font-size: 23px; margin-top: 5px; font-variant-numeric: tabular-nums; }
+      .fin-card.balance { border-color: var(--gold); background: linear-gradient(180deg, var(--panel), var(--gold-soft)); }
+      .fin-card .sub2 { margin-top: 5px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+      .sal-row { display: flex; align-items: center; gap: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; margin-bottom: 8px; font-size: 14.5px; }
+      .sal-row .who2 { font-weight: 700; }
+      .sal-row .amt { margin-inline-start: auto; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .sal-state { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+      .sal-state.wait { background: #fef3c7; color: #92400e; }
+      .sal-state.due { background: #fee2e2; color: #991b1b; }
+      .sal-state.ok { background: #dcfce7; color: #166534; }
+      .ledger-list { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; }
+      .ledger-list .li { background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; }
       footer.foot { margin-top: 30px; color: var(--muted); font-size: 13px; text-align: center; }
       #err {
         display: none; position: absolute; inset: auto 12px 12px 12px; z-index: 20;
@@ -394,6 +426,7 @@
               <button type="button" class="btn-navy" id="callBtn">📞 اتصال بالموظف</button>
             </div>
             <div class="msg-hint" id="msgHint" role="alert"></div>
+            <button type="button" class="btn-navy" id="makePeaceBtn" hidden style="width:100%;margin-top:10px;background:#16a34a">🕊️ صلّح بينهم — إنهاء الفتنة والمشاجرة</button>
             <div class="call-panel" id="callPanel" hidden>
               <div class="call-top">
                 <div class="call-ava" id="callAva">ع</div>
@@ -413,6 +446,34 @@
             <div class="comm-feed" id="commFeed">
               <div class="feed-empty" id="feedEmpty">ما في رسائل بعد.<br />اكتب أول تعليمات على اليمين وأرسلها — بيرد عليك الموظف هنا ويأكد إنه استلمها.</div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-label="مالية الشركة">
+        <h2>💰 مالية الشركة</h2>
+        <p class="lead">محاكاة مالية للضحك بالريال العماني (ر.ع.): كل دورة شهرية (٣ دقائق تمثل شهراً، أو اضغط «نهاية الشهر») تدخل إيرادات وتُخصم مصاريف التشغيل، ويبدأ الموظفون يسألون عن رواتبهم في المشهد وفي السجل — وانت اصرفها لهم بزر «صرف الرواتب» وشوف فرحتهم.</p>
+        <div class="fin-grid">
+          <div class="fin-card balance"><span>🏦 رصيد الشركة الآن</span><b id="finBalance">—</b><div class="sub2" id="finMonthLine">—</div></div>
+          <div class="fin-card"><span>📈 إيرادات الشهر</span><b id="finRevenue">—</b><div class="sub2">خدمات ومشاريع الشركة</div></div>
+          <div class="fin-card"><span>💸 رواتب الشهر (المجموع)</span><b id="finSalTotal">—</b><div class="sub2">لكل الموظفين الخمسة</div></div>
+          <div class="fin-card"><span>🧾 مصاريف التشغيل الشهرية</span><b id="finExpTotal">—</b><div class="sub2">تُخصم تلقائياً نهاية كل شهر</div></div>
+        </div>
+        <div class="comm">
+          <div class="comm-box">
+            <div class="comm-label">رواتب الموظفين الشهرية</div>
+            <div id="finSalaryRows"></div>
+            <div class="comm-actions">
+              <button type="button" class="btn-gold" id="finPayBtn">💰 صرف الرواتب</button>
+              <button type="button" class="btn-navy" id="finMonthBtn">⏭️ نهاية الشهر</button>
+            </div>
+            <div class="msg-hint" id="finHint" role="alert"></div>
+          </div>
+          <div class="comm-box">
+            <div class="comm-label">مصاريف التشغيل الشهرية</div>
+            <div id="finExpRows"></div>
+            <div class="comm-label" style="margin-top:14px">سجل الحركات المالية</div>
+            <div class="ledger-list" id="finLedger"></div>
           </div>
         </div>
       </section>
@@ -482,7 +543,9 @@
         working: { label: "يعمل الآن", color: "#22c55e" },
         meeting: { label: "في اجتماع", color: "#f59e0b" },
         break:   { label: "في استراحة", color: "#3b82f6" },
-        away:    { label: "غير متاح", color: "#ef4444" }
+        away:    { label: "غير متاح", color: "#ef4444" },
+        angry:   { label: "زعلان / متضارب", color: "#dc2626" },
+        paid:    { label: "استلم الراتب 🎉", color: "#16a34a" }
       };
       var EMPLOYEES = [
         { id: "ahmed",   name: "أحمد النعيمي", short: "أحمد", role: "المدير التنفيذي", room: "مكتب المدير التنفيذي",
@@ -1385,6 +1448,7 @@
           if (ok) {
             addBubble("me", "أنت (المدير) ← " + (recipientId === "all" ? "كل الفريق" : names) + (inCall ? " · أثناء المكالمة 📞" : ""), text);
             queueDelivery(list);
+            handleSpecialInstructions(list, text);
             list.forEach(function (emp) {
               if (emp.status === "away" || emp.status === "break") setStatus(emp, "working");
               select(emp, false);
@@ -1400,6 +1464,7 @@
       function localSendInstruction(text, list, names, inCall) {
         addBubble("me", "أنت (المدير) ← " + (recipientId === "all" ? "كل الفريق" : names) + (inCall ? " · أثناء المكالمة 📞" : ""), text);
         queueDelivery(list);
+        handleSpecialInstructions(list, text);
         list.forEach(function (emp) { if (window.__roomDeliver) window.__roomDeliver(emp, text); });
         list.forEach(function (emp) {
           if (emp.status === "away" || emp.status === "break") setStatus(emp, "working");
@@ -1821,6 +1886,7 @@
         var emp = CAFE_WORKERS[cafeRotation % CAFE_WORKERS.length];
         var seat = CAFE_SEATS[cafeRotation % CAFE_SEATS.length];
         cafeRotation++;
+        if (quarrel && (quarrel.a === emp || quarrel.b === emp)) { cafeCountdown = 5; return; }
         var doorZ = (emp.id === "ibrahim" || emp.id === "khashae") ? 0.0 : -3.6;
         cafeTrip = {
           emp: emp, seat: seat, phase: "walk", seg: 0, sitTimer: 0,
@@ -1942,7 +2008,7 @@
       }
       function updateMessenger(dt, t) {
         if (!nashaEmp) return;
-        if (!deliveryTrip) { if (deliveryQueue.length) startDelivery(); return; }
+        if (!deliveryTrip) { if (deliveryQueue.length && !greetTrip && !(quarrel && quarrel.nashaOut)) startDelivery(); return; }
         var trip = deliveryTrip, target = trip.target;
         if (trip.phase === "go") {
           if (moveAlong(trip, dt, t)) {
@@ -1971,6 +2037,371 @@
       }
       setTimeout(function () { nashaGossip(); }, 20000);
       setInterval(function () { nashaGossip(); }, 60000);
+
+      /* ---------- فقاعات الكلام فوق رؤوس الموظفين داخل المشهد ---------- */
+      var speechBubbles = [];
+      var speechV = new THREE.Vector3();
+      function showBubble(emp, text, ms, cls) {
+        if (!emp || !emp._person) return;
+        hideBubble(emp);
+        var el = document.createElement("div");
+        el.className = "speech" + (cls ? " " + cls : "");
+        el.textContent = text;
+        labelsLayer.appendChild(el);
+        speechBubbles.push({ emp: emp, el: el, until: Date.now() + (ms || 3600) });
+      }
+      function hideBubble(emp) {
+        for (var i = speechBubbles.length - 1; i >= 0; i--) {
+          if (speechBubbles[i].emp === emp) { speechBubbles[i].el.remove(); speechBubbles.splice(i, 1); }
+        }
+      }
+      function updateBubbles() {
+        var w = stage.clientWidth, h = stage.clientHeight, now = Date.now();
+        for (var i = speechBubbles.length - 1; i >= 0; i--) {
+          var b = speechBubbles[i];
+          if (now > b.until) { b.el.remove(); speechBubbles.splice(i, 1); continue; }
+          speechV.setFromMatrixPosition(b.emp._anchor.matrixWorld);
+          speechV.project(camera);
+          if (speechV.z > 1 || speechV.z < -1) { b.el.style.display = "none"; continue; }
+          b.el.style.display = "block";
+          var px = (speechV.x * 0.5 + 0.5) * w;
+          var py = (-speechV.y * 0.5 + 0.5) * h;
+          b.el.style.left = Math.max(80, Math.min(w - 80, px)) + "px";
+          b.el.style.top = Math.max(70, py - 26) + "px";
+        }
+      }
+
+      /* ---------- ناشع يمشي لين مكتب المدير ويسلّم عليه بنفسه ---------- */
+      var bossEmp = empById("ahmed");
+      var greetTrip = null;
+      var greetPending = false;
+      function queueGreet() { greetPending = true; }
+      function startGreet() {
+        var p = nashaEmp._person.position;
+        var c = bossEmp._person.position;
+        var dest = { x: Math.max(-4.5, Math.min(4.5, c.x + 0.4)), z: Math.min(9.5, c.z + 2.1) };
+        greetTrip = { emp: nashaEmp, phase: "go", seg: 0, wait: 0,
+          path: [ { x: p.x, z: p.z }, { x: p.x, z: 0.8 }, { x: dest.x, z: dest.z } ] };
+        setCafeText("🏃‍♂️ ناشع انطلق يمشي لين مكتب المدير التنفيذي — رايح يسلّم على المدير بنفسه، مو بس يرد بالكلام!");
+      }
+      function updateGreetTrip(dt, t) {
+        if (!nashaEmp || !bossEmp) return;
+        if (!greetTrip) {
+          if (greetPending && !deliveryTrip && !(quarrel && quarrel.nashaOut)) { greetPending = false; startGreet(); }
+          return;
+        }
+        var trip = greetTrip;
+        if (trip.phase === "go") {
+          if (moveAlong(trip, dt, t)) {
+            trip.phase = "greet"; trip.wait = 3.4;
+            var c = bossEmp._person.position, p = nashaEmp._person.position;
+            nashaEmp._person.rotation.y = Math.atan2(c.x - p.x, c.z - p.z);
+            showBubble(nashaEmp, "السلام عليكم يا مدير 👋 أنا ناشع — جيت أسلّم عليك بنفسي!", 3600);
+            showBubble(bossEmp, "وعليكم السلام يا ناشع 😄 حياك الله", 3200);
+            addBubble("them", "ناشع — عند مكتب المدير", "السلام عليكم يا مدير 👋 نفّذت تعليمك ومشيت بنفسي لين مكتبك وسلّمت عليك وجهاً لوجه — مو بس رد في السجل!");
+            setCafeText("👋 ناشع وصل عند المدير التنفيذي وسلّم عليه وجهاً لوجه — راجع لغرفة المراسلات الحين.");
+          }
+        } else if (trip.phase === "greet") {
+          if (!reduceMotion) nashaEmp._arms[1].rotation.x = -1.35 + Math.sin(t * 5) * 0.2;
+          trip.wait -= dt;
+          if (trip.wait <= 0) { trip.phase = "back"; trip.seg = 0; trip.path = trip.path.slice().reverse(); }
+        } else if (trip.phase === "back") {
+          if (moveAlong(trip, dt, t)) {
+            nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
+            nashaEmp._person.rotation.y = 0;
+            followPerson(nashaEmp);
+            greetTrip = null;
+            setCafeText("🏃‍♂️ رجع ناشع لغرفة المراسلات بعد ما سلّم على المدير — جاهز يوصل رسائلك الجاية ويسوي فتنته الخفيفة 😄");
+          }
+        }
+      }
+      function handleSpecialInstructions(list, text) {
+        var toNasha = false;
+        list.forEach(function (e) { if (e.id === "nasha") toNasha = true; });
+        if (toNasha && /(سلّم|سلم|سلام|المدير)/.test(text)) queueGreet();
+        if (quarrel && /(صلّح|صلح|اهدوا|اهدأ|الفتنة|فتنة)/.test(text)) endQuarrel(true);
+      }
+
+      /* ---------- فتنة ناشع: مشاجرات كلامية مرحة بين الموظفين (للضحك فقط — كلام وفقاعات، بدون أي عنف) ---------- */
+      var quarrel = null;
+      var quarrelCountdown = 40;
+      var FITNA_CLAIMS = [
+        "إن {o} يقول إنك أبطأ واحد في الشركة",
+        "إن {o} يقول قهوته ألذ من قهوتك بمراحل",
+        "إن {o} يقول إنه يشتغل أكثر منك وانت رايق",
+        "إن {o} يقول شغله أحلى من شغلك بمراحل",
+        "إن {o} يقول المدير يحبّه أكثر منك"
+      ];
+      var ARGUE_A = ["أنا؟! أنا قلت هالكلام؟ 😤", "مين نقل لك؟ أكيد ناشع! 😠", "أنا ما قلت شي… بس الحين زعلت! 😤", "تعال واجهني بالكلام وجه لوجه! 😤"];
+      var ARGUE_B = ["إي نعم، وصلني الكلام كله! 😠", "ناشع قال لي بنفسه! 👀", "لا تنكر الحين! 😤", "سمعت وخلاص — أنا زعلان! 😠"];
+      var peaceBtn = document.getElementById("makePeaceBtn");
+      if (peaceBtn) peaceBtn.addEventListener("click", function () { endQuarrel(true); });
+      function doorZFor(emp) { return (emp.id === "ibrahim" || emp.id === "khashae") ? 0.0 : -3.6; }
+      function empTripTo(emp, dest) {
+        var p = emp._person.position;
+        return { emp: emp, seg: 0, path: [ { x: p.x, z: p.z }, { x: emp.pos.x, z: doorZFor(emp) }, { x: dest.x, z: dest.z } ] };
+      }
+      function empTripHome(emp) {
+        var p = emp._person.position;
+        return { emp: emp, seg: 0, path: [ { x: p.x, z: p.z }, { x: emp.pos.x, z: doorZFor(emp) }, { x: emp.pos.x, z: emp.pos.z } ] };
+      }
+      function startQuarrel() {
+        var pool = CAFE_WORKERS.filter(function (e) { return !(cafeTrip && cafeTrip.emp === e); });
+        if (pool.length < 2 || !nashaEmp) { quarrelCountdown = 12; return; }
+        var a = pool[Math.floor(Math.random() * pool.length)];
+        var rest = pool.filter(function (e) { return e !== a; });
+        var b = rest[Math.floor(Math.random() * rest.length)];
+        var claim = FITNA_CLAIMS[Math.floor(Math.random() * FITNA_CLAIMS.length)];
+        quarrel = { a: a, b: b, claim: claim, phase: "whisperA", wait: 0, nashaOut: true,
+          prevA: a.status, prevB: b.status, lineTimer: 0, lineIdx: 0, argueTimer: 0, nTrip: null, aTrip: null, bTrip: null };
+        var p = nashaEmp._person.position;
+        quarrel.nTrip = { emp: nashaEmp, seg: 0, path: [ { x: p.x, z: p.z }, { x: a.pos.x, z: 0.4 }, { x: a.pos.x, z: a.pos.z + 2.1 } ] };
+        addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "🏃‍♂️ ناشع تحرّك بهمسة جديدة… رايح عند " + a.short + " و" + b.short + " — شكلها بتولع فتنة كلامية خفيفة للضحك 😏");
+        setCafeText("😏 ناشع يحرّك فتنة خفيفة بين " + a.short + " و" + b.short + " — مشاجرة كلامية مرحة للضحك بس، وانت يا مدير تقدر تصلّح بينهم بأي وقت.");
+      }
+      function endQuarrel(byManager) {
+        if (!quarrel) return;
+        if (quarrel.phase !== "gather" && quarrel.phase !== "argue") return;
+        var a = quarrel.a, b = quarrel.b;
+        quarrel.phase = "reconcile";
+        if (peaceBtn) peaceBtn.hidden = true;
+        setStatus(a, quarrel.prevA === "angry" ? "working" : quarrel.prevA);
+        setStatus(b, quarrel.prevB === "angry" ? "working" : quarrel.prevB);
+        showBubble(a, "خلاص… سامحتك 🤝", 2800);
+        showBubble(b, "وأنا بعد سامحتك 😄 الصلح خير!", 2800);
+        if (byManager) {
+          addBubble("them", "🕊️ المدير صلّح بينهم", "تدخّلت يا مدير وصلّحت بين " + a.short + " و" + b.short + " — تصالحوا ورجع الهدوء للشركة، وناشع يضحك من بعيد 😄");
+          setCafeText("🕊️ صلّحت بين " + a.short + " و" + b.short + " يا مدير — تصالحوا وراجعين لمكاتبهم.");
+        } else {
+          addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "🤝 " + a.short + " و" + b.short + " تصالحوا من نفسهم بعد ما ضحكوا على الفتنة — ورجعوا حبايب، وناشع يدوّر فتنة جديدة 👀");
+          setCafeText("🤝 تصالح " + a.short + " و" + b.short + " — انتهت المشاجرة الكلامية ورجع الهدوء للمكتب.");
+        }
+        quarrel.aTrip = empTripHome(a);
+        quarrel.bTrip = empTripHome(b);
+      }
+      function updateQuarrel(dt, t) {
+        if (!quarrel) {
+          quarrelCountdown -= dt;
+          if (quarrelCountdown <= 0 && !deliveryTrip && !greetTrip) startQuarrel();
+          return;
+        }
+        var q = quarrel, a = q.a, b = q.b;
+        if (q.phase === "whisperA" || q.phase === "whisperB") {
+          if (q.wait > 0) {
+            q.wait -= dt;
+            if (q.wait <= 0) {
+              if (q.phase === "whisperA") {
+                q.phase = "whisperB";
+                var p1 = nashaEmp._person.position;
+                q.nTrip = { emp: nashaEmp, seg: 0, path: [ { x: p1.x, z: p1.z }, { x: b.pos.x, z: 0.4 }, { x: b.pos.x, z: b.pos.z + 2.1 } ] };
+              } else {
+                q.phase = "gather";
+                var p2 = nashaEmp._person.position;
+                q.nTrip = { emp: nashaEmp, seg: 0, path: [ { x: p2.x, z: p2.z }, { x: p2.x, z: 0.4 }, { x: nashaEmp.pos.x, z: nashaEmp.pos.z } ] };
+                q.aTrip = empTripTo(a, { x: -1.15, z: 3.6 });
+                q.bTrip = empTripTo(b, { x: 1.15, z: 3.6 });
+                setCafeText("😤 " + a.short + " و" + b.short + " تحرّكوا لبعضهم في وسط المكتب — المشاجرة الكلامية بدت!");
+              }
+            }
+            return;
+          }
+          if (moveAlong(q.nTrip, dt, t)) {
+            var target = q.phase === "whisperA" ? a : b;
+            var other = q.phase === "whisperA" ? b : a;
+            nashaEmp._person.rotation.y = Math.atan2(target.pos.x - nashaEmp._person.position.x, target.pos.z - nashaEmp._person.position.z);
+            var whisper = "🤫 سمعت " + q.claim.split("{o}").join(other.short) + "…";
+            showBubble(nashaEmp, whisper, 3200);
+            showBubble(target, "شو؟! قال عني كذا؟ 😤", 2600, "angry");
+            addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "🤫 ناشع همس لـ" + target.short + ": «" + q.claim.split("{o}").join(other.short) + "» — و" + target.short + " بدأ يغلي 😤");
+            q.wait = 2.0;
+          }
+        } else if (q.phase === "gather") {
+          if (q.nTrip && moveAlong(q.nTrip, dt, t)) {
+            nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
+            nashaEmp._person.rotation.y = 0;
+            followPerson(nashaEmp);
+            q.nTrip = null; q.nashaOut = false;
+          }
+          var aDone = q.aTrip ? moveAlong(q.aTrip, dt, t) : true;
+          var bDone = q.bTrip ? moveAlong(q.bTrip, dt, t) : true;
+          if (aDone && bDone) {
+            q.phase = "argue"; q.argueTimer = 17; q.lineTimer = 0; q.lineIdx = 0;
+            setStatus(a, "angry"); setStatus(b, "angry");
+            if (peaceBtn) peaceBtn.hidden = false;
+            addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "💥 بدأت المشاجرة الكلامية بين " + a.short + " و" + b.short + " في وسط المكتب! حالتهما صارت «زعلان / متضارب» — اضغط «صلّح بينهم» يا مدير أو خلّهم يتصالحون من نفسهم.");
+            setCafeText("💥 مشاجرة كلامية مرحة بين " + a.short + " و" + b.short + " — فقاعات غضب وحالة «متضارب»، وزر «صلّح بينهم» جاهز عندك يا مدير.");
+          }
+        } else if (q.phase === "argue") {
+          if (q.nTrip) {
+            if (moveAlong(q.nTrip, dt, t)) {
+              nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
+              nashaEmp._person.rotation.y = 0;
+              followPerson(nashaEmp);
+              q.nTrip = null; q.nashaOut = false;
+            }
+          }
+          var pa = a._person.position, pb = b._person.position;
+          a._person.rotation.y = Math.atan2(pb.x - pa.x, pb.z - pa.z);
+          b._person.rotation.y = Math.atan2(pa.x - pb.x, pa.z - pb.z);
+          if (!reduceMotion) {
+            a._arms[0].rotation.x = -0.9 + Math.sin(t * 10) * 0.45;
+            a._arms[1].rotation.x = -0.9 + Math.cos(t * 10) * 0.45;
+            b._arms[0].rotation.x = -0.9 + Math.cos(t * 10 + 1) * 0.45;
+            b._arms[1].rotation.x = -0.9 + Math.sin(t * 10 + 1) * 0.45;
+            a._head.rotation.y = Math.sin(t * 7) * 0.14;
+            b._head.rotation.y = Math.cos(t * 7) * 0.14;
+          }
+          q.lineTimer -= dt;
+          if (q.lineTimer <= 0) {
+            q.lineTimer = 2.4;
+            if (q.lineIdx % 2 === 0) showBubble(a, ARGUE_A[(q.lineIdx / 2) % ARGUE_A.length], 2300, "angry");
+            else showBubble(b, ARGUE_B[Math.floor(q.lineIdx / 2) % ARGUE_B.length], 2300, "angry");
+            q.lineIdx++;
+          }
+          q.argueTimer -= dt;
+          if (q.argueTimer <= 0) endQuarrel(false);
+        } else if (q.phase === "reconcile") {
+          if (q.nTrip) {
+            if (moveAlong(q.nTrip, dt, t)) {
+              nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
+              nashaEmp._person.rotation.y = 0;
+              followPerson(nashaEmp);
+              q.nTrip = null; q.nashaOut = false;
+            }
+          }
+          var aHome = q.aTrip ? moveAlong(q.aTrip, dt, t) : true;
+          var bHome = q.bTrip ? moveAlong(q.bTrip, dt, t) : true;
+          if (aHome && bHome) {
+            [a, b].forEach(function (e) {
+              e._person.position.set(e.pos.x, e._baseY, e.pos.z);
+              e._person.rotation.y = 0;
+              followPerson(e);
+            });
+            quarrel = null;
+            quarrelCountdown = 55 + Math.random() * 35;
+          }
+        }
+      }
+
+      /* ---------- مالية الشركة: رصيد ورواتب ومصاريف تشغيل (محاكاة للضحك بالريال العماني) ---------- */
+      var SALARIES = { mansour: 450, ghaboush: 420, ibrahim: 480, khashae: 520, nasha: 380 };
+      var EXPENSES = [
+        { name: "كهرباء وماء", amount: 130 },
+        { name: "قهوة ومستلزمات المقهى", amount: 55 },
+        { name: "إنترنت واتصالات", amount: 70 },
+        { name: "صيانة وتنظيف المكاتب", amount: 40 }
+      ];
+      var MONTH_REVENUE = 3400;
+      var MONTH_LEN = 180;
+      var fin = { balance: 12000, month: 1, timer: MONTH_LEN, due: false, paid: false, nagTimer: 6, nagIdx: 0, lastSec: -1 };
+      var finLedger = [];
+      var NAG_LINES = ["وين الراتب؟ 💸", "متى الراتب يا مدير؟ 👀", "الراتب تأخر يا مدير… 🥺", "ننتظر الراتب يا مدير 🙏", "يا مدير، الراتب؟ 💸"];
+      var PAID_LINES = ["وصل الراتب 🎉 يعطيك العافية يا مدير!", "استلمت الراتب 💰 شكراً يا مدير!", "الراتب وصل! 🎉 أخيراً!", "تم الراتب ✅ فرحة كبيرة!"];
+      function fmtOMR(n) { return n.toLocaleString("en-US") + " ر.ع."; }
+      function totalSalaries() { return ROOM_WORKERS.reduce(function (s, e) { return s + (SALARIES[e.id] || 0); }, 0); }
+      function totalExpenses() { return EXPENSES.reduce(function (s, e) { return s + e.amount; }, 0); }
+      function renderLedger() {
+        var el = document.getElementById("finLedger");
+        if (!el) return;
+        el.innerHTML = "";
+        if (!finLedger.length) {
+          var d = document.createElement("div"); d.className = "li"; d.textContent = "ما في حركات مالية بعد.";
+          el.appendChild(d); return;
+        }
+        finLedger.forEach(function (txt) {
+          var d = document.createElement("div"); d.className = "li"; d.textContent = txt;
+          el.appendChild(d);
+        });
+      }
+      function pushLedger(txt) { finLedger.unshift(txt); if (finLedger.length > 8) finLedger.pop(); renderLedger(); }
+      function renderFinance() {
+        var bal = document.getElementById("finBalance"); if (bal) bal.textContent = fmtOMR(fin.balance);
+        var rev = document.getElementById("finRevenue"); if (rev) rev.textContent = "+ " + fmtOMR(MONTH_REVENUE);
+        var st = document.getElementById("finSalTotal"); if (st) st.textContent = fmtOMR(totalSalaries());
+        var et = document.getElementById("finExpTotal"); if (et) et.textContent = fmtOMR(totalExpenses());
+        var rows = document.getElementById("finSalaryRows");
+        if (rows) {
+          rows.innerHTML = "";
+          ROOM_WORKERS.forEach(function (e) {
+            var r = document.createElement("div"); r.className = "sal-row";
+            var w = document.createElement("span"); w.className = "who2"; w.textContent = e.short + " · " + e.room;
+            var amt = document.createElement("span"); amt.className = "amt"; amt.textContent = fmtOMR(SALARIES[e.id] || 0);
+            var s = document.createElement("span");
+            if (fin.paid) { s.className = "sal-state ok"; s.textContent = "تم الصرف ✓"; }
+            else if (fin.due) { s.className = "sal-state due"; s.textContent = "بانتظار الصرف ⏳"; }
+            else { s.className = "sal-state wait"; s.textContent = "يستحق نهاية الشهر"; }
+            r.appendChild(w); r.appendChild(amt); r.appendChild(s);
+            rows.appendChild(r);
+          });
+        }
+        var expRows = document.getElementById("finExpRows");
+        if (expRows) {
+          expRows.innerHTML = "";
+          EXPENSES.forEach(function (x) {
+            var r = document.createElement("div"); r.className = "sal-row";
+            var w = document.createElement("span"); w.className = "who2"; w.textContent = "🧾 " + x.name;
+            var amt = document.createElement("span"); amt.className = "amt"; amt.textContent = "− " + fmtOMR(x.amount);
+            r.appendChild(w); r.appendChild(amt);
+            expRows.appendChild(r);
+          });
+        }
+      }
+      function monthEnd() {
+        var ended = fin.month;
+        fin.month++;
+        fin.balance += MONTH_REVENUE;
+        fin.balance -= totalExpenses();
+        fin.timer = MONTH_LEN; fin.due = true; fin.paid = false; fin.nagTimer = 4; fin.lastSec = -1;
+        ROOM_WORKERS.forEach(function (e) { if (e.status === "paid") setStatus(e, "working"); });
+        pushLedger("📅 انتهى شهر " + ended + ": دخلت إيرادات " + fmtOMR(MONTH_REVENUE) + " وخُصمت مصاريف تشغيل " + fmtOMR(totalExpenses()) + " — الرصيد " + fmtOMR(fin.balance) + " والرواتب مستحقة.");
+        addBubble("them", "📅 نهاية الشهر — الموظفون يطالبون بالرواتب", "انتهى شهر " + ended + ": دخلت إيرادات " + fmtOMR(MONTH_REVENUE) + " وخُصمت مصاريف التشغيل (" + fmtOMR(totalExpenses()) + "). الموظفون بدأوا يسألون «وين الراتب؟» — اصرفها من لوحة «مالية الشركة» يا مدير.");
+        setCafeText("📅 نهاية الشهر " + ended + "! الموظفون يسألون عن رواتبهم في المشهد والسجل — اصرفها بزر «صرف الرواتب» في لوحة المالية.");
+        renderFinance();
+      }
+      function paySalaries() {
+        var hint = document.getElementById("finHint");
+        if (fin.paid) { if (hint) hint.textContent = "رواتب هذا الشهر انصرفت خلاص ✓ — انتظر نهاية الشهر الجاي."; return; }
+        if (!fin.due) { if (hint) hint.textContent = "الرواتب ما استحقت بعد — اضغط «نهاية الشهر» أولاً أو انتظر نهاية الدورة الشهرية."; return; }
+        var total = totalSalaries();
+        if (fin.balance < total) { if (hint) hint.textContent = "الرصيد ما يكفي لصرف الرواتب: معك " + fmtOMR(fin.balance) + " والمطلوب " + fmtOMR(total) + "!"; return; }
+        if (hint) hint.textContent = "";
+        fin.balance -= total; fin.paid = true; fin.due = false;
+        pushLedger("💸 انصرفت رواتب شهر " + (fin.month - 1) + " بمجموع " + fmtOMR(total) + " — الرصيد المتبقي " + fmtOMR(fin.balance) + ".");
+        addBubble("them", "💰 صرف الرواتب", "صرفت رواتب الشهر يا مدير بمجموع " + fmtOMR(total) + " — كل موظف استلم راتبه وحالته صارت «استلم الراتب» 🎉 الرصيد المتبقي: " + fmtOMR(fin.balance) + ".");
+        ROOM_WORKERS.forEach(function (e, i) {
+          setStatus(e, "paid");
+          setTimeout(function () { showBubble(e, PAID_LINES[i % PAID_LINES.length], 4000); }, 400 * i);
+        });
+        setCafeText("🎉 انصرفت الرواتب! الموظفون فرحانين وحالتهم «استلم الراتب» — والرصيد نقص بمقدار الرواتب.");
+        renderFinance();
+      }
+      function updateFinance(dt) {
+        fin.timer -= dt;
+        var sec = Math.max(0, Math.ceil(fin.timer));
+        if (sec !== fin.lastSec) {
+          fin.lastSec = sec;
+          var el = document.getElementById("finMonthLine");
+          if (el) el.textContent = "الشهر الحالي: " + fin.month + " · نهاية الشهر بعد " + Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2) + (fin.due ? " · ⚠️ الرواتب مستحقة الآن!" : "");
+        }
+        if (fin.timer <= 0) monthEnd();
+        if (fin.due && !fin.paid) {
+          fin.nagTimer -= dt;
+          if (fin.nagTimer <= 0) {
+            fin.nagTimer = 15;
+            var e = ROOM_WORKERS[fin.nagIdx % ROOM_WORKERS.length];
+            var line = NAG_LINES[Math.floor(Math.random() * NAG_LINES.length)];
+            showBubble(e, line, 4200, "angry");
+            if (fin.nagIdx % 3 === 0) addBubble("them", e.name + " يسأل عن الراتب", line + " — راتب " + e.short + " (" + fmtOMR(SALARIES[e.id] || 0) + ") لسى ما انصرف يا مدير.");
+            fin.nagIdx++;
+          }
+        }
+      }
+      var finPayBtn = document.getElementById("finPayBtn");
+      if (finPayBtn) finPayBtn.addEventListener("click", paySalaries);
+      var finMonthBtn = document.getElementById("finMonthBtn");
+      if (finMonthBtn) finMonthBtn.addEventListener("click", function () { monthEnd(); });
+      pushLedger("🏢 بداية المحاكاة المالية: رصيد الشركة " + fmtOMR(fin.balance) + " — الرواتب تستحق نهاية كل شهر.");
+      renderFinance();
 
       /* ---------- CEO walking: Ahmed moves the executive director himself ---------- */
       var ceoEmp = empById("ahmed");
@@ -2105,7 +2536,11 @@
           }
           updateCafe(dt, t);
           updateMessenger(dt, t);
+          updateGreetTrip(dt, t);
+          updateQuarrel(dt, t);
+          updateFinance(dt);
           updateCeoWalk(dt, t);
+          updateBubbles();
           applyCam();
           renderer.render(scene, camera);
           updateLabels();
