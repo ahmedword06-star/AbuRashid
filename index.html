@@ -110,37 +110,6 @@
       section.block, .stage { scroll-margin-top: 86px; }
       .comm.single { grid-template-columns: 1fr; }
 
-      /* ---------- Install as app (Add to Home Screen) ---------- */
-      .install-guide {
-        background: var(--panel); border: 2px solid var(--gold); border-radius: 18px;
-        box-shadow: var(--shadow); padding: 16px; margin: 2px 0 14px;
-      }
-      .install-guide .ig-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-      .install-guide .ig-icon { width: 54px; height: 54px; border-radius: 13px; flex: none; box-shadow: 0 4px 12px rgba(30,41,59,.3); }
-      .install-guide h2 { margin: 0; font-size: 20px; line-height: 1.35; }
-      .install-guide .ig-sub { color: var(--muted); font-size: 14.5px; line-height: 1.7; margin: 4px 0 0; }
-      .ig-steps { display: grid; gap: 10px; margin-top: 14px; }
-      @media (min-width: 760px) { .ig-steps { grid-template-columns: repeat(3, 1fr); } }
-      .ig-step { background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; display: flex; gap: 11px; align-items: flex-start; }
-      .ig-num {
-        width: 34px; height: 34px; border-radius: 50%; flex: none;
-        background: var(--gold); color: #fff; font-size: 18px; font-weight: 700;
-        display: flex; align-items: center; justify-content: center;
-      }
-      .ig-step .ig-t { font-size: 15.5px; font-weight: 700; line-height: 1.55; }
-      .ig-step .ig-d { font-size: 13.5px; color: var(--muted); line-height: 1.65; margin-top: 2px; }
-      .ig-step .ig-sym {
-        display: inline-flex; align-items: center; justify-content: center; vertical-align: -6px;
-        width: 30px; height: 30px; border-radius: 8px; background: var(--panel);
-        border: 1.5px solid var(--line); color: #2563eb; margin: 0 2px;
-      }
-      .ig-step .ig-sym svg { width: 19px; height: 19px; }
-      .ig-note { margin-top: 12px; font-size: 14px; line-height: 1.7; background: var(--gold-soft); border-radius: 12px; padding: 10px 13px; font-weight: 600; }
-      .ig-note[hidden] { display: none; }
-      .ig-done { margin-top: 12px; font-size: 15px; line-height: 1.7; background: #dcfce7; color: #166534; border: 1.5px solid #22c55e; border-radius: 12px; padding: 11px 14px; font-weight: 700; }
-      .ig-done[hidden] { display: none; }
-      @media (prefers-color-scheme: dark) { .ig-done { background: #14251a; color: #86efac; } }
-
       /* ---------- Stage ---------- */
       .stage {
         position: relative; border-radius: 22px; overflow: hidden;
@@ -426,45 +395,6 @@
         <button type="button" data-nav="rooms" aria-pressed="false">🚪 غرف الموظفين</button>
         <button type="button" data-nav="accounts" aria-pressed="false">💼 حسابات الشركة</button>
       </nav>
-
-      <section class="install-guide" id="installGuide" data-page="home" aria-label="تثبيت الشركة كبرنامج على الشاشة الرئيسية">
-        <div class="ig-head">
-          <img class="ig-icon" src="data:image/png;base64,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" alt="رمز شركة بو شنب" width="54" height="54" />
-          <div>
-            <h2>📲 تبغى «بو شنب» يصير برنامج برّا، جنب برامجك؟</h2>
-            <p class="ig-sub">سوّ هالخطوات الثلاث مرة وحدة بس من متصفح سفاري — وبعدها بيظهر رمز الشركة على شاشتك الرئيسية، ويفتح ملء الشاشة مثل أي برنامج، بدون شريط سفاري فوق وتحت.</p>
-          </div>
-        </div>
-        <div class="ig-steps" id="igSteps">
-          <div class="ig-step">
-            <span class="ig-num">١</span>
-            <div>
-              <div class="ig-t">اضغط زر المشاركة
-                <span class="ig-sym" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span>
-              </div>
-              <div class="ig-d">تلقاه في الشريط اللي تحت في سفاري (وإذا ما شفته، اضغط شريط العنوان أول وبيطلع لك) — شكله مربع ومنه سهم طالع لفوق.</div>
-            </div>
-          </div>
-          <div class="ig-step">
-            <span class="ig-num">٢</span>
-            <div>
-              <div class="ig-t">اختر «إضافة إلى الشاشة الرئيسية»
-                <span class="ig-sym" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span>
-              </div>
-              <div class="ig-d">بتطلع لك قائمة — مرّرها لتحت شوي وبتشوف الخيار هذا، جنبه علامة زائد داخل مربع. اضغطه.</div>
-            </div>
-          </div>
-          <div class="ig-step">
-            <span class="ig-num">٣</span>
-            <div>
-              <div class="ig-t">اضغط «إضافة» من فوق</div>
-              <div class="ig-d">بيطلع لك اسم «بو شنب» ورمزه — اضغط «إضافة» من الزاوية، وخلاص! ارجع لشاشتك الرئيسية وبتلقى البرنامج هناك.</div>
-            </div>
-          </div>
-        </div>
-        <div class="ig-note" id="igOpenSafari" hidden>⚠️ إذا فاتح الرابط من داخل تطبيق ثاني (مو سفاري)، زر «إضافة إلى الشاشة الرئيسية» ما بيطلع لك — انسخ الرابط، افتح متصفح <b>سفاري</b>، الصق الرابط فيه، وبعدها سوّ الخطوات الثلاث فوق.</div>
-        <div class="ig-done" id="igDone" hidden>✅ تمام يا مدير! أنت الحين فاتح «بو شنب» من الشاشة الرئيسية — يشتغل كبرنامج مستقل برّا، بدون متصفح.</div>
-      </section>
 
       <div class="modebar" data-page="home">
         <div class="seg" role="group" aria-label="وقت اليوم">
@@ -2701,30 +2631,6 @@
         });
         window.__showPage = showPage;
         showPage("home");
-      })();
-    </script>
-    <script>
-      /* ---------- حالة التثبيت كبرنامج من الشاشة الرئيسية ---------- */
-      (function () {
-        "use strict";
-        var steps = document.getElementById("igSteps");
-        var done = document.getElementById("igDone");
-        var safariNote = document.getElementById("igOpenSafari");
-        var standalone = (window.navigator && window.navigator.standalone === true) ||
-          (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
-        if (standalone) {
-          if (steps) steps.hidden = true;
-          if (done) done.hidden = false;
-          return;
-        }
-        // تنبيه يظهر فقط إذا لم يكن المتصفح سفاري الحقيقي (مثلاً فاتح من داخل تطبيق آخر)
-        var ua = navigator.userAgent || "";
-        var isRealSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser/.test(ua) &&
-          !/FBAN|FBAV|Instagram|Line\/|Twitter|Snapchat/.test(ua);
-        var isInAppWebView = /(iPhone|iPad|iPod)/.test(ua) && !/Safari/.test(ua);
-        if (safariNote && (isInAppWebView || !isRealSafari) && /(iPhone|iPad|iPod)/.test(ua)) {
-          safariNote.hidden = false;
-        }
       })();
     </script>
   </body>
