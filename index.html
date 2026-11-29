@@ -77,6 +77,27 @@
       .seg button:focus-visible, .zbtn:focus-visible, .pill:focus-visible, .card:focus-visible, .stbtn:focus-visible, .closebtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .hint { color: var(--muted); font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; }
 
+      /* ---------- Page navigation (buttons open separate pages) ---------- */
+      .pagenav {
+        position: sticky; top: 8px; z-index: 40;
+        display: flex; flex-wrap: wrap; gap: 8px;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+        padding: 8px; box-shadow: var(--shadow); margin: 2px 0 14px;
+      }
+      .pagenav button {
+        flex: 1 1 30%; border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 12px; padding: 10px 10px; min-height: 50px;
+        font-size: 15.5px; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        transition: background .2s, color .2s;
+      }
+      @media (min-width: 900px) { .pagenav button { flex: 1 1 0; } }
+      .pagenav button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+      .pagenav button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      [data-page][hidden] { display: none !important; }
+      section.block, .stage { scroll-margin-top: 86px; }
+      .comm.single { grid-template-columns: 1fr; }
+
       /* ---------- Stage ---------- */
       .stage {
         position: relative; border-radius: 22px; overflow: hidden;
@@ -355,7 +376,15 @@
         </div>
       </header>
 
-      <div class="modebar">
+      <nav class="pagenav" aria-label="صفحات الشركة">
+        <button type="button" data-nav="home" aria-pressed="true">🏢 المكتب والموظفون</button>
+        <button type="button" data-nav="contact" aria-pressed="false">📞 مركز الاتصال</button>
+        <button type="button" data-nav="finance" aria-pressed="false">💰 مالية الشركة</button>
+        <button type="button" data-nav="rooms" aria-pressed="false">🚪 غرف الموظفين</button>
+        <button type="button" data-nav="accounts" aria-pressed="false">💼 حسابات الشركة</button>
+      </nav>
+
+      <div class="modebar" data-page="home">
         <div class="seg" role="group" aria-label="وقت اليوم">
           <button type="button" data-mode="morning" aria-pressed="false">☀️ صبح</button>
           <button type="button" data-mode="sunset" aria-pressed="false">🌇 مغرب</button>
@@ -364,7 +393,7 @@
         <span class="hint">🖱️ اسحب للتدوير حول المكتب دورة كاملة ٣٦٠° — أو اضغط زر ⟳ ليدور حول الشركة بنفسه — واضغط على أي موظف لعرض بطاقته، وبأزرار الاتجاهات أسفل المكتب تمشّي المدير التنفيذي بنفسك في الشركة (أو بأسهم لوحة المفاتيح)</span>
       </div>
 
-      <section class="stage" id="stage" aria-label="المكتب الافتراضي ثلاثي الأبعاد">
+      <section class="stage" id="stage" data-page="home" aria-label="المكتب الافتراضي ثلاثي الأبعاد">
         <div id="labels"></div>
         <div class="zoomctl">
           <button type="button" class="zbtn" id="zin" aria-label="تكبير">+</button>
@@ -408,13 +437,13 @@
         <div id="err" role="alert"></div>
       </section>
 
-      <div class="cafe-bar" id="cafeStatus" role="status"><span class="cdot"></span><span id="cafeStatusText">المقهى والاستراحة جاهزة داخل المكتب — كل فترة يطلع موظف يشرب قهوته ويرتاح شوي، وبعدها يرجع لمكتبه.</span></div>
+      <div class="cafe-bar" id="cafeStatus" data-page="home" role="status"><span class="cdot"></span><span id="cafeStatusText">المقهى والاستراحة جاهزة داخل المكتب — كل فترة يطلع موظف يشرب قهوته ويرتاح شوي، وبعدها يرجع لمكتبه.</span></div>
 
-      <section class="block" aria-label="مركز الاتصال والتعليمات">
+      <section class="block" data-page="contact" hidden aria-label="مركز الاتصال والتعليمات">
         <h2>📞 مركز الاتصال والتعليمات</h2>
-        <p class="lead">هنا مكتبك للتواصل يا مدير: اختر الموظف، اكتب له شو يسوي، وأرسل التعليمات كرسالة — أو اتصل فيه مكالمة داخل المكتب وكلّمه مباشرة. التعليمات تصل للموظفين عبر الخادم المشترك على أجهزتهم، وردودهم وتحديثاتهم توصلك هنا وتنسجل في سجل المحادثات. وناشع المراسل يوصل رسائلك بنفسه بين الغرف داخل المكتب، ويرجع لك بأخبار الشركة وفتنته الخفيفة للضحك.</p>
+        <p class="lead">هنا مكتبك للتواصل يا مدير: اختر الموظف، اكتب له شو يسوي، وأرسل التعليمات كرسالة — أو اتصل فيه مكالمة داخل المكتب وكلّمه مباشرة. التعليمات تصل للموظفين عبر الخادم المشترك على أجهزتهم، وردودهم وتحديثاتهم تنسجل في سجل المحادثات بصفحة المكتب الرئيسية (قسم «المراسلات» تحت المكتب والموظفين). وناشع المراسل يوصل رسائلك بنفسه بين الغرف داخل المكتب، ويرجع لك بأخبار الشركة وفتنته الخفيفة للضحك.</p>
         <div class="server-status" id="serverStatus" role="status">⏳ جارٍ الاتصال بالخادم المشترك…</div>
-        <div class="comm">
+        <div class="comm single">
           <div class="comm-box">
             <div class="comm-label">١ — اختر الموظف</div>
             <div class="emp-picker" id="empPicker" role="group" aria-label="اختيار الموظف"></div>
@@ -441,16 +470,21 @@
               <button type="button" class="end-call" id="endCallBtn">📴 إنهاء المكالمة</button>
             </div>
           </div>
-          <div class="comm-box">
-            <div class="comm-label">سجل المحادثات والمكالمات</div>
-            <div class="comm-feed" id="commFeed">
-              <div class="feed-empty" id="feedEmpty">ما في رسائل بعد.<br />اكتب أول تعليمات على اليمين وأرسلها — بيرد عليك الموظف هنا ويأكد إنه استلمها.</div>
-            </div>
+        </div>
+      </section>
+
+      <section class="block" data-page="home" aria-label="المراسلات وسجل المحادثات">
+        <h2>💬 المراسلات</h2>
+        <p class="lead">سجل المحادثات والمكالمات بينك وبين موظفيك — كل تعليمات ترسلها من صفحة «مركز الاتصال»، وكل ردّ يوصل من الموظفين أو من غرفهم، يظهر هنا مباشرة.</p>
+        <div class="comm-box">
+          <div class="comm-label">سجل المحادثات والمكالمات</div>
+          <div class="comm-feed" id="commFeed">
+            <div class="feed-empty" id="feedEmpty">ما في رسائل بعد.<br />افتح صفحة «مركز الاتصال» من الأزرار فوق، اكتب أول تعليمات وأرسلها — بيرد عليك الموظف هنا ويأكد إنه استلمها.</div>
           </div>
         </div>
       </section>
 
-      <section class="block" aria-label="مالية الشركة">
+      <section class="block" data-page="finance" hidden aria-label="مالية الشركة">
         <h2>💰 مالية الشركة</h2>
         <p class="lead">محاكاة مالية للضحك بالريال العماني (ر.ع.): كل دورة شهرية (٣ دقائق تمثل شهراً، أو اضغط «نهاية الشهر») تدخل إيرادات وتُخصم مصاريف التشغيل، ويبدأ الموظفون يسألون عن رواتبهم في المشهد وفي السجل — وانت اصرفها لهم بزر «صرف الرواتب» وشوف فرحتهم.</p>
         <div class="fin-grid">
@@ -478,9 +512,9 @@
         </div>
       </section>
 
-      <section class="block" id="roomsSection" aria-label="غرف الموظفين">
+      <section class="block" id="roomsSection" data-page="rooms" hidden aria-label="غرف الموظفين">
         <h2>🚪 غرف الموظفين</h2>
-        <p class="lead">كل موظف له غرفته الخاصة: يدخلها، يلقى فيها كل رسالة وتعليمات وصلته منك، ينفّذها خطوة بخطوة، ويرد عليك — وردّه يظهر داخل غرفته وفي سجل المحادثات فوق بنفس الوقت.</p>
+        <p class="lead">كل موظف له غرفته الخاصة: يدخلها، يلقى فيها كل رسالة وتعليمات وصلته منك، ينفّذها خطوة بخطوة، ويرد عليك — وردّه يظهر داخل غرفته وفي سجل المحادثات بالصفحة الرئيسية (قسم المراسلات) بنفس الوقت.</p>
         <div class="room-tabs" id="roomTabs" role="group" aria-label="اختيار غرفة موظف"></div>
         <div class="room-panel" id="roomPanel">
           <div class="room-head">
@@ -514,13 +548,13 @@
         </div>
       </section>
 
-      <section class="block">
+      <section class="block" data-page="home">
         <h2>فريق الشركة</h2>
         <p class="lead">اضغط على بطاقة أي موظف لتنتقل الكاميرا إلى مكتبه داخل المشهد. الحالة الظاهرة لكل موظف يضبطها المدير بنفسه من بطاقة الموظف داخل هذه الصفحة.</p>
         <div class="cards" id="cards"></div>
       </section>
 
-      <section class="block">
+      <section class="block" data-page="accounts" hidden>
         <h2>حسابات الشركة</h2>
         <p class="lead">كل حساب مربوط بحسابه الحقيقي — اضغط «فتح الحساب» لفتح الحساب نفسه مباشرة، وكل غرفة فيها زر يفتح حساب موظفها. وحساب قيت هب باسمك يا مدير ومسؤوليته عند خاشع في غرفة قيت هب.</p>
         <div class="accounts" id="accounts"></div>
@@ -1335,7 +1369,10 @@
         st.appendChild(d2);
         st.appendChild(document.createTextNode(STATUSES[emp.status].label));
         card.appendChild(nm); card.appendChild(rl); card.appendChild(rm); card.appendChild(st);
-        card.addEventListener("click", function () { select(emp, true); });
+        card.addEventListener("click", function () {
+          select(emp, true);
+          document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
         cardsWrap.appendChild(card);
         emp._cardDot = d2;
       });
@@ -1358,7 +1395,11 @@
         who.appendChild(w1); who.appendChild(w2);
         var go = document.createElement("button");
         go.type = "button"; go.className = "goto"; go.textContent = "عرض الغرفة";
-        go.addEventListener("click", function () { select(emp, true); });
+        go.addEventListener("click", function () {
+          if (window.__showPage) window.__showPage("home");
+          select(emp, true);
+          document.getElementById("stage").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
         row.appendChild(ic); row.appendChild(mid); row.appendChild(who); row.appendChild(go);
         if (ACCOUNT_LINKS[key]) {
           var a = document.createElement("a");
@@ -1687,7 +1728,7 @@
           pushRoomFeed(emp, "call-log", "🚪 " + emp.name + " دخل غرفته", emp.short + " دخل " + emp.room + " الحين — جاهز يستلم الرسائل وينفّذها ويرد عليها من هنا.");
         }
         renderRoom();
-        if (scroll) document.getElementById("roomsSection").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        if (scroll) { if (window.__showPage) window.__showPage("rooms"); document.getElementById("roomsSection").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }
       }
       window.__roomDeliver = function (emp, text) {
         if (!roomState[emp.id]) return;
@@ -1702,7 +1743,11 @@
       };
       document.getElementById("roomFocusBtn").addEventListener("click", function () {
         var emp = empById(currentRoomId);
-        if (emp) select(emp, true);
+        if (emp) {
+          if (window.__showPage) window.__showPage("home");
+          select(emp, true);
+          document.getElementById("stage").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        }
       });
       function localRoomReply(emp, text) {
         roomReplyInput.value = "";
@@ -1741,7 +1786,7 @@
       });
       document.getElementById("dEnterRoom").addEventListener("click", function () {
         if (selected && !selected.ceo) openRoom(selected.id, true);
-        else document.getElementById("roomsSection").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        else { if (window.__showPage) window.__showPage("rooms"); document.getElementById("roomsSection").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); }
       });
       openRoom(currentRoomId, false);
 
@@ -2553,6 +2598,28 @@
       animate();
 
     })();
+    </script>
+    <script>
+      /* ---------- تنقّل الصفحات: أزرار تفتح صفحات منفصلة ----------
+         الصفحة الرئيسية: المكتب والموظفون + المراسلات (سجل المحادثات) تحتها.
+         وباقي الأقسام (مركز الاتصال، المالية، الغرف، الحسابات) صفحات منفصلة بالأزرار. */
+      (function () {
+        "use strict";
+        var pageEls = document.querySelectorAll("[data-page]");
+        var navBtns = document.querySelectorAll("[data-nav]");
+        var known = { home: 1, contact: 1, finance: 1, rooms: 1, accounts: 1 };
+        function showPage(name) {
+          if (!known[name]) name = "home";
+          pageEls.forEach(function (el) { el.hidden = el.getAttribute("data-page") !== name; });
+          navBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-nav") === name ? "true" : "false"); });
+          window.scrollTo(0, 0);
+        }
+        navBtns.forEach(function (b) {
+          b.addEventListener("click", function () { showPage(b.getAttribute("data-nav")); });
+        });
+        window.__showPage = showPage;
+        showPage("home");
+      })();
     </script>
   </body>
 </html>
