@@ -362,6 +362,70 @@
       .sal-state.ok { background: #dcfce7; color: #166534; }
       .ledger-list { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; }
       .ledger-list .li { background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; }
+      /* ---------- Court (محكمة بو شنب) ---------- */
+      .court-arena { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px; }
+      .court-bench { background: var(--navy); color: #fff; text-align: center; padding: 18px 14px 14px; position: relative; }
+      .court-bench .gavel { font-size: 34px; line-height: 1; }
+      .court-bench h3 { margin: 6px 0 2px; font-size: 20px; }
+      .court-bench .bsub { font-size: 13.5px; opacity: .85; }
+      .court-bench .scales { position: absolute; top: 12px; inset-inline-end: 16px; font-size: 22px; opacity: .9; }
+      .court-floor { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: stretch; padding: 14px; background: var(--panel-2); }
+      @media (max-width: 560px) { .court-floor { grid-template-columns: 1fr; } .court-vs { transform: none !important; justify-self: center; } }
+      .court-stand { background: var(--panel); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 12px; text-align: center; }
+      .court-stand.plaintiff { border-color: #16a34a; }
+      .court-stand.defendant { border-color: #dc2626; }
+      .court-stand .cava { width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; color: #fff; background: var(--navy); }
+      .court-stand .crole { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; display: inline-block; margin-bottom: 6px; }
+      .court-stand.plaintiff .crole { background: #dcfce7; color: #166534; }
+      .court-stand.defendant .crole { background: #fee2e2; color: #991b1b; }
+      .court-stand .cname { font-size: 18px; font-weight: 700; }
+      .court-stand .ctask { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+      .court-vs { align-self: center; width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: #fff; font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; transform: rotate(-6deg); }
+      .court-extras { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 14px 14px; background: var(--panel-2); }
+      .court-extras:empty { padding-bottom: 0; }
+      .court-extra { display: inline-flex; align-items: center; gap: 7px; background: var(--panel); border: 1.5px dashed var(--gold); border-radius: 999px; padding: 6px 12px; font-size: 13.5px; font-weight: 700; }
+      .court-verdict-banner { margin: 0 14px 14px; border: 2px solid var(--gold); background: var(--gold-soft); border-radius: 14px; padding: 14px; text-align: center; }
+      .court-verdict-banner[hidden] { display: none; }
+      #courtBanner[hidden] { display: none !important; }
+      .court-typing { opacity: .8; }
+      .court-typing .tdots i { font-style: normal; animation: tblink 1.2s infinite; }
+      .court-typing .tdots i:nth-child(2) { animation-delay: .2s; }
+      .court-typing .tdots i:nth-child(3) { animation-delay: .4s; }
+      @keyframes tblink { 0%, 60%, 100% { opacity: .2; } 30% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .court-typing .tdots i { animation: none; opacity: 1; } }
+      .court-ai-status { margin: 0 0 14px; font-size: 13.5px; font-weight: 600; line-height: 1.6; border-radius: 12px; padding: 10px 14px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); }
+      .court-ai-status.on { border-color: #22c55e; color: #166534; background: #f0fdf4; }
+      @media (prefers-color-scheme: dark) { .court-ai-status.on { color: #86efac; background: #14251a; } }
+      .court-verdict-banner .stamp { display: inline-block; border: 2.5px solid #b91c1c; color: #b91c1c; font-weight: 700; border-radius: 8px; padding: 3px 14px; transform: rotate(-4deg); font-size: 15px; margin-bottom: 8px; background: rgba(255,255,255,.55); }
+      .court-verdict-banner .vtext { font-size: 16.5px; font-weight: 700; line-height: 1.7; }
+      .court-select, .court-input { width: 100%; border: 1.5px solid var(--line); border-radius: 12px; background: var(--panel-2); color: var(--ink); font-family: inherit; font-size: 15.5px; padding: 11px 13px; min-height: 46px; margin-bottom: 12px; }
+      .court-select:focus-visible, .court-input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      textarea.court-input { line-height: 1.6; resize: vertical; min-height: 76px; }
+      .court-addrow { display: flex; gap: 8px; margin-bottom: 12px; }
+      .court-addrow .court-input { margin-bottom: 0; flex: 1; }
+      .court-addrow button { flex: none; }
+      .court-log { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow-y: auto; padding-inline-end: 2px; margin-bottom: 12px; }
+      .court-line { border-radius: 14px; padding: 11px 13px; font-size: 14.5px; line-height: 1.7; max-width: 96%; }
+      .court-line .b-meta { font-size: 12px; font-weight: 700; margin-bottom: 4px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .court-line .b-time { font-weight: 400; opacity: .75; font-variant-numeric: tabular-nums; }
+      .court-line.judge { background: var(--navy); color: #fff; align-self: stretch; max-width: 100%; }
+      .court-line.plaintiff { background: #f0fdf4; border: 1px solid #16a34a; color: var(--ink); align-self: flex-start; }
+      .court-line.defendant { background: #fef2f2; border: 1px solid #dc2626; color: var(--ink); align-self: flex-end; }
+      .court-line.witness { background: var(--gold-soft); border: 1.5px dashed var(--gold); color: var(--ink); align-self: flex-end; }
+      .court-line.system { background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); align-self: stretch; max-width: 100%; text-align: center; font-weight: 600; }
+      @media (prefers-color-scheme: dark) { .court-line.plaintiff { background: #14251a; } .court-line.defendant { background: #2a1717; } }
+      .court-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
+      /* ---------- قاعة المحكمة ثلاثية الأبعاد ---------- */
+      .court-stage { position: relative; height: min(64vh, 580px); min-height: 400px; background: #eed9ac; touch-action: none; user-select: none; -webkit-user-select: none; }
+      .court-stage canvas { display: block; width: 100%; height: 100%; }
+      #courtLabels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+      #courtLabels .pill { pointer-events: none; }
+      #courtErr { display: none; position: absolute; inset: auto 12px 12px 12px; z-index: 20; background: #7f1d1d; color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.6; }
+      @media (max-width: 640px) { .court-stage { height: 60vh; min-height: 360px; } }
+      .verdict-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .verdict-pick { border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink); border-radius: 999px; padding: 9px 16px; min-height: 44px; font-weight: 700; font-size: 14.5px; }
+      .verdict-pick[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+      .verdict-pick:focus-visible, .court-line ~ * button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       footer.foot { margin-top: 30px; color: var(--muted); font-size: 13px; text-align: center; }
       #err {
         display: none; position: absolute; inset: auto 12px 12px 12px; z-index: 20;
@@ -394,6 +458,7 @@
         <button type="button" data-nav="finance" aria-pressed="false">💰 مالية الشركة</button>
         <button type="button" data-nav="rooms" aria-pressed="false">🚪 غرف الموظفين</button>
         <button type="button" data-nav="accounts" aria-pressed="false">💼 حسابات الشركة</button>
+        <button type="button" data-nav="court" aria-pressed="false">⚖️ المحكمة</button>
       </nav>
 
       <div class="modebar" data-page="home">
@@ -570,6 +635,99 @@
         <h2>حسابات الشركة</h2>
         <p class="lead">كل حساب مربوط بحسابه الحقيقي — اضغط «فتح الحساب» لفتح الحساب نفسه مباشرة، وكل غرفة فيها زر يفتح حساب موظفها. وحساب قيت هب باسمك يا مدير ومسؤوليته عند خاشع في غرفة قيت هب.</p>
         <div class="accounts" id="accounts"></div>
+      </section>
+
+      <section class="block" data-page="court" hidden aria-label="محكمة بو شنب">
+        <h2>⚖️ محكمة بو شنب</h2>
+        <p class="lead">قاعة محاكمة ثلاثية الأبعاد للضحك داخل الشركة — وأنت القاضي يا مدير 👨‍⚖️ القاضي أحمد في المنتصف على منصة القضاء المرتفعة، المدّعي على اليمين والمدّعى عليه على اليسار، والشهود بجانب الأطراف وخلفهم مثل المحكمة الحقيقية (اسحب داخل القاعة للتدوير حولها، وقرّب بعجلة الفأرة أو بإصبعين). اختر المدّعي والمدّعى عليه، اكتب موضوع القضية، أضف أطرافاً أو شهوداً إذا تبغا، واضغط «بدء المحاكمة». الأطراف ترد عليك بنفسها بالذكاء الاصطناعي كأنها واقفة جدّامك في المحكمة: اسألها، واجِهها بكلام بعضها، واسمع مرافعاتها — وبعدها انطق بحكمك النهائي.</p>
+        <div class="court-ai-status" id="courtAiStatus" role="status">🤖 ردود الأطراف تجي من الذكاء الاصطناعي عبر الخادم المشترك — أول رد في الجلسة يبيّن لك حالة الاتصال.</div>
+
+        <div class="court-arena" aria-label="قاعة المحكمة ثلاثية الأبعاد">
+          <div class="court-stage" id="courtStage" aria-label="قاعة محكمة بو شنب ثلاثية الأبعاد — القاضي في المنتصف على منصة القضاء، المدّعي على اليمين، المدّعى عليه على اليسار، والشهود بجانب الأطراف وخلفهم">
+            <div id="courtLabels"></div>
+            <div class="zoomctl">
+              <button type="button" class="zbtn" id="courtZin" aria-label="تكبير قاعة المحكمة">+</button>
+              <button type="button" class="zbtn" id="courtZout" aria-label="تصغير قاعة المحكمة">−</button>
+              <button type="button" class="zbtn reset" id="courtZreset" aria-label="إعادة عرض قاعة المحكمة">⟲</button>
+            </div>
+            <div id="courtErr" role="alert"></div>
+          </div>
+          <div class="court-floor">
+            <div class="court-stand plaintiff">
+              <span class="crole">المدّعي 🟢 صاحب الشكوى</span>
+              <div class="cava" id="courtPAva">أ</div>
+              <div class="cname" id="courtPName">—</div>
+              <div class="ctask" id="courtPTask">—</div>
+            </div>
+            <div class="court-vs" aria-hidden="true">ضد</div>
+            <div class="court-stand defendant">
+              <span class="crole">المدّعى عليه 🔴 المتّهم</span>
+              <div class="cava" id="courtDAva">س</div>
+              <div class="cname" id="courtDName">—</div>
+              <div class="ctask" id="courtDTask">—</div>
+            </div>
+          </div>
+          <div class="court-extras" id="courtExtras" aria-label="أطراف وشهود إضافيون"></div>
+          <div class="court-verdict-banner" id="courtBanner" hidden style="display:none">
+            <span class="stamp">حُكم نهائي 🔨</span>
+            <div class="vtext" id="courtBannerText"></div>
+          </div>
+        </div>
+
+        <div class="comm">
+          <div class="comm-box">
+            <div class="comm-label">١ — أطراف القضية</div>
+            <div class="comm-label" style="margin-bottom:5px"><label for="courtPlaintiff">المدّعي (صاحب الشكوى):</label></div>
+            <select class="court-select" id="courtPlaintiff" aria-label="المدعي"></select>
+            <div class="comm-label" style="margin-bottom:5px"><label for="courtDefendant">المدّعى عليه (المتّهم):</label></div>
+            <select class="court-select" id="courtDefendant" aria-label="المدعى عليه"></select>
+            <div class="comm-label" style="margin-bottom:5px"><label for="courtAddName">أضف طرفاً أو شاهداً جديداً (اسم من عندك):</label></div>
+            <div class="court-addrow">
+              <input class="court-input" id="courtAddName" type="text" placeholder="مثال: بو حمد الشاهد، أو اسم أي شخص…" aria-label="اسم طرف جديد" />
+              <button type="button" class="btn-navy" id="courtAddBtn" style="padding:10px 16px;min-height:46px">➕ إضافة طرف</button>
+            </div>
+            <div class="comm-label" style="margin-bottom:5px"><label for="courtCase">٢ — موضوع القضية / التهمة:</label></div>
+            <textarea class="court-input" id="courtCase" placeholder="مثال: أنا سويت شغلي كامل، وقالي سبرو هالكلام جدّام الكل… أنا أشتكي عليه وأبغا حقّي، وشو ردّه؟" aria-label="موضوع القضية"></textarea>
+            <div class="comm-actions" style="grid-template-columns:1fr">
+              <button type="button" class="btn-gold" id="courtStartBtn">🔨 افتتاح الجلسة وبدء المحاكمة</button>
+            </div>
+            <div class="msg-hint" id="courtHint" role="alert"></div>
+            <div class="comm-label" style="margin-top:6px">أزرار سريعة أثناء المحاكمة:</div>
+            <div class="court-actions">
+              <button type="button" class="quick-chip" data-cq="face">⚔️ واجِه المدّعى عليه بكلام المدّعي</button>
+              <button type="button" class="quick-chip" data-cq="proof">🔍 اطلب دليل المدّعي</button>
+              <button type="button" class="quick-chip" data-cq="witness">🧑‍🤝‍🧑 استدعِ الشاهد / طرفاً إضافياً</button>
+              <button type="button" class="quick-chip" data-cq="final">🎤 مرافعة أخيرة للطرفين</button>
+            </div>
+          </div>
+
+          <div class="comm-box">
+            <div class="comm-label">📜 محضر الجلسة — كلام القاضي والأطراف</div>
+            <div class="court-log" id="courtLog">
+              <div class="feed-empty" id="courtLogEmpty">ما بدت أي جلسة بعد.<br />جهّز الأطراف والقضية من اليمين واضغط «افتتاح الجلسة» — بيفتتح القاضي الجلسة، ويتكلم المدّعي، ويرد المدّعى عليه بنفسه.</div>
+            </div>
+            <div class="comm-label"><label for="courtJudgeInput">٣ — تكلّم كقاضٍ: اسأل أو واجِه أي طرف (مثال: «أنا سويت كذا… وقالك سبرو هالكلام — شو ردّك؟»)</label></div>
+            <textarea class="court-input" id="courtJudgeInput" placeholder="اكتب كلامك كقاضٍ هنا… الأطراف ترد عليك بالذكاء الاصطناعي كأنها في محكمة حقيقية" aria-label="كلام القاضي"></textarea>
+            <div class="comm-label" style="margin-bottom:5px"><label for="courtTarget">منو يرد على كلامك؟</label></div>
+            <select class="court-select" id="courtTarget" aria-label="من يرد"></select>
+            <div class="comm-actions" style="grid-template-columns:1fr">
+              <button type="button" class="btn-navy" id="courtAskBtn">🗣️ اسأل الطرف — خله يرد</button>
+            </div>
+            <div class="msg-hint" id="courtAskHint" role="alert"></div>
+            <div class="comm-label" style="margin-top:10px">٤ — النطق بالحكم (أنت القاضي وحكمك نهائي):</div>
+            <div class="verdict-picker" id="courtVerdictPicker" role="group" aria-label="نوع الحكم">
+              <button type="button" class="verdict-pick" data-verdict="براءة" aria-pressed="false">🕊️ براءة</button>
+              <button type="button" class="verdict-pick" data-verdict="إدانة" aria-pressed="false">🔨 إدانة</button>
+              <button type="button" class="verdict-pick" data-verdict="صلح بين الطرفين" aria-pressed="true">🤝 صلح بين الطرفين</button>
+            </div>
+            <div class="comm-label" style="margin-bottom:5px"><label for="courtVerdictText">نص الحكم / العقوبة المضحكة:</label></div>
+            <textarea class="court-input" id="courtVerdictText" placeholder="مثال: حكمت المحكمة على سبرو إنه يصلح قهوة للمدّعي أسبوع كامل ويعتذر له جدّام الكل…" aria-label="نص الحكم"></textarea>
+            <div class="comm-actions" style="grid-template-columns:1fr">
+              <button type="button" class="btn-gold" id="courtVerdictBtn">🔨 النطق بالحكم النهائي</button>
+            </div>
+            <div class="msg-hint" id="courtVerdictHint" role="alert"></div>
+          </div>
+        </div>
       </section>
 
       <footer class="foot">شركة بو شنب — مكتب افتراضي تفاعلي، كل الغرف والحسابات تحت إدارة أحمد النعيمي</footer>
@@ -2619,7 +2777,7 @@
         "use strict";
         var pageEls = document.querySelectorAll("[data-page]");
         var navBtns = document.querySelectorAll("[data-nav]");
-        var known = { home: 1, contact: 1, finance: 1, rooms: 1, accounts: 1 };
+        var known = { home: 1, contact: 1, finance: 1, rooms: 1, accounts: 1, court: 1 };
         function showPage(name) {
           if (!known[name]) name = "home";
           pageEls.forEach(function (el) { el.hidden = el.getAttribute("data-page") !== name; });
@@ -2631,6 +2789,852 @@
         });
         window.__showPage = showPage;
         showPage("home");
+      })();
+    </script>
+    <script>
+      /* ---------- محكمة بو شنب: القاضي أحمد، والأطراف ترد بالذكاء الاصطناعي ----------
+         كل رد يُطلب من الخادم المشترك نفسه (نفس Apps Script حق التعليمات) بالإجراء
+         courtReply: نرسل القضية والطرف ودوره وسجل المحادثة وآخر كلام للقاضي،
+         والخادم يرد بكلام الطرف من Gemini. إذا تعذّر الخادم أو الذكاء الاصطناعي،
+         نرجع لجُمل جاهزة واقعية كاحتياطي فقط. الجلسة كلها داخل هذه الصفحة. */
+      (function () {
+        "use strict";
+        var COURT_URL = "https://script.google.com/macros/s/AKfycbwXk8cb-_K2_icE5dQfAg4wqGwIV8mI0Map0B7CnVBru46BW2bfYKwK1dEO26gpq7d25Q/exec";
+        var COURT_TOKEN = "df0c88efe3a552a84e1cc18a";
+        var $ = function (id) { return document.getElementById(id); };
+        var logEl = $("courtLog"), logEmpty = $("courtLogEmpty");
+        var hintEl = $("courtHint"), askHintEl = $("courtAskHint"), verdictHintEl = $("courtVerdictHint");
+        var aiStatusEl = $("courtAiStatus");
+        var busy = false;
+
+        function nowTime() {
+          try { return new Intl.DateTimeFormat("ar-AE", { timeZone: "Asia/Dubai", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date()); }
+          catch (e) { return ""; }
+        }
+        function hexColor(n) { try { return "#" + ("000000" + Number(n).toString(16)).slice(-6); } catch (e) { return "#1e293b"; } }
+
+        /* ----- الأطراف: موظفو الشركة + أطراف يضيفها القاضي ----- */
+        var parties = [];
+        if (typeof EMPLOYEES !== "undefined" && EMPLOYEES && EMPLOYEES.length) {
+          EMPLOYEES.forEach(function (e) {
+            parties.push({ id: e.id, name: e.name, short: e.short, job: e.role + " — " + e.task, color: e.ceo ? "#d97706" : hexColor(e.shirt) });
+          });
+        } else {
+          parties = [
+            { id: "ahmed", name: "أحمد النعيمي", short: "أحمد", job: "المدير التنفيذي", color: "#d97706" },
+            { id: "mansour", name: "عتيق", short: "عتيق", job: "مسؤول حساب إنستغرام", color: "#0e7a6d" },
+            { id: "ghaboush", name: "سبرو", short: "سبرو", job: "مسؤول حساب سناب شات", color: "#6d4fa1" },
+            { id: "ibrahim", name: "إبراهيم", short: "إبراهيم", job: "مسؤول حساب واتساب", color: "#c2691e" },
+            { id: "khashae", name: "خاشع", short: "خاشع", job: "مسؤول حساب قيت هب", color: "#2f3a4a" },
+            { id: "nasha", name: "ناشع", short: "ناشع", job: "مراسل الشركة", color: "#c0392b" }
+          ];
+        }
+        var customSeq = 0;
+        function partyById(id) { for (var i = 0; i < parties.length; i++) if (parties[i].id === id) return parties[i]; return null; }
+
+        var selP = $("courtPlaintiff"), selD = $("courtDefendant"), selT = $("courtTarget");
+        function fillSelect(sel, keep) {
+          var prev = keep ? sel.value : null;
+          sel.innerHTML = "";
+          parties.forEach(function (p) {
+            var o = document.createElement("option");
+            o.value = p.id; o.textContent = p.name + " · " + p.job.split(" — ")[0];
+            sel.appendChild(o);
+          });
+          if (prev && partyById(prev)) sel.value = prev;
+        }
+        function roleOf(party) {
+          if (!party) return "طرف";
+          if (party.id === selP.value) return "المدّعي";
+          if (party.id === selD.value) return "المدّعى عليه";
+          return "شاهد / طرف إضافي";
+        }
+        function rebuildTargets() {
+          var prev = selT.value;
+          selT.innerHTML = "";
+          var seen = {};
+          [selP.value, selD.value].concat(parties.map(function (p) { return p.id; })).forEach(function (id) {
+            if (!id || seen[id]) return; seen[id] = true;
+            var p = partyById(id); if (!p) return;
+            var o = document.createElement("option");
+            o.value = id; o.textContent = p.name + " (" + roleOf(p) + ")";
+            selT.appendChild(o);
+          });
+          if (prev && seen[prev]) selT.value = prev;
+          else if (selD.value) selT.value = selD.value;
+        }
+        function renderArena() {
+          var p = partyById(selP.value), d = partyById(selD.value);
+          if (p) { $("courtPAva").textContent = p.short.charAt(0); $("courtPAva").style.background = p.color; $("courtPName").textContent = p.name; $("courtPTask").textContent = p.job; }
+          if (d) { $("courtDAva").textContent = d.short.charAt(0); $("courtDAva").style.background = d.color; $("courtDName").textContent = d.name; $("courtDTask").textContent = d.job; }
+          var ex = $("courtExtras"); ex.innerHTML = "";
+          parties.forEach(function (pt) {
+            if (pt.id === selP.value || pt.id === selD.value) return;
+            var chip = document.createElement("span"); chip.className = "court-extra";
+            chip.textContent = "🧑‍⚖️ " + pt.name + " · شاهد / طرف إضافي";
+            ex.appendChild(chip);
+          });
+          rebuildTargets();
+          if (window.__court3d) window.__court3d.sync(parties, selP.value, selD.value);
+        }
+        fillSelect(selP, false); fillSelect(selD, false);
+        if (partyById("mansour")) selP.value = "mansour";
+        if (partyById("ghaboush")) selD.value = "ghaboush";
+        renderArena();
+        selP.addEventListener("change", renderArena);
+        selD.addEventListener("change", renderArena);
+        $("courtAddBtn").addEventListener("click", function () {
+          var name = $("courtAddName").value.trim();
+          if (!name) { hintEl.textContent = "اكتب اسم الطرف أو الشاهد أولاً عشان أضيفه للساحة."; $("courtAddName").focus(); return; }
+          hintEl.textContent = "";
+          customSeq++;
+          parties.push({ id: "custom" + customSeq + "-" + Date.now(), name: name, short: name, job: "طرف أضافه القاضي لهذه القضية", color: "#7c3aed" });
+          $("courtAddName").value = "";
+          fillSelect(selP, true); fillSelect(selD, true);
+          renderArena();
+          addLine("system", "🧑‍🤝‍🧑 طرف جديد في الساحة", "انضم «" + name + "» إلى أطراف القضية كشاهد / طرف إضافي — تقدر تستدعيه يرد من قائمة «منو يرد على كلامك؟».");
+        });
+
+        /* ----- محضر الجلسة ----- */
+        var history = [];   // {who, role, text} — تُرسل للخادم عشان الردود تكمل بعضها
+        var started = false;
+        var lastJudgeText = "";
+        function addLine(kind, meta, text) {
+          if (logEmpty) logEmpty.style.display = "none";
+          var b = document.createElement("div"); b.className = "court-line " + kind;
+          var m = document.createElement("div"); m.className = "b-meta";
+          m.appendChild(document.createTextNode(meta));
+          var tm = document.createElement("span"); tm.className = "b-time"; tm.textContent = nowTime();
+          m.appendChild(tm);
+          b.appendChild(m);
+          b.appendChild(document.createTextNode(text));
+          logEl.appendChild(b);
+          logEl.scrollTop = logEl.scrollHeight;
+          return b;
+        }
+        function record(kind, meta, text) {
+          var line = addLine(kind, meta, text);
+          history.push({ who: meta, text: text });
+          if (history.length > 30) history.shift();
+          if (kind === "judge" && window.__court3d) window.__court3d.bubble("ahmed", text, "judge");
+          return line;
+        }
+        function addTyping(party, role) {
+          if (logEmpty) logEmpty.style.display = "none";
+          var b = document.createElement("div");
+          b.className = "court-line court-typing " + (role === "المدّعي" ? "plaintiff" : role === "المدّعى عليه" ? "defendant" : "witness");
+          var m = document.createElement("div"); m.className = "b-meta";
+          m.textContent = party.name + " (" + role + ")";
+          b.appendChild(m);
+          var span = document.createElement("span");
+          span.textContent = party.short + " يكتب رده ";
+          var dots = document.createElement("span"); dots.className = "tdots";
+          dots.innerHTML = "<i>.</i><i>.</i><i>.</i>";
+          span.appendChild(dots);
+          b.appendChild(span);
+          logEl.appendChild(b);
+          logEl.scrollTop = logEl.scrollHeight;
+          return b;
+        }
+        function setAiStatus(ok) {
+          if (!aiStatusEl) return;
+          if (ok) { aiStatusEl.className = "court-ai-status on"; aiStatusEl.textContent = "🟢 ردود الأطراف تجيك من الذكاء الاصطناعي (Gemini) عبر الخادم المشترك — كل رد مكتوب للطرف بنفسه حسب القضية وكلامك."; }
+          else { aiStatusEl.className = "court-ai-status"; aiStatusEl.textContent = "⚪ الذكاء الاصطناعي ما رد هالمرة (الخادم مشغول أو غير متاح) — الردود الحالية احتياطية جاهزة، وبيحاول الاتصال من جديد مع كل رد."; }
+        }
+
+        /* ----- طلب الرد من الخادم (Gemini) ----- */
+        function fetchAiReply(party, role) {
+          var plaintiff = partyById(selP.value), defendant = partyById(selD.value);
+          var histText = history.slice(-12).map(function (h) { return h.who + ": " + h.text; }).join("\n");
+          var payload = {
+            token: COURT_TOKEN, action: "courtReply",
+            party: party.name, partyShort: party.short, partyJob: party.job, role: role,
+            plaintiff: plaintiff ? plaintiff.name : "", defendant: defendant ? defendant.name : "",
+            case: $("courtCase").value.trim(),
+            judge: lastJudgeText,
+            history: histText
+          };
+          return new Promise(function (resolve) {
+            var done = false;
+            var timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 30000);
+            fetch(COURT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+              .then(function (r) { return r.json(); })
+              .then(function (j) {
+                if (done) return; done = true; clearTimeout(timer);
+                var txt = j && (j.reply || j.text || j.answer || j.response);
+                resolve(typeof txt === "string" && txt.trim() ? txt.trim() : null);
+              })
+              .catch(function () { if (!done) { done = true; clearTimeout(timer); resolve(null); } });
+          });
+        }
+
+        /* ----- ردود احتياطية واقعية (تُستخدم فقط إذا تعذّر الذكاء الاصطناعي) ----- */
+        var fbIdx = {};
+        function pick(key, arr) { fbIdx[key] = (fbIdx[key] || 0) + 1; return arr[(fbIdx[key] - 1) % arr.length]; }
+        function q(txt, max) { var s = (txt || "").trim(); return s.length > (max || 70) ? s.slice(0, max || 70) + "…" : s; }
+        function fallbackReply(party, role) {
+          var other = role === "المدّعي" ? partyById(selD.value) : partyById(selP.value);
+          var on = other ? other.short : "الطرف الثاني";
+          var caseTxt = $("courtCase").value.trim();
+          var judgeTxt = lastJudgeText;
+          if (role === "المدّعي") return pick("p" + party.id, [
+            "يا سيادة القاضي، أنا أصرّ على شكواي: " + (caseTxt ? "«" + q(caseTxt, 90) + "»" : "اللي صار جدّامي ما ينقبل") + " — وأطلب من المحكمة تسمع رد " + on + " بنفسه، لأني واثق إن كلامه بيأكد كلامي.",
+            "سيادة القاضي، ردي على سؤالك «" + q(judgeTxt, 60) + "»: أنا عندي شهود وكلامي ثابت، وما جيت أشتكي إلا بعد ما طفح الكيل. اسأل " + on + ": ليش سوّى كذا؟",
+            "يا سيادة القاضي، أنا ما أبغا إلا حقي. " + on + " يعرف زين شو سوّى، وإذا أنكر، أنا جاهز أواجهه كلمة بكلمة جدّامك."
+          ]);
+          if (role === "المدّعى عليه") return pick("d" + party.id, [
+            "يا سيادة القاضي، بالنسبة لكلامك «" + q(judgeTxt, 60) + "» — أنا أنكر التهمة هذي جملة وتفصيلاً! الكلام انقال في لحظة عصبية وما كان قصدي الإساءة، وأطلب من المدّعي يثبت كلامه بدليل، مو بس كلام.",
+            "سيادة القاضي، أنا أحترم المحكمة وأحترم المدّعي، بس الصورة ناقصة: اللي صار له سبب، ولو سمعتني للآخر بتعرف إني ما غلطت بالشكل اللي ينقال. وأنا مستعد أعتذر إذا ثبت إني جرحته بدون قصد.",
+            "يا سيادة القاضي، ردّي واضح: الكلام اللي وصلّك مبالغ فيه. أنا أشتغل بشرف في هالشركة من زمان، وما أرضى أحد يشكك فيني بدون دليل — واجهني بالدليل وأنا أرد عليه نقطة نقطة."
+          ]);
+          return pick("w" + party.id, [
+            "يا سيادة القاضي، أنا شاهد وأقول اللي شفته بعيني: الكلام صار جدّامنا فعلاً، والجو توتّر، بس ما أقدر أجزم منو بدأ بالضبط — الاثنين كانوا معصّبين.",
+            "سيادة القاضي، شهادتي: سمعت الحوار كله، وفيه كلام انقال ما كان له داعي. أنصح المحكمة تسمع الطرفين للآخر قبل الحكم.",
+            "يا سيادة القاضي، أنا ما لي مصلحة مع أي طرف — اللي شفته إن الموضوع كبر أكثر من حجمه، ولو قعدوا وتكلموا بهدوء كان انحل بدون محكمة."
+          ]);
+        }
+
+        /* ----- جعل طرف يتكلم: ذكاء اصطناعي أولاً، واحتياطي عند الحاجة ----- */
+        function speak(party, role) {
+          var typing = addTyping(party, role);
+          return fetchAiReply(party, role).then(function (aiText) {
+            typing.remove();
+            var text, ai;
+            if (aiText) { text = aiText; ai = true; } else { text = fallbackReply(party, role); ai = false; }
+            setAiStatus(ai);
+            var kind = role === "المدّعي" ? "plaintiff" : role === "المدّعى عليه" ? "defendant" : "witness";
+            record(kind, party.name + " (" + role + ")" + (ai ? " · 🤖 رد بالذكاء الاصطناعي" : ""), text);
+            if (window.__court3d) window.__court3d.bubble(party.id, text, kind);
+            return text;
+          });
+        }
+
+        /* ----- بدء المحاكمة ----- */
+        $("courtStartBtn").addEventListener("click", function () {
+          if (busy) return;
+          var p = partyById(selP.value), d = partyById(selD.value);
+          if (!p || !d) { hintEl.textContent = "اختر المدّعي والمدّعى عليه أولاً."; return; }
+          if (p.id === d.id) { hintEl.textContent = "ما يصير نفس الشخص يكون المدّعي والمدّعى عليه! اختر طرفين مختلفين."; return; }
+          hintEl.textContent = "";
+          started = true;
+          history = [];
+          logEl.innerHTML = "";
+          $("courtBanner").hidden = true; $("courtBanner").style.display = "none";
+          var caseTxt = $("courtCase").value.trim();
+          record("system", "🏛️ محكمة بو شنب — افتتاح الجلسة", "انعقدت الجلسة برئاسة القاضي أحمد النعيمي. المدّعي: " + p.name + " · المدّعى عليه: " + d.name + (caseTxt ? " · موضوع القضية: «" + q(caseTxt, 110) + "»" : " · قضية عامة بين الطرفين."));
+          lastJudgeText = "افتتحت الجلسة. يا " + p.short + "، أنت المدّعي: قل شكواك كاملة وبصراحة. ويا " + d.short + "، اسمع زين وجهّز ردّك.";
+          record("judge", "👨‍⚖️ القاضي أحمد النعيمي", "بسم الله نفتتح الجلسة. هذي محكمة بو شنب، وأنا القاضي، وكلمتي هي الفصل. يا " + p.short + "، تفضّل: قل شكواك كاملة — شو صار وشو تبغا من " + d.short + "؟ ويا " + d.short + "، اسمع للآخر وجهّز ردّك، دورك جاي.");
+          busy = true;
+          speak(p, "المدّعي").then(function () {
+            lastJudgeText = "سمعنا المدّعي " + p.short + ". الحين يا " + d.short + ": سمعت الشكوى بنفسك — شو ردّك على هالكلام؟ أنكر ولا تعترف؟";
+            record("judge", "👨‍⚖️ القاضي أحمد النعيمي", "سمعنا المدّعي. الحين يا " + d.short + " — سمعت الكلام اللي انقال عنك بنفسك. شو ردّك؟ المحكمة تسمعك.");
+            return speak(d, "المدّعى عليه");
+          }).then(function () { busy = false; });
+        });
+
+        /* ----- القاضي يتكلم وطرف يرد ----- */
+        function judgeAsk() {
+          if (busy) return;
+          var text = $("courtJudgeInput").value.trim();
+          if (!started) { askHintEl.textContent = "ابدأ المحاكمة أولاً بزر «افتتاح الجلسة» — بعدها اسأل الأطراف مثل ما تبغا."; return; }
+          if (!text) { askHintEl.textContent = "اكتب كلامك كقاضٍ أولاً — سؤال أو مواجهة — وبعدها اضغط الزر."; $("courtJudgeInput").focus(); return; }
+          var target = partyById(selT.value);
+          if (!target) { askHintEl.textContent = "اختر منو يرد على كلامك."; return; }
+          askHintEl.textContent = "";
+          lastJudgeText = text;
+          record("judge", "👨‍⚖️ القاضي أحمد النعيمي ← " + target.short, text);
+          $("courtJudgeInput").value = "";
+          busy = true;
+          speak(target, roleOf(target)).then(function () { busy = false; });
+        }
+        $("courtAskBtn").addEventListener("click", judgeAsk);
+
+        /* ----- أزرار سريعة ----- */
+        document.querySelectorAll("[data-cq]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (busy) return;
+            if (!started) { hintEl.textContent = "ابدأ المحاكمة أولاً بزر «افتتاح الجلسة» — بعدها تشتغل الأزرار السريعة."; return; }
+            hintEl.textContent = "";
+            var p = partyById(selP.value), d = partyById(selD.value);
+            var kind = btn.getAttribute("data-cq");
+            busy = true;
+            if (kind === "face") {
+              lastJudgeText = "يا " + d.short + "، المدّعي " + p.short + " قال كلامه جدّامك وجدّام المحكمة. واجهه الحين: رد عليه نقطة نقطة، بدون لف ودوران.";
+              record("judge", "👨‍⚖️ القاضي أحمد النعيمي ← " + d.short, lastJudgeText);
+              speak(d, "المدّعى عليه").then(function () { busy = false; });
+            } else if (kind === "proof") {
+              lastJudgeText = "يا " + p.short + "، المحكمة تطلب دليلك: شو يثبت كلامك ضد " + d.short + "؟ اذكر دليلك بوضوح.";
+              record("judge", "👨‍⚖️ القاضي أحمد النعيمي ← " + p.short, lastJudgeText);
+              speak(p, "المدّعي").then(function () { busy = false; });
+            } else if (kind === "witness") {
+              var w = null;
+              for (var i = 0; i < parties.length; i++) { if (parties[i].id !== selP.value && parties[i].id !== selD.value) { w = parties[i]; break; } }
+              if (!w) { hintEl.textContent = "ما في شاهد أو طرف إضافي — أضف طرفاً جديداً من اليمين أولاً."; busy = false; return; }
+              lastJudgeText = "المحكمة تستدعي الشاهد " + w.short + ". تفضّل يا " + w.short + ": قل اللي شفته وسمعته بصراحة، بدون ما تجامل أي طرف.";
+              record("judge", "👨‍⚖️ القاضي أحمد النعيمي ← " + w.short, lastJudgeText);
+              speak(w, "شاهد / طرف إضافي").then(function () { busy = false; });
+            } else if (kind === "final") {
+              lastJudgeText = "آخر كلام يا " + p.short + ": مرافعتك الأخيرة باختصار قبل ما أنطق بالحكم.";
+              record("judge", "👨‍⚖️ القاضي أحمد النعيمي", "وصلنا للمرافعات الأخيرة. يا " + p.short + " اختصر، وبعدك يا " + d.short + " — وبعدها تنطق المحكمة بحكمها.");
+              speak(p, "المدّعي").then(function () {
+                lastJudgeText = "آخر كلام يا " + d.short + ": مرافعتك الأخيرة قبل الحكم — اختصر وقل أهم نقطة عندك.";
+                return speak(d, "المدّعى عليه");
+              }).then(function () { busy = false; });
+            } else { busy = false; }
+          });
+        });
+
+        /* ----- النطق بالحكم ----- */
+        var verdictType = "صلح بين الطرفين";
+        $("courtVerdictPicker").querySelectorAll(".verdict-pick").forEach(function (b) {
+          b.addEventListener("click", function () {
+            verdictType = b.getAttribute("data-verdict");
+            $("courtVerdictPicker").querySelectorAll(".verdict-pick").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          });
+        });
+        $("courtVerdictBtn").addEventListener("click", function () {
+          var p = partyById(selP.value), d = partyById(selD.value);
+          if (!started) { verdictHintEl.textContent = "ابدأ المحاكمة واسمع الطرفين أولاً — وبعدها انطق بالحكم."; return; }
+          var txt = $("courtVerdictText").value.trim();
+          if (!txt) {
+            txt = verdictType === "براءة" ? "ثبت للمحكمة إن " + d.short + " بريء من التهمة، والشكوى ما عليها دليل كافي." :
+              verdictType === "إدانة" ? "ثبت للمحكمة إن " + d.short + " غلطان، وعليه الاعتذار لـ" + p.short + " جدّام الكل وإصلاح اللي صار." :
+              "رأت المحكمة إن الصلح خير: يتصالح " + p.short + " و" + d.short + " جدّام الكل، وتنتهي القضية بدون زعل.";
+          }
+          verdictHintEl.textContent = "";
+          var full = "حكمت محكمة بو شنب برئاسة القاضي أحمد النعيمي: «" + verdictType + "» — " + txt + " وهذا الحكم نهائي، رُفعت الجلسة 🔨";
+          record("judge", "👨‍⚖️ القاضي أحمد النعيمي — النطق بالحكم", full);
+          record("system", "🏛️ انتهت الجلسة", "رُفعت جلسة قضية " + p.name + " ضد " + d.name + " — الحكم: " + verdictType + ". تقدر تبدأ قضية جديدة بأطراف ثانية من اليمين.");
+          $("courtBannerText").textContent = full;
+          $("courtBanner").hidden = false; $("courtBanner").style.display = "block";
+          $("courtBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      })();
+    </script>
+    <script>
+      /* ---------- قاعة محكمة بو شنب ثلاثية الأبعاد (Three.js) ----------
+         مثل المحكمة الحقيقية: القاضي أحمد في المنتصف على منصة قضاء مرتفعة،
+         المدّعي على اليمين، المدّعى عليه على اليسار، والشهود بجانب الأطراف وخلفهم.
+         التزامن مع سكربت المحكمة عبر window.__court3d.sync(parties, pId, dId)
+         وفقاعات الكلام فوق المتحدث عبر window.__court3d.bubble(id, text, role). */
+      (function () {
+        "use strict";
+        var stageEl = document.getElementById("courtStage");
+        var labelsEl = document.getElementById("courtLabels");
+        var errEl = document.getElementById("courtErr");
+        if (!stageEl || !labelsEl || typeof THREE === "undefined") return;
+        /* بناء المشهد مؤجَّل حتى تُفتح صفحة المحكمة أول مرة — حتى لا يبطّئ تحميل الصفحة الرئيسية.
+           واجهة __court3d جاهزة من الآن: sync يخزّن آخر حالة ويطبّقها عند البناء. */
+        var pendingSync = null, started3d = false;
+        var api = {
+          sync: function (parties, pId, dId) {
+            pendingSync = { parties: parties, pId: pId, dId: dId };
+            if (started3d && api._sync) api._sync(parties, pId, dId);
+          },
+          bubble: function (id, text, role) { if (started3d && api._bubble) api._bubble(id, text, role); }
+        };
+        window.__court3d = api;
+        function startCourt3d() { if (started3d) return; started3d = true; initCourt3d(); }
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { if (en.isIntersecting) { startCourt3d(); io.disconnect(); } });
+          }, { threshold: 0.04 });
+          io.observe(stageEl);
+        } else {
+          var waitVis = setInterval(function () {
+            if (stageEl.getClientRects().length) { clearInterval(waitVis); startCourt3d(); }
+          }, 700);
+        }
+
+        function initCourt3d() {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        var renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ antialias: true });
+        } catch (e) {
+          if (errEl) { errEl.style.display = "block"; errEl.textContent = "المتصفح لا يدعم العرض ثلاثي الأبعاد — المحاكمة نفسها شغالة عادي من محضر الجلسة تحت."; }
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+        stageEl.insertBefore(renderer.domElement, labelsEl);
+
+        var scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf0dcb2);
+        scene.fog = new THREE.Fog(0xf0dcb2, 55, 110);
+        var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
+
+        var hemi = new THREE.HemisphereLight(0xfff3e0, 0x8a6a48, 0.95); scene.add(hemi);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+        var sun = new THREE.DirectionalLight(0xfff1d6, 2.2);
+        sun.position.set(10, 20, 14);
+        sun.castShadow = true;
+        sun.shadow.mapSize.set(2048, 2048);
+        sun.shadow.camera.left = -20; sun.shadow.camera.right = 20;
+        sun.shadow.camera.top = 20; sun.shadow.camera.bottom = -20;
+        sun.shadow.camera.near = 1; sun.shadow.camera.far = 80;
+        sun.shadow.bias = -0.0004;
+        scene.add(sun);
+        var warm = new THREE.PointLight(0xffd9a0, 14, 42, 1.6);
+        warm.position.set(0, 4.4, -2); scene.add(warm);
+
+        /* ---------- helpers ---------- */
+        function M(color, rough, metal, extra) {
+          var m = new THREE.MeshStandardMaterial({ color: color, roughness: rough == null ? 0.85 : rough, metalness: metal || 0 });
+          if (extra) for (var k in extra) m[k] = extra[k];
+          return m;
+        }
+        function box(w, h, d, mat, x, y, z, parent) {
+          var ms = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+          ms.position.set(x, y, z);
+          ms.castShadow = true; ms.receiveShadow = true;
+          (parent || scene).add(ms);
+          return ms;
+        }
+        var signRedrawers = [];
+        function makeSign(text, w, h, bg, fg, border, fontPx) {
+          var c = document.createElement("canvas");
+          c.width = 512; c.height = Math.max(64, Math.round(512 * h / w));
+          var tex = new THREE.CanvasTexture(c);
+          tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+          function draw() {
+            var g = c.getContext("2d");
+            g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height);
+            if (border) { g.strokeStyle = border; g.lineWidth = 6; g.strokeRect(9, 9, c.width - 18, c.height - 18); }
+            g.fillStyle = fg;
+            g.font = "700 " + fontPx + "px 'IBM Plex Sans Arabic', Arial, sans-serif";
+            g.textAlign = "center"; g.textBaseline = "middle";
+            g.fillText(text, c.width / 2, c.height / 2 + 3);
+            tex.needsUpdate = true;
+          }
+          draw(); signRedrawers.push(draw);
+          return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(function () { signRedrawers.forEach(function (f) { f(); }); });
+        }
+
+        /* ---------- القاعة: أرضية وجدران وسجادة ---------- */
+        function floorTexture() {
+          var c = document.createElement("canvas"); c.width = c.height = 512;
+          var g = c.getContext("2d");
+          g.fillStyle = "#a87c50"; g.fillRect(0, 0, 512, 512);
+          var rows = 8, rh = 512 / rows;
+          for (var r = 0; r < rows; r++) {
+            g.fillStyle = "rgba(60,35,10," + (0.03 + (r % 3) * 0.02) + ")";
+            g.fillRect(0, r * rh, 512, rh);
+            g.fillStyle = "rgba(80,50,20,0.5)"; g.fillRect(0, r * rh, 512, 2);
+            var off = (r % 2) * 170;
+            g.fillRect((off + 120) % 512, r * rh, 2, rh);
+            g.fillRect((off + 370) % 512, r * rh, 2, rh);
+          }
+          var t = new THREE.CanvasTexture(c);
+          t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3);
+          t.colorSpace = THREE.SRGBColorSpace;
+          return t;
+        }
+        var floor = box(30, 0.3, 20, new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: 0.75 }), 0, -0.15, 0);
+        floor.castShadow = false;
+        var ground = new THREE.Mesh(new THREE.CircleGeometry(80, 40), M(0xe3c491, 1));
+        ground.rotation.x = -Math.PI / 2; ground.position.y = -0.33; scene.add(ground);
+        // سجادة حمراء من المدخل لين منصة القضاء
+        var carpet = box(3.4, 0.035, 14.6, M(0x8e2f26, 0.95), 0, 0.02, 1.6); carpet.castShadow = false;
+        box(0.14, 0.037, 14.6, M(0xd97706, 0.7), -1.78, 0.02, 1.6).castShadow = false;
+        box(0.14, 0.037, 14.6, M(0xd97706, 0.7), 1.78, 0.02, 1.6).castShadow = false;
+
+        var cream = M(0xf1e3c8, 0.95), wood = M(0x6e4a2c, 0.7), woodDark = M(0x54371f, 0.65);
+        box(30.6, 5.4, 0.3, cream, 0, 2.7, -10.15);                 // الجدار الخلفي
+        box(30.6, 1.8, 0.36, wood, 0, 0.9, -10.13);                 // كسوة خشبية
+        box(30.6, 0.16, 0.38, M(0xd97706, 0.55), 0, 1.86, -10.13);  // خط ذهبي
+        box(0.3, 5.4, 20.6, cream, -15.15, 2.7, 0);
+        box(0.3, 5.4, 20.6, cream, 15.15, 2.7, 0);
+        box(0.36, 1.8, 20.6, wood, -15.13, 0.9, 0);
+        box(0.36, 1.8, 20.6, wood, 15.13, 0.9, 0);
+        [-6.9, 6.9].forEach(function (cx) {                          // أعمدة بجانب المنصة
+          box(0.85, 5.4, 0.6, wood, cx, 2.7, -9.9);
+          box(1.05, 0.3, 0.75, M(0xd97706, 0.5), cx, 5.15, -9.9);
+          box(1.05, 0.3, 0.75, M(0xd97706, 0.5), cx, 0.28, -9.9);
+        });
+        var mainSign = makeSign("محكمة بو شنب", 8.4, 1.6, "#1e293b", "#eec27a", "#d97706", 68);
+        mainSign.position.set(0, 4.15, -9.96); scene.add(mainSign);
+
+        /* ---------- منصة القضاء المرتفعة في المنتصف ---------- */
+        box(12.4, 0.55, 5.2, woodDark, 0, 0.275, -7.3);                       // قاعدة المنصة
+        box(11.6, 0.05, 4.6, M(0x27364d, 0.98), 0, 0.575, -7.3).castShadow = false; // سجادة كحلية فوقها
+        box(2.6, 0.18, 0.7, wood, 0, 0.09, -4.32);                            // درجات المنصة
+        box(2.6, 0.37, 0.7, wood, 0, 0.185, -4.66);
+        var bench = new THREE.Group(); bench.position.set(0, 0.55, -6.35); scene.add(bench);
+        box(8.8, 1.18, 0.55, woodDark, 0, 0.59, 0, bench);
+        box(9.1, 0.09, 1.05, wood, 0, 1.22, 0.18, bench);
+        box(0.55, 1.18, 1.0, woodDark, -4.15, 0.59, 0.2, bench);
+        box(0.55, 1.18, 1.0, woodDark, 4.15, 0.59, 0.2, bench);
+        box(8.8, 0.14, 0.6, M(0xd97706, 0.5), 0, 1.06, 0.02, bench);
+        var benchSign = makeSign("منصة القضاء — القاضي أحمد النعيمي", 6.6, 0.78, "#1e293b", "#eec27a", "#d97706", 42);
+        benchSign.position.set(0, 0.58, 0.3); bench.add(benchSign);
+        // كرسي القاضي العالي خلف المنصة
+        var jchair = new THREE.Group(); jchair.position.set(0, 0.55, -8.45); scene.add(jchair);
+        box(1.15, 0.12, 1.0, woodDark, 0, 0.55, 0, jchair);
+        box(1.15, 1.95, 0.14, woodDark, 0, 1.5, -0.48, jchair);
+        box(0.95, 1.55, 0.06, M(0x8e2f26, 0.9), 0, 1.45, -0.4, jchair);
+        box(0.12, 0.55, 0.9, woodDark, -0.5, 0.27, 0, jchair);
+        box(0.12, 0.55, 0.9, woodDark, 0.5, 0.27, 0, jchair);
+        // ميزان العدالة الذهبي ومطرقة القاضي فوق المنصة
+        (function scales() {
+          var g = new THREE.Group(); g.position.set(-2.9, 1.83, -6.2); scene.add(g);
+          var gold = M(0xd9a441, 0.35, 0.8);
+          var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.55, 10), gold);
+          pole.position.y = 0.28; pole.castShadow = true; g.add(pole);
+          box(0.9, 0.045, 0.045, gold, 0, 0.56, 0, g);
+          [-0.4, 0.4].forEach(function (ox) {
+            var wire = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.22, 6), gold);
+            wire.position.set(ox, 0.44, 0); g.add(wire);
+            var pan = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.12, 0.05, 14), gold);
+            pan.position.set(ox, 0.32, 0); pan.castShadow = true; g.add(pan);
+          });
+          var bs = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.17, 0.05, 14), gold);
+          bs.position.y = 0.025; g.add(bs);
+        })();
+        (function gavel() {
+          var g = new THREE.Group(); g.position.set(2.9, 1.85, -6.15); g.rotation.z = 0.5; scene.add(g);
+          var handle = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 8), M(0x4e3520, 0.6));
+          handle.rotation.z = Math.PI / 2; handle.castShadow = true; g.add(handle);
+          box(0.24, 0.11, 0.11, M(0x4e3520, 0.6), 0.18, 0.03, 0, g);
+          var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.04, 16), M(0x54371f, 0.6));
+          pad.position.set(3.35, 1.79, -6.15); pad.castShadow = true; scene.add(pad);
+        })();
+        // رايتان بجانب المنصة
+        [[-5.4, 0xd97706], [5.4, 0x27364d]].forEach(function (f) {
+          var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 3.1, 8), M(0x707880, 0.35, 0.7));
+          pole.position.set(f[0], 0.55 + 1.55, -8.9); pole.castShadow = true; scene.add(pole);
+          var flag = box(1.15, 0.78, 0.04, M(f[1], 0.85), f[0] + 0.6, 0.55 + 2.65, -8.9);
+          flag.castShadow = true;
+        });
+
+        /* ---------- منصّات الأطراف: المدّعي يميناً والمدّعى عليه يساراً ---------- */
+        function makePodium(signText, signBg, x) {
+          var g = new THREE.Group(); g.position.set(x, 0, -2.85); scene.add(g);
+          box(1.15, 0.95, 0.6, woodDark, 0, 0.475, 0, g);
+          var top = box(1.32, 0.07, 0.82, wood, 0, 1.0, 0.02, g); top.rotation.x = -0.28;
+          box(1.15, 0.1, 0.62, M(0xd97706, 0.5), 0, 0.12, 0, g);
+          var s = makeSign(signText, 1.05, 0.5, signBg, "#ffffff", null, 54);
+          s.position.set(0, 0.55, 0.315); g.add(s);
+          return g;
+        }
+        makePodium("المدّعي", "#166534", 5.6);        // يمين القاعة
+        makePodium("المدّعى عليه", "#991b1b", -5.6);  // يسار القاعة
+
+        /* ---------- الحاجز الخشبي ومقاعد الجمهور ---------- */
+        function railRun(x0, x1) {
+          var g = new THREE.Group(); scene.add(g);
+          var len = x1 - x0, cx = (x0 + x1) / 2;
+          box(len, 0.09, 0.14, wood, cx, 0.92, 0.7, g);
+          box(len, 0.06, 0.1, wood, cx, 0.5, 0.7, g);
+          for (var x = x0 + 0.35; x < x1; x += 1.6) box(0.09, 0.92, 0.09, woodDark, x, 0.46, 0.7, g);
+        }
+        railRun(-13.5, -1.3); railRun(1.3, 13.5);
+        [4.8, 7.3].forEach(function (bz) {
+          var g = new THREE.Group(); g.position.set(0, 0, bz); scene.add(g);
+          box(11.5, 0.12, 0.6, wood, 0, 0.5, 0, g);
+          box(11.5, 0.75, 0.12, wood, 0, 0.95, 0.32, g);
+          box(0.14, 0.5, 0.55, woodDark, -5.4, 0.25, 0, g);
+          box(0.14, 0.5, 0.55, woodDark, 0, 0.25, 0, g);
+          box(0.14, 0.5, 0.55, woodDark, 5.4, 0.25, 0, g);
+        });
+        function makePlant(x, z) {
+          var g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+          var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.2, 0.42, 12), M(0xa4552f, 0.85));
+          pot.position.y = 0.21; pot.castShadow = true; g.add(pot);
+          var leaf = M(0x3e7d3a, 0.9, 0, { flatShading: true });
+          [[0, 1.05, 0, 0.46], [0.28, 1.22, 0.1, 0.32], [-0.26, 1.18, -0.08, 0.3]].forEach(function (p) {
+            var f = new THREE.Mesh(new THREE.IcosahedronGeometry(p[3], 0), leaf);
+            f.position.set(p[0], p[1], p[2]); f.castShadow = true; g.add(f);
+          });
+        }
+        makePlant(-13.6, 8.9); makePlant(13.6, 8.9); makePlant(-13.6, -9.2); makePlant(13.6, -9.2);
+        // مصابيح معلّقة
+        [[-5.5, -1], [5.5, -1], [0, -6]].forEach(function (p) {
+          var g = new THREE.Group(); g.position.set(p[0], 0, p[1]); scene.add(g);
+          var cord = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.4, 6), M(0x333333, 0.6));
+          cord.position.y = 5.6; g.add(cord);
+          var shade = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.52, 0.44, 20, 1, true), M(0x27364d, 0.5, 0.3, { side: THREE.DoubleSide }));
+          shade.position.y = 4.3; shade.castShadow = true; g.add(shade);
+          var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffdf9e }));
+          bulb.position.y = 4.12; g.add(bulb);
+        });
+
+        /* ---------- الأشخاص (نفس أسلوب شخصيات المكتب) ---------- */
+        function makePerson(look) {
+          var g = new THREE.Group();
+          var shirt = M(look.shirt, 0.75), skin = M(look.skin, 0.6), dark = M(0x2e2a26, 0.7);
+          box(0.17, 0.15, 0.44, dark, -0.12, 0.52, 0.17, g);
+          box(0.17, 0.15, 0.44, dark, 0.12, 0.52, 0.17, g);
+          var torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.215, 0.32, 6, 14), shirt);
+          torso.position.set(0, 0.92, 0); torso.rotation.x = 0.07; torso.castShadow = true; g.add(torso);
+          var armL = box(0.09, 0.09, 0.52, shirt, -0.27, 0.99, 0.22, g); armL.rotation.x = -0.25;
+          var armR = box(0.09, 0.09, 0.52, shirt, 0.27, 0.99, 0.22, g); armR.rotation.x = -0.25;
+          box(0.09, 0.05, 0.13, skin, -0.27, 0.9, 0.47, g);
+          box(0.09, 0.05, 0.13, skin, 0.27, 0.9, 0.47, g);
+          var headG = new THREE.Group(); headG.position.set(0, 1.44, 0.02); g.add(headG);
+          var head = new THREE.Mesh(new THREE.SphereGeometry(0.175, 24, 18), skin);
+          head.castShadow = true; headG.add(head);
+          if (look.ghutra) {
+            var gh = new THREE.Mesh(new THREE.SphereGeometry(0.192, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.62), M(0xf7f3ea, 0.9));
+            gh.position.y = 0.035; gh.castShadow = true; headG.add(gh);
+            var ag = new THREE.Mesh(new THREE.TorusGeometry(0.145, 0.022, 8, 24), M(0x14100c, 0.6));
+            ag.rotation.x = Math.PI / 2 - 0.25; ag.position.y = 0.115; headG.add(ag);
+            var dr = box(0.3, 0.36, 0.05, M(0xf7f3ea, 0.9), 0, -0.12, -0.16, headG); dr.rotation.x = 0.15;
+          } else {
+            var hair = new THREE.Mesh(new THREE.SphereGeometry(0.184, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.55), M(0x241a12, 0.85));
+            hair.position.y = 0.02; hair.castShadow = true; headG.add(hair);
+          }
+          return { group: g, head: headG, arms: [armL, armR] };
+        }
+        function hexOf(n) { return "#" + ("000000" + Number(n).toString(16)).slice(-6); }
+        function lookOf(party) {
+          var emp = null;
+          try { emp = (typeof empById === "function") ? empById(party.id) : null; } catch (e) { emp = null; }
+          if (emp) return { shirt: emp.shirt, skin: emp.skin, ghutra: !!emp.ceo };
+          var c = parseInt(String(party.color || "#445566").replace("#", ""), 16);
+          return { shirt: isNaN(c) ? 0x445566 : c, skin: 0xd9a075, ghutra: false };
+        }
+
+        /* ---------- المواضع: قاضٍ بالنص، مدّعٍ يمين، مدّعى عليه يسار، شهود حولهم ---------- */
+        function makeSlot(x, y, z, rotY, ringColor) {
+          var holder = new THREE.Group();
+          holder.position.set(x, y, z); holder.rotation.y = rotY;
+          scene.add(holder);
+          var anchor = new THREE.Object3D(); anchor.position.set(0, 2.08, 0); holder.add(anchor);
+          if (ringColor) {
+            var ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.64, 36),
+              new THREE.MeshBasicMaterial({ color: ringColor, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
+            ring.rotation.x = -Math.PI / 2; ring.position.set(x, y + 0.021, z); scene.add(ring);
+          }
+          var pill = document.createElement("div");
+          pill.className = "pill"; pill.style.display = "none";
+          labelsEl.appendChild(pill);
+          return { holder: holder, anchor: anchor, pill: pill, person: null, head: null, arms: null, partyId: null, key: "", speakUntil: 0 };
+        }
+        var judgeSlot = makeSlot(0, 0.55, -7.35, 0, 0xd97706);            // المنتصف — على المنصة
+        judgeSlot.pill.classList.add("ceo");
+        var plaintiffSlot = makeSlot(5.6, 0, -1.7, Math.PI, 0x16a34a);    // اليمين
+        var defendantSlot = makeSlot(-5.6, 0, -1.7, Math.PI, 0xdc2626);   // اليسار
+        var witnessSlots = [[9.4, -1.7], [-9.4, -1.7], [5.6, 2.4], [-5.6, 2.4], [2.9, 2.4], [-2.9, 2.4]].map(function (p) {
+          return makeSlot(p[0], 0, p[1], Math.PI, 0xb45309);              // بجانب الأطراف وخلفهم
+        });
+        var allSlots = [judgeSlot, plaintiffSlot, defendantSlot].concat(witnessSlots);
+
+        function disposeObj(o) {
+          o.traverse(function (n) {
+            if (n.geometry) n.geometry.dispose();
+            if (n.material) { (Array.isArray(n.material) ? n.material : [n.material]).forEach(function (m) { if (m.map) m.map.dispose(); m.dispose(); }); }
+          });
+        }
+        function setSlot(slot, party, roleLabel, dotColor) {
+          var key = (party ? party.id : "") + "|" + roleLabel;
+          if (slot.key === key && (party ? !!slot.person : !slot.person)) return;
+          slot.key = key;
+          if (slot.person) { slot.holder.remove(slot.person.group); disposeObj(slot.person.group); slot.person = null; slot.head = null; slot.arms = null; }
+          slot.partyId = party ? party.id : null;
+          if (!party) { slot.pill.style.display = "none"; return; }
+          var built = makePerson(lookOf(party));
+          slot.holder.add(built.group);
+          slot.person = built; slot.head = built.head; slot.arms = built.arms;
+          slot.pill.innerHTML = "";
+          var dot = document.createElement("span");
+          dot.className = "dot"; dot.style.background = dotColor;
+          slot.pill.appendChild(dot);
+          slot.pill.appendChild(document.createTextNode(party.short + " · " + roleLabel));
+          slot.pill.style.display = "inline-flex";
+        }
+        function findParty(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+        function sync(parties, pId, dId) {
+          if (!parties || !parties.length) return;
+          var judge = findParty(parties, "ahmed") || { id: "ahmed", name: "أحمد النعيمي", short: "أحمد", color: "#d97706" };
+          setSlot(judgeSlot, judge, "القاضي", "#d97706");
+          setSlot(plaintiffSlot, findParty(parties, pId), "المدّعي", "#16a34a");
+          setSlot(defendantSlot, findParty(parties, dId), "المدّعى عليه", "#dc2626");
+          var extras = parties.filter(function (p) { return p.id !== pId && p.id !== dId && p.id !== "ahmed"; });
+          witnessSlots.forEach(function (slot, i) { setSlot(slot, extras[i] || null, "شاهد", "#b45309"); });
+        }
+
+        /* ---------- فقاعات الكلام فوق المتحدث ---------- */
+        var bubbles = [];
+        function bubble(partyId, text, roleKey) {
+          var slot = null;
+          var byRole = roleKey === "judge" ? judgeSlot : roleKey === "plaintiff" ? plaintiffSlot : roleKey === "defendant" ? defendantSlot : null;
+          if (byRole && byRole.partyId === partyId && byRole.person) slot = byRole;
+          if (!slot) allSlots.forEach(function (s) { if (!slot && s.partyId === partyId && s.person) slot = s; });
+          if (!slot) return;
+          for (var i = bubbles.length - 1; i >= 0; i--) {
+            if (bubbles[i].slot === slot) { bubbles[i].el.remove(); bubbles.splice(i, 1); }
+          }
+          var el = document.createElement("div");
+          el.className = "speech";
+          var t = String(text || "");
+          el.textContent = t.length > 130 ? t.slice(0, 130) + "…" : t;
+          labelsEl.appendChild(el);
+          var dur = Math.max(3800, Math.min(8500, 2600 + t.length * 26));
+          bubbles.push({ slot: slot, el: el, until: Date.now() + dur });
+          slot.speakUntil = Date.now() + dur;
+        }
+        api._sync = sync; api._bubble = bubble;
+
+        /* ---------- الكاميرا: تدوير وتقريب مثل المكتب ---------- */
+        var HOME = { theta: 0.42, phi: 1.0, radius: 29, tx: 0, ty: 1.1, tz: -2.2 };
+        var cam = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
+        var camGoal = null;
+        function applyCam() {
+          var sp = Math.sin(cam.phi);
+          camera.position.set(
+            cam.tx + cam.radius * sp * Math.sin(cam.theta),
+            cam.ty + cam.radius * Math.cos(cam.phi),
+            cam.tz + cam.radius * sp * Math.cos(cam.theta)
+          );
+          camera.lookAt(cam.tx, cam.ty, cam.tz);
+        }
+        function clampCam() {
+          cam.theta = Math.atan2(Math.sin(cam.theta), Math.cos(cam.theta));
+          cam.phi = Math.max(0.55, Math.min(1.28, cam.phi));
+          cam.radius = Math.max(13, Math.min(46, cam.radius));
+        }
+        var pointers = new Map();
+        var lastPinch = 0;
+        var cvs = renderer.domElement;
+        cvs.addEventListener("pointerdown", function (e) {
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          camGoal = null;
+          try { cvs.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        });
+        cvs.addEventListener("pointermove", function (e) {
+          if (!pointers.has(e.pointerId)) return;
+          var prev = pointers.get(e.pointerId);
+          var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size === 1) {
+            cam.theta -= dx * 0.0052;
+            cam.phi -= dy * 0.0042;
+            clampCam();
+          } else if (pointers.size === 2) {
+            var pts = Array.from(pointers.values());
+            var d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            if (lastPinch > 0) { cam.radius *= lastPinch / d; clampCam(); }
+            lastPinch = d;
+          }
+        });
+        function endPointer(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = 0; }
+        cvs.addEventListener("pointerup", endPointer);
+        cvs.addEventListener("pointercancel", endPointer);
+        stageEl.addEventListener("wheel", function (e) {
+          e.preventDefault();
+          camGoal = null;
+          cam.radius *= 1 + e.deltaY * 0.0011;
+          clampCam();
+        }, { passive: false });
+        document.getElementById("courtZin").addEventListener("click", function () {
+          camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.max(13, cam.radius * 0.78), tx: cam.tx, ty: cam.ty, tz: cam.tz };
+        });
+        document.getElementById("courtZout").addEventListener("click", function () {
+          camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.min(46, cam.radius * 1.28), tx: cam.tx, ty: cam.ty, tz: cam.tz };
+        });
+        document.getElementById("courtZreset").addEventListener("click", function () {
+          camGoal = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
+        });
+
+        /* ---------- اللافتات والفقاعات على الشاشة ---------- */
+        var projV = new THREE.Vector3();
+        function placeEl(el, anchor, w, h, lift) {
+          projV.setFromMatrixPosition(anchor.matrixWorld);
+          projV.project(camera);
+          if (projV.z > 1 || projV.z < -1) { el.style.display = "none"; return false; }
+          el.style.display = "";
+          var px = (projV.x * 0.5 + 0.5) * w;
+          var py = (-projV.y * 0.5 + 0.5) * h;
+          el.style.left = Math.max(70, Math.min(w - 70, px)) + "px";
+          el.style.top = Math.max(lift, py) + "px";
+          return true;
+        }
+        function updateLabels() {
+          var w = stageEl.clientWidth, h = stageEl.clientHeight, now = Date.now();
+          allSlots.forEach(function (s) {
+            if (!s.person) { s.pill.style.display = "none"; return; }
+            if (placeEl(s.pill, s.anchor, w, h, 26)) s.pill.style.display = "inline-flex";
+          });
+          for (var i = bubbles.length - 1; i >= 0; i--) {
+            var b = bubbles[i];
+            if (now > b.until) { b.el.remove(); bubbles.splice(i, 1); continue; }
+            placeEl(b.el, b.slot.anchor, w, h, 74);
+            b.el.style.top = Math.max(74, parseFloat(b.el.style.top || "0") - 30) + "px";
+          }
+        }
+
+        /* ---------- الحجم والحلقة (ترسم فقط وصفحة المحكمة مفتوحة) ---------- */
+        function resize() {
+          var w = stageEl.clientWidth, h = stageEl.clientHeight;
+          if (!w || !h) return;
+          renderer.setSize(w, h);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          if (w / h < 0.9 && cam.radius === HOME.radius && !camGoal) { cam.radius = 40; cam.phi = 1.06; }
+        }
+        new ResizeObserver(resize).observe(stageEl);
+        resize();
+
+        var clk = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!stageEl.getClientRects().length) return;
+          var w = stageEl.clientWidth, h = stageEl.clientHeight;
+          if (!w || !h) return;
+          var dt = Math.min(clk.getDelta(), 0.05);
+          var t = clk.elapsedTime;
+          if (camGoal) {
+            var k = 1 - Math.exp(-dt * 3.6);
+            ["theta", "phi", "radius", "tx", "ty", "tz"].forEach(function (f) { cam[f] += (camGoal[f] - cam[f]) * k; });
+            if (Math.abs(camGoal.radius - cam.radius) < 0.05 && Math.abs(camGoal.theta - cam.theta) < 0.01) camGoal = null;
+            clampCam();
+          }
+          if (!reduceMotion) {
+            var now = Date.now();
+            allSlots.forEach(function (s, i) {
+              if (!s.person) return;
+              var speaking = now < s.speakUntil;
+              s.person.group.position.y = Math.sin(t * (speaking ? 7 : 1.6) + i * 1.7) * (speaking ? 0.05 : 0.012);
+              if (s.arms) {
+                if (speaking) {
+                  s.arms[1].rotation.x = -1.2 + Math.sin(t * 6) * 0.25;
+                  s.arms[0].rotation.x = -0.25;
+                } else {
+                  s.arms[0].rotation.x = -0.25 + Math.sin(t * 6.5 + i * 1.7) * 0.045;
+                  s.arms[1].rotation.x = -0.25 + Math.cos(t * 6.5 + i * 1.7) * 0.045;
+                }
+              }
+              if (s.head) s.head.rotation.y = Math.sin(t * 0.45 + i * 1.7) * 0.14;
+            });
+          }
+          applyCam();
+          renderer.render(scene, camera);
+          updateLabels();
+        }
+        applyCam();
+        animate();
+
+        /* ---------- التزامن الابتدائي من القوائم الحالية ---------- */
+        (function initSync() {
+          var list = [];
+          if (typeof EMPLOYEES !== "undefined" && EMPLOYEES) {
+            EMPLOYEES.forEach(function (e) {
+              list.push({ id: e.id, name: e.name, short: e.short, job: e.role, color: e.ceo ? "#d97706" : hexOf(e.shirt) });
+            });
+          }
+          var sp = document.getElementById("courtPlaintiff"), sd = document.getElementById("courtDefendant");
+          sync(list, sp ? sp.value : null, sd ? sd.value : null);
+          if (pendingSync) sync(pendingSync.parties, pendingSync.pId, pendingSync.dId);
+        })();
+        }
       })();
     </script>
   </body>
