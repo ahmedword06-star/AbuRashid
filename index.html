@@ -965,28 +965,28 @@
       var EMPLOYEES = [
         { id: "ahmed",   name: "أحمد النعيمي", short: "أحمد", role: "المدير التنفيذي", room: "مكتب المدير التنفيذي",
           task: "إدارة الشركة والإشراف على كل الحسابات", platform: null, status: "working",
-          shirt: 0x24344d, skin: 0xc68863, ceo: true, pos: { x: 0, z: -8.6 } },
+          shirt: 0x24344d, skin: 0xc68863, ceo: true, homeRot: 0, pos: { x: 0, z: -9.9 } },
         { id: "mansour", name: "عتيق", short: "عتيق", role: "مسؤول حساب إنستغرام", room: "غرفة الإنستغرام",
           task: "إدارة حساب إنستغرام الشركة", platform: "instagram", status: "working",
-          shirt: 0x0e7a6d, skin: 0xd9a075, pos: { x: -13.7, z: -9.4 } },
+          shirt: 0x0e7a6d, skin: 0xd9a075, homeRot: 1.5708, pos: { x: -10.5, z: 2.6 } },
         { id: "ghaboush", name: "سبرو", short: "سبرو", role: "مسؤول حساب سناب شات", room: "غرفة السناب شات",
           task: "إدارة حساب سناب شات الشركة", platform: "snapchat", status: "meeting",
-          shirt: 0x6d4fa1, skin: 0xb97e56, pos: { x: 13.7, z: -9.4 } },
+          shirt: 0x6d4fa1, skin: 0xb97e56, homeRot: -1.5708, pos: { x: 10.5, z: 2.6 } },
         { id: "ibrahim", name: "إبراهيم", short: "إبراهيم", role: "مسؤول حساب واتساب", room: "غرفة الواتساب",
           task: "إدارة حساب واتساب الشركة والرد على العملاء", platform: "whatsapp", status: "working",
-          shirt: 0xc2691e, skin: 0xe0aa7e, pos: { x: 13.7, z: 6.0 } },
+          shirt: 0xc2691e, skin: 0xe0aa7e, homeRot: -1.117, pos: { x: 9.44, z: -2.0 } },
         { id: "khashae", name: "خاشع", short: "خاشع", role: "مسؤول حساب قيت هب", room: "غرفة قيت هب",
           task: "إدارة حساب قيت هب الشركة ورفع المشاريع والمستودعات", platform: "github", status: "working",
-          shirt: 0x2f3a4a, skin: 0xbf8a5f, pos: { x: -13.7, z: 6.0 } },
+          shirt: 0x2f3a4a, skin: 0xbf8a5f, homeRot: 1.117, pos: { x: -9.44, z: -2.0 } },
         { id: "nasha", name: "ناشع", short: "ناشع", role: "مراسل الشركة", room: "غرفة المراسلات",
           task: "توصيل الرسائل والمراسلات بين الغرف ونقل أخبار الشركة", platform: null, status: "working",
-          shirt: 0xc0392b, skin: 0xa06a42, messenger: true, pos: { x: 4.6, z: -1.4 } },
+          shirt: 0xc0392b, skin: 0xa06a42, messenger: true, homeRot: 0.6632, pos: { x: -6.46, z: -5.67 } },
         { id: "marhoun", name: "مرهون", short: "مرهون", role: "مسؤول حساب تيك توك", room: "غرفة التيك توك",
           task: "إدارة حساب تيك توك الشركة وصناعة الفيديوهات القصيرة ومتابعة الترندات", platform: "tiktok", status: "working",
-          shirt: 0x111827, skin: 0xc98d5f, pos: { x: 11.6, z: -1.6 } },
+          shirt: 0x111827, skin: 0xc98d5f, homeRot: -0.6632, pos: { x: 6.46, z: -5.67 } },
         { id: "shokolata", name: "شكولاته", short: "شكولاته", role: "مسؤول مقهى الشركة", room: "المقهى والاستراحة",
           task: "تحضير القهوة والمشروبات للموظفين والضيوف وإدارة مقهى الشركة والاستراحة", platform: null, status: "working",
-          shirt: 0xe8730c, skin: 0x8a5a34, pos: { x: 3.6, z: 7.4 } }
+          shirt: 0xe8730c, skin: 0x8a5a34, cafeWorker: true, homeRot: 0, pos: { x: 0, z: 1.5 } }
       ];
       var PLATFORMS = {
         instagram: { name: "إنستغرام", desc: "صور ومنشورات وستوري الشركة", handle: "@v2.199", color: "#d62976", emp: "mansour" },
@@ -1140,62 +1140,45 @@
         w.rotation.y = rotY || 0;
         return w;
       }
-      // CEO office (back centre, raised platform)
-      var plat = box(14.8, 0.18, 7.4, M(0x54677f, 0.8), 0, 0.09, -8.3); plat.castShadow = false;
-      box(13.2, 0.021, 6.4, M(0xd97706, 0.8), 0, 0.185, -8.3).castShadow = false;
-      box(12.8, 0.026, 6.0, M(0x27364d, 0.98), 0, 0.19, -8.3).castShadow = false;
-      wallRun(-4.3, -4.6, 6.2, 0, 2.5, ceoPartMat);
-      wallRun(4.3, -4.6, 6.2, 0, 2.5, ceoPartMat);
-      wallRun(-7.4, -8.3, 7.4, Math.PI / 2, 2.5, ceoPartMat);
-      wallRun(7.4, -8.3, 7.4, Math.PI / 2, 2.5, ceoPartMat);
+      // مكتب المدير التنفيذي — في أعلى القوس (الشمال)، الأكبر والأوضح، على منصّة مرتفعة
+      // في رأس نصف الدائرة، يواجه الساحة والمقهى في قلبها مباشرة وبابه في النص مكشوف
+      var plat = box(11.4, 0.18, 4.9, M(0x54677f, 0.8), 0, 0.09, -9.55); plat.castShadow = false;
+      box(10.2, 0.021, 4.1, M(0xd97706, 0.8), 0, 0.185, -9.55).castShadow = false;
+      box(9.8, 0.026, 3.8, M(0x27364d, 0.98), 0, 0.19, -9.55).castShadow = false;
+      wallRun(-3.55, -7.1, 4.3, 0, 2.5, ceoPartMat); // واجهة مكتب المدير — جهة من الباب
+      wallRun(3.55, -7.1, 4.3, 0, 2.5, ceoPartMat);  // واجهة مكتب المدير — الجهة الثانية (الباب في النص بينهما)
+      wallRun(-5.7, -9.55, 4.9, Math.PI / 2, 2.5, ceoPartMat);
+      wallRun(5.7, -9.55, 4.9, Math.PI / 2, 2.5, ceoPartMat);
       var ceoSign = makeSign("مكتب المدير التنفيذي", 5.6, 1.1, "#1e293b", "#eec27a", "#d97706", 52);
-      ceoSign.position.set(0, 2.05, -4.5); scene.add(ceoSign);
-      // Ateeq — Instagram room (back left) — غرفة صغيرة خاصة: ٦٫٦ × ٥٫٢ فقط (كانت ٩٫٦ × ٦٫٢)
-      wallRun(-10.4, -9.4, 5.2, Math.PI / 2, 2.3);
-      wallRun(-15.65, -6.8, 2.7, 0, 2.3);
-      wallRun(-11.75, -6.8, 2.7, 0, 2.3);
-      var s1 = makeSign("غرفة الإنستغرام", 3.6, 0.88, "#fffdf7", "#1e293b", "#d97706", 54);
-      s1.position.set(-13.7, 2.0, -6.7); scene.add(s1);
-      // Ghaboush — Snapchat room (back right) — غرفة صغيرة خاصة مثل الإنستغرام
-      wallRun(10.4, -9.4, 5.2, Math.PI / 2, 2.3);
-      wallRun(15.65, -6.8, 2.7, 0, 2.3);
-      wallRun(11.75, -6.8, 2.7, 0, 2.3);
-      var s2 = makeSign("غرفة السناب شات", 3.6, 0.88, "#fffdf7", "#1e293b", "#d97706", 54);
-      s2.position.set(13.7, 2.0, -6.7); scene.add(s2);
-      // Ibrahim — WhatsApp room (front right) — غرفة صغيرة خاصة مغلقة: ٦٫٦ × ٥٫٦ (كانت تمتد لآخر الأرضية)
-      wallRun(10.4, 6.2, 5.6, Math.PI / 2, 2.3);
-      wallRun(11.75, 3.4, 2.7, 0, 2.3);
-      wallRun(15.65, 3.4, 2.7, 0, 2.3);
-      wallRun(11.5, 9.0, 2.2, 0, 2.3);
-      wallRun(15.9, 9.0, 2.2, 0, 2.3);
-      var s3 = makeSign("غرفة الواتساب", 3.6, 0.88, "#fffdf7", "#1e293b", "#d97706", 54);
-      s3.position.set(13.7, 2.0, 3.49); scene.add(s3);
-      // Khashae — GitHub room (front left, mirror of WhatsApp room) — غرفة صغيرة خاصة مثل الواتساب
-      wallRun(-10.4, 6.2, 5.6, Math.PI / 2, 2.3);
-      wallRun(-11.75, 3.4, 2.7, 0, 2.3);
-      wallRun(-15.65, 3.4, 2.7, 0, 2.3);
-      wallRun(-11.5, 9.0, 2.2, 0, 2.3);
-      wallRun(-15.9, 9.0, 2.2, 0, 2.3);
-      var s4 = makeSign("غرفة قيت هب", 3.6, 0.88, "#fffdf7", "#1e293b", "#d97706", 54);
-      s4.position.set(-13.7, 2.0, 3.49); scene.add(s4);
-      // Nasha — correspondence room: غرفة خاصة مغلقة بجدران كاملة وباب أمامي (وسط المكتب)
-      wallRun(4.8, -4.42, 4.8, 0, 2.3);
-      wallRun(2.4, -2.0, 4.84, Math.PI / 2, 2.3);
-      wallRun(7.2, -2.0, 4.84, Math.PI / 2, 2.3);
-      wallRun(3.25, 0.4, 1.7, 0, 2.3);
-      wallRun(6.15, 0.4, 2.1, 0, 2.3);
-      var s5 = makeSign("غرفة المراسلات", 3.6, 0.88, "#fffdf7", "#1e293b", "#d97706", 54);
-      s5.position.set(4.6, 2.0, 0.49); scene.add(s5);
-      // Marhoun — TikTok room: غرفة خاصة مغلقة بجدران كاملة وباب أمامي + إضاءة التصوير داخلها
-      wallRun(11.8, -4.42, 5.6, 0, 2.3);
-      wallRun(9.0, -2.0, 4.84, Math.PI / 2, 2.3);
-      wallRun(14.6, -2.0, 4.84, Math.PI / 2, 2.3);
-      wallRun(10.05, 0.4, 2.1, 0, 2.3);
-      wallRun(13.25, 0.4, 2.3, 0, 2.3);
-      var s6 = makeSign("غرفة التيك توك", 3.6, 0.88, "#111827", "#ffffff", "#22d3ee", 54);
-      s6.position.set(11.6, 2.0, 0.49); scene.add(s6);
+      ceoSign.position.set(0, 2.05, -7.0); scene.add(ceoSign);
+      // قوس المكاتب — الغرف الست على نصف دائرة مرتّبة حول الساحة الوسطية: ثلاث على قوس
+      // اليسار وثلاث على قوس اليمين بزوايا متساوية (٩٠°، ٦٤°، ٣٨° من كل جهة)، وكل غرفة
+      // مبنية في إطارها المحلي ثم مُدارة بزاوية القوس بحيث بابها وواجهتها يطلّان على
+      // الساحة والمقهى في قلبها، ومكتب المدير في قمّة القوس شمالاً يكمل نصف الدائرة
+      function arcRoom(emp, text, bg, fg, border) {
+        var g = new THREE.Group();
+        g.position.set(emp.pos.x, 0, emp.pos.z);
+        g.rotation.y = emp.homeRot || 0;
+        scene.add(g);
+        box(4.4, 2.3, 0.14, partMat, 0, 1.15, -2.3, g);   // الجدار الخلفي للغرفة
+        box(0.14, 2.3, 4.6, partMat, -2.0, 1.15, 0, g);  // الجدار الجانبي
+        box(0.14, 2.3, 4.6, partMat, 2.0, 1.15, 0, g);   // الجدار الجانبي الثاني
+        box(1.3, 2.3, 0.14, partMat, -1.35, 1.15, 2.3, g); // واجهة الغرفة — جهة من الباب
+        box(1.7, 2.3, 0.14, partMat, 1.15, 1.15, 2.3, g);  // واجهة الغرفة — الجهة الثانية من الباب
+        var s = makeSign(text, 3.6, 0.88, bg, fg, border, 54);
+        s.position.set(0, 2.0, 2.39); g.add(s);
+      }
+      // قوس اليسار
+      arcRoom(empById("mansour"), "غرفة الإنستغرام", "#fffdf7", "#1e293b", "#d97706");
+      arcRoom(empById("khashae"), "غرفة قيت هب", "#fffdf7", "#1e293b", "#d97706");
+      arcRoom(empById("nasha"), "غرفة المراسلات", "#fffdf7", "#1e293b", "#d97706");
+      // قوس اليمين
+      arcRoom(empById("marhoun"), "غرفة التيك توك", "#111827", "#ffffff", "#22d3ee");
+      arcRoom(empById("ibrahim"), "غرفة الواتساب", "#fffdf7", "#1e293b", "#d97706");
+      arcRoom(empById("ghaboush"), "غرفة السناب شات", "#fffdf7", "#1e293b", "#d97706");
+      // (الغرف الست كلها على القوس حول الساحة — لا غرفة في الوسط: الوسط للساحة والمقهى)
       (function ringLight() {
-        var g = new THREE.Group(); g.position.set(13.15, 0, -0.45); g.rotation.y = -0.55;
+        var g = new THREE.Group(); g.position.set(8.6, 0, 9.6); g.rotation.y = -0.55;
         var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.5, 8), M(0x22262c, 0.5));
         pole.position.y = 0.75; pole.castShadow = true; g.add(pole);
         var bs2 = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.04, 14), M(0x22262c, 0.5));
@@ -1331,31 +1314,46 @@
         var grp = new THREE.Group();
         var baseY = emp.ceo ? 0.18 : 0;
         var px = emp.pos.x, pz = emp.pos.z;
+        // كل مكتب على القوس مُدار بزاوية غرفته (homeRot) بحيث يواجه صاحبه الساحة والمقهى:
+        // الإحداثيات المحلية (lx باتجاه يمين الجالس، lz قدّامه) تُحوَّل لمواقع عالمية حول نقطة المكتب
+        var rot = emp.homeRot || 0;
+        var cosR = Math.cos(rot), sinR = Math.sin(rot);
+        function L(lx, lz) { return { x: px + lx * cosR + lz * sinR, z: pz - lx * sinR + lz * cosR }; }
+        var c0 = L(0, 0);
         var ring = new THREE.Mesh(new THREE.RingGeometry(0.52, 0.67, 36),
           new THREE.MeshBasicMaterial({ color: STATUSES[emp.status].color, transparent: true, opacity: 0.9, side: THREE.DoubleSide }));
-        ring.rotation.x = -Math.PI / 2; ring.position.set(px, baseY + 0.021, pz); grp.add(ring);
-        var chair = makeChair(emp.ceo ? 0xc08a2d : 0x334155);
-        chair.position.set(px, baseY, pz); grp.add(chair);
+        ring.rotation.x = -Math.PI / 2; ring.position.set(c0.x, baseY + 0.021, c0.z); grp.add(ring);
         var person = makePerson(emp);
-        person.position.set(px, baseY, pz); grp.add(person);
-        var dw = big ? 3.3 : 2.3, dz = pz + 0.85;
-        var deskMat = M(emp.ceo ? 0x33415e : 0x7d8ea3, 0.55);
-        var legMat = M(0x44506b, 0.7);
-        box(dw, 0.07, 0.95, deskMat, px, baseY + 0.74, dz, grp);
-        box(0.08, 0.72, 0.85, legMat, px - dw / 2 + 0.1, baseY + 0.37, dz, grp);
-        box(0.08, 0.72, 0.85, legMat, px + dw / 2 - 0.1, baseY + 0.37, dz, grp);
-        box(0.62, 0.03, 0.22, M(0x2b2f36, 0.5), px, baseY + 0.79, dz + 0.16, grp);
-        var mug = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.11, 12), M(0xd97706, 0.5));
-        mug.position.set(px + dw / 2 - 0.34, baseY + 0.83, dz + 0.14); mug.castShadow = true; grp.add(mug);
-        var paper = box(0.4, 0.012, 0.55, M(0xffffff, 0.95), px - dw / 2 + 0.42, baseY + 0.785, dz + 0.04, grp);
-        paper.rotation.y = 0.2;
-        if (big) {
-          var m1 = makeMonitor(emp.platform, 1.0); m1.position.set(px - 0.72, baseY + 0.78, dz - 0.2); m1.rotation.y = 0.3; grp.add(m1);
-          var m2 = makeMonitor(emp.platform, 1.0); m2.position.set(px + 0.72, baseY + 0.78, dz - 0.2); m2.rotation.y = -0.3; grp.add(m2);
-        } else {
-          var mon = makeMonitor(emp.platform, 1.05); mon.position.set(px, baseY + 0.78, dz - 0.2); grp.add(mon);
+        person.position.set(c0.x, baseY, c0.z); person.rotation.y = rot; grp.add(person);
+        if (!emp.cafeWorker) {
+          var chair = makeChair(emp.ceo ? 0xc08a2d : 0x334155);
+          chair.position.set(c0.x, baseY, c0.z); chair.rotation.y = rot; grp.add(chair);
+          var dw = big ? 3.3 : 2.3;
+          var deskMat = M(emp.ceo ? 0x33415e : 0x7d8ea3, 0.55);
+          var legMat = M(0x44506b, 0.7);
+          var dc = L(0, 0.85);
+          var deskTop = box(dw, 0.07, 0.95, deskMat, dc.x, baseY + 0.74, dc.z, grp); deskTop.rotation.y = rot;
+          var lg1 = L(-dw / 2 + 0.1, 0.85), lg2 = L(dw / 2 - 0.1, 0.85);
+          var leg1 = box(0.08, 0.72, 0.85, legMat, lg1.x, baseY + 0.37, lg1.z, grp); leg1.rotation.y = rot;
+          var leg2 = box(0.08, 0.72, 0.85, legMat, lg2.x, baseY + 0.37, lg2.z, grp); leg2.rotation.y = rot;
+          var kb = L(0, 1.01);
+          var kbMesh = box(0.62, 0.03, 0.22, M(0x2b2f36, 0.5), kb.x, baseY + 0.79, kb.z, grp); kbMesh.rotation.y = rot;
+          var mg = L(dw / 2 - 0.34, 0.99);
+          var mug = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.11, 12), M(0xd97706, 0.5));
+          mug.position.set(mg.x, baseY + 0.83, mg.z); mug.castShadow = true; grp.add(mug);
+          var pp = L(-dw / 2 + 0.42, 0.89);
+          var paper = box(0.4, 0.012, 0.55, M(0xffffff, 0.95), pp.x, baseY + 0.785, pp.z, grp);
+          paper.rotation.y = rot + 0.2;
+          if (big) {
+            var mp1 = L(-0.72, 0.65), mp2 = L(0.72, 0.65);
+            var m1 = makeMonitor(emp.platform, 1.0); m1.position.set(mp1.x, baseY + 0.78, mp1.z); m1.rotation.y = rot + 0.3; grp.add(m1);
+            var m2 = makeMonitor(emp.platform, 1.0); m2.position.set(mp2.x, baseY + 0.78, mp2.z); m2.rotation.y = rot - 0.3; grp.add(m2);
+          } else {
+            var mp = L(0, 0.65);
+            var mon = makeMonitor(emp.platform, 1.05); mon.position.set(mp.x, baseY + 0.78, mp.z); mon.rotation.y = rot; grp.add(mon);
+          }
         }
-        var anchor = new THREE.Object3D(); anchor.position.set(px, baseY + 2.0, pz); grp.add(anchor);
+        var anchor = new THREE.Object3D(); anchor.position.set(c0.x, baseY + 2.0, c0.z); grp.add(anchor);
         emp._anchor = anchor; emp._ring = ring; emp._person = person;
         emp._baseY = baseY; emp._head = person.userData.head; emp._arms = person.userData.arms;
         scene.add(grp);
@@ -1364,10 +1362,10 @@
 
       /* CEO extras: guest chairs + bookshelf */
       [-1.15, 1.15].forEach(function (gx) {
-        var gc = makeChair(0x33415e); gc.position.set(gx, 0.18, -6.35); gc.rotation.y = Math.PI; scene.add(gc);
+        var gc = makeChair(0x33415e); gc.position.set(gx, 0.18, -7.85); gc.rotation.y = Math.PI; scene.add(gc);
       });
       (function makeShelf() {
-        var g = new THREE.Group(); g.position.set(-5.6, 0.18, -11.55);
+        var g = new THREE.Group(); g.position.set(-3.9, 0.18, -11.55);
         var frame = M(0x3a4a63, 0.6);
         box(2.5, 2.15, 0.3, frame, 0, 1.08, 0, g);
         var cols = [0xb03a2e, 0x2874a6, 0x1e8449, 0xb7950b, 0x6c3483, 0xe07b39, 0x117a65];
@@ -1383,16 +1381,16 @@
         }
         scene.add(g);
       })();
-      makePlant(6.3, -11.3, 1.15, 0.18);
+      makePlant(4.7, -11.35, 1.05, 0.18);
       makePlant(-15.9, -11.2, 1.1);
       makePlant(15.9, -11.2, 1.1);
-      makePlant(15.9, 8.7, 1.0);
+      makePlant(16.0, 3.4, 1.0);
       makePlant(-16.1, 10.6, 1.1);
       makePlant(-1.6, 11.0, 0.95);
 
       /* meeting table + sofa + front planters */
       (function meeting() {
-        var g = new THREE.Group(); g.position.set(-2.8, 0, 0.6);
+        var g = new THREE.Group(); g.position.set(-12.8, 0, 8.6);
         var rug = new THREE.Mesh(new THREE.CircleGeometry(3.0, 36), M(0x1fa8a0, 1));
         rug.rotation.x = -Math.PI / 2; rug.position.y = 0.012; rug.receiveShadow = true; g.add(rug);
         var top = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.1, 32), M(0x8a97a8, 0.55));
@@ -1417,7 +1415,7 @@
         window.__meetingBall = ball;
       })();
       (function sofa() {
-        var g = new THREE.Group(); g.position.set(-14.3, 0, 7.9); g.rotation.y = Math.PI;
+        var g = new THREE.Group(); g.position.set(12.8, 0, 8.6); g.rotation.y = Math.PI;
         var fab = M(0x46617e, 0.95), fab2 = M(0x557491, 0.95);
         box(3.2, 0.45, 1.15, fab, 0, 0.34, 0, g);
         box(3.2, 0.85, 0.28, fab, 0, 0.82, -0.46, g);
@@ -1427,7 +1425,7 @@
         box(1.42, 0.15, 0.92, fab2, 0.76, 0.62, 0.05, g);
         scene.add(g);
       })();
-      [-10.5, 0, 10.5].forEach(function (fx) {
+      [-7.8, 0, 7.8].forEach(function (fx) {
         var g = new THREE.Group(); g.position.set(fx, 0, 11.55);
         box(3.6, 0.52, 0.7, M(0x7d8ea3, 0.8), 0, 0.26, 0, g);
         [-1.1, 0, 1.1].forEach(function (ox) {
@@ -1437,41 +1435,44 @@
         scene.add(g);
       });
 
-      /* ---------- café & break area (front centre) ---------- */
+      /* ---------- المقهى — في وسط الساحة تماماً، قلب القوس ---------- */
       var CAFE_SEATS = [
-        { x: -4.4, z: 10.65, rot: Math.PI },
-        { x: 1.4, z: 10.65, rot: Math.PI }
+        { x: -3.4, z: 6.85, rot: Math.PI },
+        { x: 3.4, z: 6.85, rot: Math.PI }
       ];
       (function makeCafe() {
         var g = new THREE.Group(); scene.add(g);
-        var rug = box(10.6, 0.03, 4.5, M(0xef6461, 1), -1.5, 0.016, 8.95, g); rug.castShadow = false;
-        var rug2 = box(9.8, 0.034, 3.8, M(0xffd166, 1), -1.5, 0.018, 8.95, g); rug2.castShadow = false;
-        // coffee counter
-        box(6.2, 1.02, 0.85, M(0x14665a, 0.6), -1.5, 0.51, 7.15, g);
-        box(6.5, 0.08, 1.05, M(0xd97706, 0.5), -1.5, 1.06, 7.15, g);
-        box(5.6, 0.5, 0.06, M(0x1b7a6b, 0.7), -1.5, 0.45, 7.6, g);
+        // سجّاد دائري تحت جزيرة المقهى في قلب الساحة (مركزها ٠، ٢٫٦)
+        var rug = new THREE.Mesh(new THREE.CircleGeometry(4.9, 40), M(0xef6461, 1));
+        rug.rotation.x = -Math.PI / 2; rug.position.set(0, 0.014, 2.6); rug.receiveShadow = true; g.add(rug);
+        var rug2 = new THREE.Mesh(new THREE.CircleGeometry(4.15, 40), M(0xffd166, 1));
+        rug2.rotation.x = -Math.PI / 2; rug2.position.set(0, 0.017, 2.6); rug2.receiveShadow = true; g.add(rug2);
+        // كاونتر المقهى في الوسط بالضبط — وشكولاته واقف خلفه من جهة الشمال يواجه الزباين والمدير
+        box(5.6, 1.02, 0.95, M(0x14665a, 0.6), 0, 0.51, 2.6, g);
+        box(5.9, 0.08, 1.15, M(0xd97706, 0.5), 0, 1.06, 2.6, g);
+        box(5.0, 0.5, 0.06, M(0x1b7a6b, 0.7), 0, 0.45, 3.1, g);
         // coffee machine
-        box(0.95, 0.62, 0.58, M(0x22262c, 0.35, 0.6), -3.7, 1.41, 7.15, g);
-        box(0.5, 0.1, 0.3, M(0x707880, 0.3, 0.8), -3.7, 1.76, 7.15, g);
+        box(0.95, 0.62, 0.58, M(0x22262c, 0.35, 0.6), -1.9, 1.41, 2.6, g);
+        box(0.5, 0.1, 0.3, M(0x707880, 0.3, 0.8), -1.9, 1.76, 2.6, g);
         var spout = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.16, 10), M(0x707880, 0.3, 0.8));
-        spout.position.set(-3.7, 1.22, 7.32); g.add(spout);
+        spout.position.set(-1.9, 1.22, 2.82); g.add(spout);
         var mcup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.1, 12), M(0xffffff, 0.6));
-        mcup.position.set(-3.7, 1.15, 7.32); mcup.castShadow = true; g.add(mcup);
+        mcup.position.set(-1.9, 1.15, 2.82); mcup.castShadow = true; g.add(mcup);
         // cups & kettle on the counter
-        [-1.5, -0.95, 0.6].forEach(function (cx) {
+        [-0.6, 0.1, 1.1].forEach(function (cx) {
           var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.05, 0.1, 12), M(0xd97706, 0.5));
-          cup.position.set(cx, 1.15, 7.3); cup.castShadow = true; g.add(cup);
+          cup.position.set(cx, 1.15, 2.78); cup.castShadow = true; g.add(cup);
         });
         var kettle = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.3, 14), M(0x9aa2ab, 0.3, 0.8));
-        kettle.position.set(1.7, 1.25, 7.15); kettle.castShadow = true; g.add(kettle);
+        kettle.position.set(2.0, 1.25, 2.6); kettle.castShadow = true; g.add(kettle);
         var jar = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.26, 12), M(0xd97706, 0.4));
-        jar.position.set(2.35, 1.23, 7.2); jar.castShadow = true; g.add(jar);
+        jar.position.set(2.55, 1.23, 2.65); jar.castShadow = true; g.add(jar);
         // sign on two poles above the counter
-        box(0.07, 2.6, 0.07, M(0x44506b, 0.6), -4.35, 1.3, 7.12, g);
-        box(0.07, 2.6, 0.07, M(0x44506b, 0.6), 1.35, 1.3, 7.12, g);
+        box(0.07, 2.6, 0.07, M(0x44506b, 0.6), -2.65, 1.3, 2.58, g);
+        box(0.07, 2.6, 0.07, M(0x44506b, 0.6), 2.65, 1.3, 2.58, g);
         var cafeSign = makeSign("المقهى والاستراحة", 5.8, 1.05, "#1e293b", "#eec27a", "#d97706", 50);
-        cafeSign.position.set(-1.5, 2.45, 7.14); g.add(cafeSign);
-        // café tables with mugs + seats
+        cafeSign.position.set(0, 2.45, 2.6); g.add(cafeSign);
+        // café tables with mugs + seats — جنوب الكاونتر داخل الساحة
         function cafeTable(tx, tz) {
           var top = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.82, 0.07, 24), M(0x8a97a8, 0.5));
           top.position.set(tx, 0.74, tz); top.castShadow = true; top.receiveShadow = true; g.add(top);
@@ -1484,24 +1485,58 @@
           var vase = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.16, 10), M(0x0e7a6d, 0.6));
           vase.position.set(tx - 0.32, 0.86, tz - 0.1); g.add(vase);
         }
-        cafeTable(-4.4, 9.7);
-        cafeTable(1.4, 9.7);
+        cafeTable(-3.4, 5.9);
+        cafeTable(3.4, 5.9);
         CAFE_SEATS.forEach(function (s) {
           var ch = makeChair(0xef6461);
           ch.position.set(s.x, 0, s.z); ch.rotation.y = Math.PI; g.add(ch);
           var ch2 = makeChair(0x334155);
-          ch2.position.set(s.x + (s.x < 0 ? -1.15 : 1.15), 0, 9.7); ch2.rotation.y = s.x < 0 ? Math.PI / 2 : -Math.PI / 2; g.add(ch2);
+          ch2.position.set(s.x + (s.x < 0 ? -1.15 : 1.15), 0, 5.9); ch2.rotation.y = s.x < 0 ? Math.PI / 2 : -Math.PI / 2; g.add(ch2);
         });
-        // lounge bench on the side of the café
+        // lounge bench on the south side of the café island
         var fab = M(0x2e7d74, 0.95), fab2 = M(0x3f968b, 0.95);
-        var lg = new THREE.Group(); lg.position.set(-6.15, 0, 8.6); lg.rotation.y = Math.PI / 2; g.add(lg);
+        var lg = new THREE.Group(); lg.position.set(-5.9, 0, 5.4); lg.rotation.y = Math.PI / 2; g.add(lg);
         box(2.6, 0.45, 1.05, fab, 0, 0.34, 0, lg);
         box(2.6, 0.8, 0.26, fab, 0, 0.8, -0.42, lg);
         box(1.15, 0.15, 0.85, fab2, -0.62, 0.62, 0.05, lg);
         box(1.15, 0.15, 0.85, fab2, 0.62, 0.62, 0.05, lg);
       })();
-      makePlant(3.6, 7.5, 0.95);
-      makePlant(-6.4, 11.0, 0.9);
+      makePlant(4.8, 0.6, 0.9);
+      makePlant(-4.8, 4.9, 0.9);
+
+      /* الساحة الوسطية — دائرة مفتوحة وواضحة في قلب الشركة حول المقهى، تحيط بها غرف
+         القوس من الشمال والشرق والغرب، وتمتدّ جنوباً لساحة ثانية مفتوحة، ومن كل باب
+         ممرّ قصير يوصل لحلقة الساحة، وممرّ المدير الكحلي يمتدّ شمالاً من قلب الساحة
+         لباب مكتب المدير التنفيذي في قمّة القوس */
+      (function plaza() {
+        var disc = new THREE.Mesh(new THREE.CircleGeometry(6.9, 48), M(0xf3e3c2, 1));
+        disc.rotation.x = -Math.PI / 2; disc.position.set(0, 0.008, 2.6); disc.receiveShadow = true; scene.add(disc);
+        var discIn = new THREE.Mesh(new THREE.CircleGeometry(6.15, 48), M(0xf8ecd4, 1));
+        discIn.rotation.x = -Math.PI / 2; discIn.position.set(0, 0.011, 2.6); discIn.receiveShadow = true; scene.add(discIn);
+        var ringEdge = new THREE.Mesh(new THREE.RingGeometry(6.78, 6.98, 56), M(0xd97706, 0.8));
+        ringEdge.rotation.x = -Math.PI / 2; ringEdge.position.set(0, 0.013, 2.6); scene.add(ringEdge);
+        // ممرّات قصيرة من حلقة الساحة إلى أبواب غرف القوس الست
+        EMPLOYEES.forEach(function (emp) {
+          if (emp.ceo || emp.cafeWorker) return;
+          var dx = emp.pos.x, dz = emp.pos.z - 2.6;
+          var d = Math.hypot(dx, dz) || 1;
+          var mx = dx / d * 7.75, mz = 2.6 + dz / d * 7.75;
+          var strip = box(1.5, 0.028, 2.1, M(0xe9dcc0, 1), mx, 0.014, mz);
+          strip.rotation.y = Math.atan2(dx, dz);
+          strip.castShadow = false;
+        });
+        // الساحة الجنوبية المفتوحة
+        var srug = box(11, 0.03, 3.6, M(0xf3e3c2, 1), 0, 0.016, 9.2); srug.castShadow = false;
+        var sinner = box(9.8, 0.034, 2.6, M(0xf8ecd4, 1), 0, 0.018, 9.2); sinner.castShadow = false;
+        box(11.4, 0.036, 0.28, M(0xd97706, 0.8), 0, 0.019, 7.5).castShadow = false;
+        box(11.4, 0.036, 0.28, M(0xd97706, 0.8), 0, 0.019, 10.9).castShadow = false;
+        // ممرّ المدير: سجّاد كحلي بحواف ذهبية من قلب الساحة شمالاً إلى باب مكتب المدير في قمّة القوس
+        var runner = box(3.2, 0.03, 3.4, M(0x27364d, 1), 0, 0.016, -5.6); runner.castShadow = false;
+        box(0.22, 0.036, 3.4, M(0xd97706, 0.8), -1.49, 0.019, -5.6).castShadow = false;
+        box(0.22, 0.036, 3.4, M(0xd97706, 0.8), 1.49, 0.019, -5.6).castShadow = false;
+        makePlant(-3.6, -3.4, 0.9);
+        makePlant(3.6, -3.4, 0.9);
+      })();
 
       /* pendant lamps */
       var lampLights = [], bulbMats = [];
@@ -1518,12 +1553,14 @@
         lampLights.push(pl); bulbMats.push(bulb.material);
         scene.add(g);
       }
-      makePendant(0, -8.8); makePendant(-2.8, 0.6); makePendant(0, 2.2); makePendant(13.7, 6.0); makePendant(-1.5, 9.2); makePendant(-13.7, 6.0); makePendant(4.6, -1.4);
-      makePendant(-13.7, -9.4); makePendant(13.7, -9.4); makePendant(11.6, -1.6); makePendant(-8.9, -9.3); makePendant(8.9, -9.3);
+      makePendant(0, -9.5); makePendant(0, 2.6); makePendant(-8.9, -9.3); makePendant(8.9, -9.3);
+      makePendant(-10.5, 2.6); makePendant(-9.44, -2.0); makePendant(-6.46, -5.67); makePendant(6.46, -5.67); makePendant(9.44, -2.0); makePendant(10.5, 2.6);
+      makePendant(0, -4.4);
+      makePendant(-5.5, 9.2); makePendant(5.5, 9.2);
 
       /* ---------- camera controls ---------- */
       var meetingBall = window.__meetingBall || null;
-      var HOME = { theta: 0.52, phi: 0.97, radius: 37, tx: 0, ty: 0.6, tz: -1.0 };
+      var HOME = { theta: 0.52, phi: 0.97, radius: 37, tx: 0, ty: 0.6, tz: 0.4 };
       var cam = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
       var camGoal = null;
       var spinLeft = 0;
@@ -1608,7 +1645,8 @@
         spinLeft = Math.PI * 2;
       });
       function focusCam(emp) {
-        camGoal = { theta: 0.45, phi: 1.02, radius: 13.5, tx: emp.pos.x, ty: 1.05, tz: emp.pos.z + 0.5 };
+        var fr = emp.homeRot || 0;
+        camGoal = { theta: 0.45, phi: 1.02, radius: 13.5, tx: emp.pos.x + Math.sin(fr) * 0.5, ty: 1.05, tz: emp.pos.z + Math.cos(fr) * 0.5 };
       }
 
       /* ---------- day modes ---------- */
@@ -2223,12 +2261,13 @@
       });
       openRoom(currentRoomId, false);
 
-      /* ---------- الخادم المشترك: التعليمات والردود عبر Google Sheets ----------
+      /* ---------- الخادم المشترك عبر الوسيط: التعليمات والردود ----------
+         كل الاتصالات تروح للوسيط فقط، وهو يوصّلها للخادم ويضيف المفتاح عنده —
+         الصفحة ما تحمل أي مفتاح ولا أي قيمة سرية.
          الخادم هو مصدر الحقيقة: الإرسال يروح له أولاً، والغرف تجلب مهامها منه،
          والردود وتغيير الحالة تُحفظ فيه، والمدير يشوف كل شي منه.
          السلوك المحلي فوق يبقى احتياطياً فقط عند تعذّر الوصول للخادم. */
-      var SERVER_URL = "https://script.google.com/macros/s/AKfycbx0hIcqjqfhQWLxkFCiJ230vEg2KFgGlWjz8nr25b0HupN1Q6nItRNilrMoqB9EZe4/exec";
-      var SERVER_TOKEN = "df0c88efe3a552a84e1cc18a";
+      var SERVER_URL = "https://burashid-proxy.abrwd2326.workers.dev/";
       var serverOnline = false;
       var serverKnown = {};   // serverId -> { reply, status } آخر حالة معروفة من الخادم
       var ownSentIds = {};    // تعليمات أرسلها المدير من هذه الصفحة (فقاعتها ظاهرة أصلاً)
@@ -2250,7 +2289,7 @@
         });
       }
       function serverPost(action, fields) {
-        var body = { token: SERVER_TOKEN, action: action };
+        var body = { action: action };
         if (fields) for (var k in fields) body[k] = fields[k];
         return serverFetchJson(SERVER_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
       }
@@ -2308,14 +2347,18 @@
         updateRoomCounts();
       }
       function syncServer() {
-        return serverFetchJson(SERVER_URL + "?token=" + encodeURIComponent(SERVER_TOKEN), { method: "GET" }).then(function (res) {
-          if (!res || !res.ok || !res.instructions) {
-            if (serverOnline) { serverOnline = false; setServerStatus(); }
-            return false;
+        return serverPost("listInstructions", {}).then(function (res) {
+          if (res && res.ok && res.instructions) {
+            serverOnline = true; setServerStatus();
+            applyServerInstructions(res.instructions);
+            return true;
           }
-          serverOnline = true; setServerStatus();
-          applyServerInstructions(res.instructions);
-          return true;
+          /* مؤشر الاتصال: الوسيط يرد على GET بـ {ok:true} */
+          return serverFetchJson(SERVER_URL, { method: "GET" }).then(function (ping) {
+            var on = !!(ping && ping.ok);
+            if (on !== serverOnline) { serverOnline = on; setServerStatus(); }
+            return false;
+          });
         });
       }
       function serverTrySend(recId, text, cb) {
@@ -2347,6 +2390,41 @@
       }
       tickClock(); setInterval(tickClock, 1000);
 
+      /* ---------- مسارات القوس: كل الرحلات تدور عبر حلقة الساحة حول المقهى ----------
+         مركز الساحة (٠، ٢٫٦) والمقهى في قلبها؛ كل غرفة على القوس بابها يواجه المركز،
+         فالخروج من أي غرفة باتجاه المركز يمرّ من بابها، وحلقة الساحة (نصف قطر ٦٫٩)
+         هي الممرّ الدائري الذي يصل بين كل الأبواب والمقهى ومكتب المدير */
+      var PLAZA_C = { x: 0, z: 2.6 };
+      function fwdOf(emp) { var r = emp.homeRot || 0; return { x: Math.sin(r), z: Math.cos(r) }; }
+      function ringPt(x, z) {
+        var dx = x - PLAZA_C.x, dz = z - PLAZA_C.z, d = Math.hypot(dx, dz) || 1;
+        return { x: PLAZA_C.x + dx / d * 6.9, z: PLAZA_C.z + dz / d * 6.9 };
+      }
+      function doorFrontOf(emp) { var f = fwdOf(emp); return { x: emp.pos.x + f.x * 2.75, z: emp.pos.z + f.z * 2.75 }; }
+      function insideOf(emp) { var f = fwdOf(emp); return { x: emp.pos.x + f.x * 2.05, z: emp.pos.z + f.z * 2.05 }; }
+      // رحلة من موقع الموظف الحالي إلى داخل غرفة موظف ثانٍ (أو غرفته هو): خروج للحلقة، دوران عليها، ثم دخول من الباب
+      function tripToRoom(emp, target) {
+        var p = emp._person.position;
+        return { emp: emp, seg: 0, path: [
+          { x: p.x, z: p.z },
+          ringPt(p.x, p.z),
+          ringPt(target.pos.x, target.pos.z),
+          doorFrontOf(target),
+          insideOf(target)
+        ] };
+      }
+      // رحلة رجوع الموظف إلى داخل غرفته عبر الحلقة وبابها
+      function tripHomeArc(emp) {
+        var p = emp._person.position;
+        return { emp: emp, seg: 0, path: [
+          { x: p.x, z: p.z },
+          { x: (emp.pos.x < 0 ? -8.6 : 8.6), z: 5.6 },
+          ringPt(emp.pos.x, emp.pos.z),
+          doorFrontOf(emp),
+          { x: emp.pos.x, z: emp.pos.z }
+        ] };
+      }
+
       /* ---------- café trips: an employee goes for coffee & a break, then returns ---------- */
       var cafeStatusText = document.getElementById("cafeStatusText");
       var CAFE_WORKERS = EMPLOYEES.filter(function (e) { return !e.ceo && !e.messenger; });
@@ -2365,16 +2443,31 @@
         var seat = CAFE_SEATS[cafeRotation % CAFE_SEATS.length];
         cafeRotation++;
         if (quarrel && (quarrel.a === emp || quarrel.b === emp)) { cafeCountdown = 5; return; }
-        var doorZ = (emp.id === "ibrahim" || emp.id === "khashae") ? 1.2 : -3.6;
+        // يطلع من باب غرفته على القوس، يدور على حلقة الساحة حول المقهى، ثم ينزل من
+        // الجهة الجنوبية المفتوحة إلى مقعده عند طاولات المقهى في قلب الساحة
+        var path;
+        if (emp.cafeWorker) {
+          // شكولاته يلفّ من طرف الكاونتر الغربي وينزل لمقعده
+          path = [
+            { x: emp.pos.x, z: emp.pos.z },
+            { x: -4.9, z: 1.4 },
+            { x: -4.9, z: 4.9 },
+            { x: seat.x, z: 8.8 },
+            { x: seat.x, z: seat.z }
+          ];
+        } else {
+          path = [
+            { x: emp.pos.x, z: emp.pos.z },
+            ringPt(emp.pos.x, emp.pos.z),
+            { x: (emp.pos.x < 0 ? -8.6 : 8.6), z: 5.6 },
+            { x: seat.x, z: 8.8 },
+            { x: seat.x, z: seat.z }
+          ];
+        }
         cafeTrip = {
           emp: emp, seat: seat, phase: "walk", seg: 0, sitTimer: 0,
           prevStatus: emp.status,
-          path: [
-            { x: emp.pos.x, z: emp.pos.z },
-            { x: emp.pos.x, z: doorZ },
-            { x: seat.x, z: 1.5 },
-            { x: seat.x, z: seat.z }
-          ]
+          path: path
         };
         setStatus(emp, "break");
         setCafeText(emp.short + " طلع للمقهى — رايح يشرب قهوته ويرتاح شوي، ويرجع لمكتبه بعدها.");
@@ -2431,7 +2524,7 @@
         } else if (trip.phase === "return") {
           if (moveAlong(trip, dt, t)) {
             emp._person.position.set(emp.pos.x, emp._baseY, emp.pos.z);
-            emp._person.rotation.y = 0;
+            emp._person.rotation.y = emp.homeRot || 0;
             followPerson(emp);
             if (emp.status === "break") setStatus(emp, trip.prevStatus);
             cafeTrip = null;
@@ -2473,15 +2566,11 @@
       function startDelivery() {
         var target = deliveryQueue.shift();
         if (!target || !nashaEmp) return;
-        var p = nashaEmp._person.position;
+        // يطلع من باب غرفته على القوس، يدور على حلقة الساحة حول المقهى، ويدخل غرفة الهدف من بابها
+        var base = tripToRoom(nashaEmp, target);
         deliveryTrip = {
           emp: nashaEmp, target: target, phase: "go", seg: 0, wait: 0,
-          path: [
-            { x: p.x, z: p.z },
-            { x: 4.6, z: 0.9 },
-            { x: target.pos.x, z: 0.4 },
-            { x: target.pos.x, z: target.pos.z + 2.1 }
-          ]
+          path: base.path
         };
         setCafeText("🏃‍♂️ ناشع انطلق برسالتك إلى " + target.short + " — يوصلها لغرفته بنفسه ويرجع لك بالأخبار.");
       }
@@ -2492,7 +2581,7 @@
         if (trip.phase === "go") {
           if (moveAlong(trip, dt, t)) {
             trip.phase = "wait"; trip.wait = 2.4;
-            nashaEmp._person.rotation.y = Math.PI;
+            nashaEmp._person.rotation.y = Math.atan2(target.pos.x - nashaEmp._person.position.x, target.pos.z - nashaEmp._person.position.z);
             setCafeText("📬 ناشع وصل غرفة " + target.short + " وسلّم الرسالة — راجع لك الحين.");
           }
         } else if (trip.phase === "wait") {
@@ -2505,7 +2594,7 @@
         } else if (trip.phase === "back") {
           if (moveAlong(trip, dt, t)) {
             nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
-            nashaEmp._person.rotation.y = 0;
+            nashaEmp._person.rotation.y = nashaEmp.homeRot || 0;
             followPerson(nashaEmp);
             deliveryTrip = null;
             var line = DELIVERY_LINES[deliveryLineIdx % DELIVERY_LINES.length]; deliveryLineIdx++;
@@ -2560,7 +2649,9 @@
         var c = bossEmp._person.position;
         var dest = { x: Math.max(-4.5, Math.min(4.5, c.x + 0.4)), z: Math.min(9.5, c.z + 2.1) };
         greetTrip = { emp: nashaEmp, phase: "go", seg: 0, wait: 0,
-          path: [ { x: p.x, z: p.z }, { x: p.x, z: 0.8 }, { x: dest.x, z: dest.z } ] };
+          path: [ { x: p.x, z: p.z }, ringPt(p.x, p.z), { x: 0, z: -4.3 }, { x: dest.x, z: dest.z } ] };
+        // يطلع من باب غرفته على القوس، يدور على حلقة الساحة حول المقهى، ثم يمشي على ممرّ المدير
+        // شمالاً دغري لباب مكتب المدير التنفيذي في قمّة القوس — بدون ما يخترق أي جدار
         setCafeText("🏃‍♂️ ناشع انطلق يمشي لين مكتب المدير التنفيذي — رايح يسلّم على المدير بنفسه، مو بس يرد بالكلام!");
       }
       function updateGreetTrip(dt, t) {
@@ -2587,7 +2678,7 @@
         } else if (trip.phase === "back") {
           if (moveAlong(trip, dt, t)) {
             nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
-            nashaEmp._person.rotation.y = 0;
+            nashaEmp._person.rotation.y = nashaEmp.homeRot || 0;
             followPerson(nashaEmp);
             greetTrip = null;
             setCafeText("🏃‍♂️ رجع ناشع لغرفة المراسلات بعد ما سلّم على المدير — جاهز يوصل رسائلك الجاية ويسوي فتنته الخفيفة 😄");
@@ -2615,14 +2706,14 @@
       var ARGUE_B = ["إي نعم، وصلني الكلام كله! 😠", "ناشع قال لي بنفسه! 👀", "لا تنكر الحين! 😤", "سمعت وخلاص — أنا زعلان! 😠"];
       var peaceBtn = document.getElementById("makePeaceBtn");
       if (peaceBtn) peaceBtn.addEventListener("click", function () { endQuarrel(true); });
-      function doorZFor(emp) { if (emp.id === "marhoun") return 0.9; return (emp.id === "ibrahim" || emp.id === "khashae") ? 1.2 : -3.6; }
       function empTripTo(emp, dest) {
+        // من غرفته على القوس: خروج للحلقة حول المقهى، ثم نزول للساحة الجنوبية حيث نقطة التجمع
         var p = emp._person.position;
-        return { emp: emp, seg: 0, path: [ { x: p.x, z: p.z }, { x: emp.pos.x, z: doorZFor(emp) }, { x: dest.x, z: dest.z } ] };
+        return { emp: emp, seg: 0, path: [ { x: p.x, z: p.z }, ringPt(p.x, p.z), { x: dest.x, z: dest.z + 1.8 }, { x: dest.x, z: dest.z } ] };
       }
       function empTripHome(emp) {
-        var p = emp._person.position;
-        return { emp: emp, seg: 0, path: [ { x: p.x, z: p.z }, { x: emp.pos.x, z: doorZFor(emp) }, { x: emp.pos.x, z: emp.pos.z } ] };
+        var t = tripHomeArc(emp);
+        return { emp: emp, seg: 0, path: t.path };
       }
       function startQuarrel() {
         var pool = CAFE_WORKERS.filter(function (e) { return !(cafeTrip && cafeTrip.emp === e); });
@@ -2633,8 +2724,7 @@
         var claim = FITNA_CLAIMS[Math.floor(Math.random() * FITNA_CLAIMS.length)];
         quarrel = { a: a, b: b, claim: claim, phase: "whisperA", wait: 0, nashaOut: true,
           prevA: a.status, prevB: b.status, lineTimer: 0, lineIdx: 0, argueTimer: 0, nTrip: null, aTrip: null, bTrip: null };
-        var p = nashaEmp._person.position;
-        quarrel.nTrip = { emp: nashaEmp, seg: 0, path: [ { x: p.x, z: p.z }, { x: 4.6, z: 0.9 }, { x: a.pos.x, z: 0.4 }, { x: a.pos.x, z: a.pos.z + 2.1 } ] };
+        quarrel.nTrip = tripToRoom(nashaEmp, a);
         addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "🏃‍♂️ ناشع تحرّك بهمسة جديدة… رايح عند " + a.short + " و" + b.short + " — شكلها بتولع فتنة كلامية خفيفة للضحك 😏");
         setCafeText("😏 ناشع يحرّك فتنة خفيفة بين " + a.short + " و" + b.short + " — مشاجرة كلامية مرحة للضحك بس، وانت يا مدير تقدر تصلّح بينهم بأي وقت.");
       }
@@ -2671,15 +2761,13 @@
             if (q.wait <= 0) {
               if (q.phase === "whisperA") {
                 q.phase = "whisperB";
-                var p1 = nashaEmp._person.position;
-                q.nTrip = { emp: nashaEmp, seg: 0, path: [ { x: p1.x, z: p1.z }, { x: b.pos.x, z: 0.4 }, { x: b.pos.x, z: b.pos.z + 2.1 } ] };
+                q.nTrip = tripToRoom(nashaEmp, b);
               } else {
                 q.phase = "gather";
-                var p2 = nashaEmp._person.position;
-                q.nTrip = { emp: nashaEmp, seg: 0, path: [ { x: p2.x, z: p2.z }, { x: p2.x, z: 0.4 }, { x: 4.6, z: 0.9 }, { x: nashaEmp.pos.x, z: nashaEmp.pos.z } ] };
-                q.aTrip = empTripTo(a, { x: -1.15, z: 3.6 });
-                q.bTrip = empTripTo(b, { x: 1.15, z: 3.6 });
-                setCafeText("😤 " + a.short + " و" + b.short + " تحرّكوا لبعضهم في وسط المكتب — المشاجرة الكلامية بدت!");
+                q.nTrip = tripHomeArc(nashaEmp);
+                q.aTrip = empTripTo(a, { x: -1.15, z: 8.6 });
+                q.bTrip = empTripTo(b, { x: 1.15, z: 8.6 });
+                setCafeText("😤 " + a.short + " و" + b.short + " تحرّكوا لبعضهم في الساحة الجنوبية — المشاجرة الكلامية بدت!");
               }
             }
             return;
@@ -2697,7 +2785,7 @@
         } else if (q.phase === "gather") {
           if (q.nTrip && moveAlong(q.nTrip, dt, t)) {
             nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
-            nashaEmp._person.rotation.y = 0;
+            nashaEmp._person.rotation.y = nashaEmp.homeRot || 0;
             followPerson(nashaEmp);
             q.nTrip = null; q.nashaOut = false;
           }
@@ -2707,14 +2795,14 @@
             q.phase = "argue"; q.argueTimer = 17; q.lineTimer = 0; q.lineIdx = 0;
             setStatus(a, "angry"); setStatus(b, "angry");
             if (peaceBtn) peaceBtn.hidden = false;
-            addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "💥 بدأت المشاجرة الكلامية بين " + a.short + " و" + b.short + " في وسط المكتب! حالتهما صارت «زعلان / متضارب» — اضغط «صلّح بينهم» يا مدير أو خلّهم يتصالحون من نفسهم.");
+            addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "💥 بدأت المشاجرة الكلامية بين " + a.short + " و" + b.short + " في الساحة الجنوبية! حالتهما صارت «زعلان / متضارب» — اضغط «صلّح بينهم» يا مدير أو خلّهم يتصالحون من نفسهم.");
             setCafeText("💥 مشاجرة كلامية مرحة بين " + a.short + " و" + b.short + " — فقاعات غضب وحالة «متضارب»، وزر «صلّح بينهم» جاهز عندك يا مدير.");
           }
         } else if (q.phase === "argue") {
           if (q.nTrip) {
             if (moveAlong(q.nTrip, dt, t)) {
               nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
-              nashaEmp._person.rotation.y = 0;
+              nashaEmp._person.rotation.y = nashaEmp.homeRot || 0;
               followPerson(nashaEmp);
               q.nTrip = null; q.nashaOut = false;
             }
@@ -2743,7 +2831,7 @@
           if (q.nTrip) {
             if (moveAlong(q.nTrip, dt, t)) {
               nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
-              nashaEmp._person.rotation.y = 0;
+              nashaEmp._person.rotation.y = nashaEmp.homeRot || 0;
               followPerson(nashaEmp);
               q.nTrip = null; q.nashaOut = false;
             }
@@ -2753,7 +2841,7 @@
           if (aHome && bHome) {
             [a, b].forEach(function (e) {
               e._person.position.set(e.pos.x, e._baseY, e.pos.z);
-              e._person.rotation.y = 0;
+              e._person.rotation.y = e.homeRot || 0;
               followPerson(e);
             });
             quarrel = null;
@@ -2957,7 +3045,7 @@
         scene.add(g);
         var prev = ROOM_WORKERS.map(function (e) { return { emp: e, status: e.status }; });
         ROOM_WORKERS.forEach(function (e) { if (e.status !== "working") setStatus(e, "working"); });
-        inspector = { group: g, emp: fake, phase: "enter", tx: 0, tz: 2.6, prev: prev };
+        inspector = { group: g, emp: fake, phase: "enter", tx: 0, tz: 8.4, prev: prev };
         setCafeText("🚨 تفتيش مفاجئ! مفتش من الدولة دخل الشركة — كل الموظفين تظاهروا بالشغل فجأة، حتى اللي كان في المقهى رجع يركض لمكتبه!");
         showBubble(empById("ahmed"), "😳 المفتش وصل! الكل على مكاتبكم — تظاهروا بالشغل!", 3600);
         return true;
@@ -3020,7 +3108,7 @@
       var ceoWalking = false;
       var ceoReturning = false;
       function ceoGroundY(x, z) {
-        return (x >= -7.4 && x <= 7.4 && z >= -12.0 && z <= -4.6) ? 0.18 : 0;
+        return (x >= -5.7 && x <= 5.7 && z >= -12.0 && z <= -7.1) ? 0.18 : 0;
       }
       function syncCeo() {
         ceoEmp.pos.x = ceoEmp._person.position.x;
@@ -3190,17 +3278,16 @@
     </script>
     <script>
       /* ---------- محكمة بو شنب: القاضي أحمد، والأطراف ترد بالذكاء الاصطناعي ----------
-         كل رد يُطلب من الخادم المشترك نفسه (نفس Apps Script حق التعليمات) بالإجراء
+         كل رد يُطلب من الخادم المشترك نفسه عبر الوسيط (نفس عنوان التعليمات) بالإجراء
          courtReply: نرسل القضية والطرف ودوره وسجل المحادثة وآخر كلام للقاضي،
          والخادم يرد بكلام الطرف من Gemini. إذا تعذّر الخادم أو الذكاء الاصطناعي،
          نرجع لجُمل جاهزة واقعية كاحتياطي فقط. الجلسة كلها داخل هذه الصفحة. */
       (function () {
         "use strict";
-        var COURT_URL = "https://script.google.com/macros/s/AKfycbwXk8cb-_K2_icE5dQfAg4wqGwIV8mI0Map0B7CnVBru46BW2bfYKwK1dEO26gpq7d25Q/exec";
-        var COURT_TOKEN = "df0c88efe3a552a84e1cc18a";
-        /* مرجع مشترك لنفس ثابتَي المحكمة — تستخدمه العيادة (دكتور فيروس) عشان تتصل
-           بنفس رابط السكربت ونفس التوكن بالضبط، بدون أي ثابت مفتاح جديد */
-        window.__courtServer = { url: COURT_URL, token: COURT_TOKEN };
+        var COURT_URL = "https://burashid-proxy.abrwd2326.workers.dev/";
+        /* مرجع مشترك لعنوان الوسيط — تستخدمه العيادة (دكتور فيروس) عشان تتصل
+           بنفس عنوان الوسيط بالضبط. لا يوجد أي مفتاح في الصفحة: الوسيط يضيفه عنده */
+        window.__courtServer = { url: COURT_URL };
         var $ = function (id) { return document.getElementById(id); };
         var logEl = $("courtLog"), logEmpty = $("courtLogEmpty");
         var hintEl = $("courtHint"), askHintEl = $("courtAskHint"), verdictHintEl = $("courtVerdictHint");
@@ -3347,7 +3434,7 @@
           var plaintiff = partyById(selP.value), defendant = partyById(selD.value);
           var histText = history.slice(-12).map(function (h) { return h.who + ": " + h.text; }).join("\n");
           var payload = {
-            token: COURT_TOKEN, action: "courtReply",
+            action: "courtReply",
             party: party.name, partyShort: party.short, partyJob: party.job, role: role,
             plaintiff: plaintiff ? plaintiff.name : "", defendant: defendant ? defendant.name : "",
             case: $("courtCase").value.trim(),
@@ -4890,13 +4977,13 @@
       /* ---------- عيادة الشركة: دكتور فيروس 🦠 طبيب بالذكاء الاصطناعي ----------
          المدير أحمد يدخل العيادة أي وقت ويسأل الدكتور عن أي شي، والموظفون يدخلون
          العيادة بعده (بدعوة منه أو من نفسهم كل فترة وهو في صفحة العيادة).
-         الردود تُطلب من الخادم المشترك نفسه (نفس Apps Script) بالإجراء clinicReply،
+         الردود تُطلب من الخادم المشترك نفسه عبر الوسيط بالإجراء clinicReply،
          وإذا تعذّر الخادم نرجع لردود جاهزة مكتوبة لشخصية دكتور فيروس كاحتياطي فقط. */
       (function () {
         "use strict";
-        /* نفس خادم المحكمة حرفياً: الرابط والتوكن مأخوذان من ثابت المحكمة الموجود
-           أصلاً في الصفحة (COURT_URL / COURT_TOKEN) — لا يوجد أي ثابت مفتاح جديد هنا */
-        var COURT_SERVER = window.__courtServer || { url: "", token: "" };
+        /* نفس وسيط المحكمة حرفياً: العنوان مأخوذ من مرجع المحكمة المشترك
+           (window.__courtServer) — لا يوجد أي مفتاح في الصفحة، الوسيط يضيفه عنده */
+        var COURT_SERVER = window.__courtServer || { url: "" };
         var $ = function (id) { return document.getElementById(id); };
         var logEl = $("clinicLog"), logEmpty = $("clinicLogEmpty");
         var hintEl = $("clinicHint"), aiStatusEl = $("clinicAiStatus"), docSaysEl = $("docSays");
@@ -5018,7 +5105,7 @@
 
         /* ----- طلب الرد من الخادم (Gemini) ----- */
         function fetchAiReply(extra) {
-          var payload = { token: COURT_SERVER.token, action: "clinicReply", doctor: "دكتور فيروس" };
+          var payload = { action: "clinicReply", doctor: "دكتور فيروس" };
           for (var k in extra) payload[k] = extra[k];
           payload.history = history.slice(-10).map(function (h) { return h.who + ": " + h.text; }).join("\n");
           return new Promise(function (resolve) {
