@@ -20,7 +20,8 @@
     <title>شركة بو شنب</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
     <style>
       :root {
         --bg: #f3e7d3;
@@ -554,6 +555,60 @@
         .zoomctl { bottom: auto; top: 12px; flex-direction: row; }
         .clockbox .time { font-size: 19px; }
       }
+      /* ---------- الميزات الجديدة: القطو، السجن، الاجتماعات، شؤون الموظفين، الصحيفة ---------- */
+      .feat-bar {
+        margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+        padding: 10px 14px; box-shadow: var(--shadow); font-size: 14px; font-weight: 600;
+      }
+      .feat-bar[hidden] { display: none; }
+      .feat-bar .fdot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+      .feat-bar .fdot.cat { background: #d97706; }
+      .feat-bar .fdot.jail { background: #b91c1c; }
+      .feat-bar .ftext { flex: 1 1 240px; line-height: 1.65; }
+      .feat-bar .factions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .feat-bar.jail { border-color: #b91c1c; background: #fef2f2; }
+      @media (prefers-color-scheme: dark) { .feat-bar.jail { background: #2b1616; } }
+      .agenda-list { margin: 0 0 6px; padding: 0 20px 0 0; line-height: 2.05; font-size: 14.5px; font-weight: 600; }
+      .eom-box { margin-bottom: 14px; border: 2px solid var(--gold); background: var(--gold-soft); }
+      .eom-now { font-size: 17px; margin: 4px 0 6px; }
+      .eom-now b { color: #92400e; }
+      @media (prefers-color-scheme: dark) { .eom-now b { color: #fbbf24; } }
+      .eom-note { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+      .eom-desc { font-size: 14px; line-height: 1.75; margin: 4px 0 10px; }
+      .req-card, .late-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
+        padding: 10px 12px; margin-bottom: 8px; font-size: 14px; line-height: 1.65;
+      }
+      .req-card .who { font-weight: 700; }
+      .req-card .acts { margin-inline-start: auto; display: flex; gap: 8px; }
+      .late-row .mins { font-weight: 700; color: #b91c1c; }
+      .late-row .cnt { margin-inline-start: auto; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+      .late-row.clean .mins { color: #16a34a; }
+      .mini-btn {
+        border: 1.5px solid var(--line); background: var(--panel); color: var(--ink);
+        border-radius: 999px; padding: 8px 14px; min-height: 40px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      }
+      .mini-btn.ok { background: #16a34a; border-color: #16a34a; color: #fff; }
+      .mini-btn.no { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+      .paper {
+        background: var(--panel); border: 1.5px solid var(--line); border-radius: 6px;
+        box-shadow: var(--shadow); padding: 20px 18px 10px; max-width: 860px; margin: 0 auto;
+      }
+      .paper-head { text-align: center; border-bottom: 3.5px double var(--ink); padding-bottom: 12px; margin-bottom: 6px; }
+      .paper-name { font-size: 34px; font-weight: 700; letter-spacing: .5px; }
+      .paper-sub { color: var(--muted); font-size: 13.5px; font-weight: 600; margin-top: 2px; }
+      .news-item { border-bottom: 1px solid var(--line); padding: 13px 2px; }
+      .news-item:last-child { border-bottom: none; }
+      .news-item .nh { font-size: 17.5px; font-weight: 700; line-height: 1.65; }
+      .news-item .nb { font-size: 14px; line-height: 1.75; color: var(--ink); margin-top: 3px; }
+      .news-item .nt { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 4px; }
+      .news-item.top .nh { font-size: 21px; }
+      @media (max-width: 640px) {
+        .zoomctl { flex-wrap: wrap; max-width: calc(100% - 24px); row-gap: 8px; column-gap: 8px; }
+        .zoomctl .zbtn { width: 44px; height: 44px; }
+      }
     </style>
   </head>
   <body>
@@ -579,6 +634,9 @@
         <button type="button" data-nav="accounts" aria-pressed="false">💼 حسابات الشركة</button>
         <button type="button" data-nav="court" aria-pressed="false">⚖️ المحكمة</button>
         <button type="button" data-nav="clinic" aria-pressed="false">🏥 العيادة</button>
+        <button type="button" data-nav="meet" aria-pressed="false">📋 غرفة الاجتماعات</button>
+        <button type="button" data-nav="life" aria-pressed="false">🌟 شؤون الموظفين</button>
+        <button type="button" data-nav="news" aria-pressed="false">📰 صحيفة الشركة</button>
       </nav>
 
       <div class="modebar" data-page="home">
@@ -598,6 +656,7 @@
           <button type="button" class="zbtn reset" id="spin360" aria-label="دوران كامل حول الشركة ٣٦٠ درجة">⟳</button>
           <button type="button" class="zbtn reset" id="cctvBtn" aria-label="كاميرا الأمن — عرض المراقبة بالأبيض والأسود" aria-pressed="false" title="كاميرا الأمن 📹">📹</button>
           <button type="button" class="zbtn reset" id="dormBtn" aria-label="عرض سكن الموظفين" title="سكن الموظفين 🏠">🏠</button>
+          <button type="button" class="zbtn reset" id="parkBtn" aria-label="عرض مواقف السيارات خارج الشركة" title="مواقف السيارات 🚗">🚗</button>
         </div>
         <div class="walkctl" aria-label="تحريك المدير التنفيذي في الشركة">
           <span class="wlabel"><span class="dot"></span>🚶 حرّك المدير — أنت تحركه</span>
@@ -656,6 +715,10 @@
       <div class="cafe-bar" id="cafeStatus" data-page="home" role="status"><span class="cdot"></span><span id="cafeStatusText">المقهى والاستراحة جاهزة داخل المكتب — شكولاته مسؤول المقهى يجهّز القهوة والمشروبات للكل، وكل فترة يطلع موظف يشرب قهوته عنده ويرتاح شوي، وبعدها يرجع لمكتبه.</span></div>
 
       <div class="visitors-bar" data-page="home" role="status"><span class="vdot"></span><span>🚶 مراجعين اليوم: <b id="visToday">٠</b></span><span>⭐ سمعة الشركة: <b id="visRep">٠</b></span><span class="vstatus" id="visStatus">باب الشركة مفتوح — المراجعون يدخلون ويطلعون طول الدوام، ينتظرون في الصالة، وناشع يستقبلهم ويوديهم للمكتب الصح، وكل مراجع ينخدم يرفع سمعة الشركة.</span><span class="vactions" id="visActions" hidden><button type="button" class="vbtn ceo" id="visCeoBtn">🚨 تدخّل يا مدير — حلّ المشكلة بنفسك</button><button type="button" class="vbtn nasha" id="visNashaBtn">🕊️ خلّ ناشع يهدّي الوضع</button></span></div>
+
+      <div class="feat-bar" id="catBar" data-page="home" role="status"><span class="fdot cat"></span><span class="ftext" id="catText">🐱 قطو المكتب يعيش معنا في الشركة — يتمشى بين المكاتب، ينام على مكتب اللي يعجبه، والموظفون يلاعبونه ويطعمونه.</span><span class="factions"><button type="button" class="vbtn" id="catPetBtn">🖐️ لاعب القطو</button><button type="button" class="vbtn" id="catFeedBtn">🐟 أطعمه</button><button type="button" class="vbtn" id="catCamBtn">🔍 شوف القطو</button></span></div>
+
+      <div class="feat-bar jail" id="jailBar" data-page="home" role="status" hidden><span class="fdot jail"></span><span class="ftext" id="jailText">⛓️ سجن الشركة فاضي الحين — ما في أحد محكوم عليه.</span><span class="factions"><button type="button" class="vbtn" id="jailCamBtn">🔍 شوف الزنزانة</button><button type="button" class="vbtn ceo" id="jailFreeBtn" hidden>🔓 عفو المدير — إطلاق سراح فوري</button></span></div>
 
       <section class="block" data-page="contact" hidden aria-label="مركز الاتصال والتعليمات">
         <h2>📞 مركز الاتصال والتعليمات</h2>
@@ -960,6 +1023,110 @@
         </div>
       </section>
 
+      <section class="block" data-page="meet" hidden aria-label="غرفة الاجتماعات">
+        <h2>📋 غرفة الاجتماعات</h2>
+        <p class="lead">غرفة اجتماعات حقيقية داخل المكتب ثلاثي الأبعاد — طاولة طويلة وكراسٍ حولها في الركن الجنوبي الغربي من الشركة. ادعُ الفريق لاجتماع طارئ، والموظفون يمشون بنفسهم من مكاتبهم ويقعدون حول الطاولة، ويدور بينهم حوار بالذكاء الاصطناعي عبر الخادم المشترك (نفس محرك المحكمة والعيادة) — وإذا الخادم مشغول، عندهم كلام جاهز مضحك ما يوقف الاجتماع.</p>
+        <div class="comm">
+          <div class="comm-box">
+            <div class="comm-label">📌 جدول أعمال الاجتماع الطارئ اليوم:</div>
+            <ul class="agenda-list">
+              <li>🔍 التحقيق الرسمي: من سرق قهوة المدير من المطبخ؟</li>
+              <li>🐱 بند قطو المكتب: هل نعطيه راتباً شهرياً بالسمك؟</li>
+              <li>🎮 نتائج بطولة غرفة الألعاب — ومنو الخسران اللي يغسل الصحون؟</li>
+              <li>⏰ المتأخرون عن البصمة — ناشع عنده القائمة كاملة</li>
+              <li>🪙 شلول يشرح: ليه اشترى دوجكوين الساعة ٣ الفجر؟</li>
+            </ul>
+            <div class="comm-actions">
+              <button type="button" class="btn-gold" id="meetStartBtn">📋 بدء اجتماع طارئ — ادعُ الفريق</button>
+              <button type="button" class="btn-navy" id="meetCamBtn">🔍 شوف الغرفة في المكتب</button>
+            </div>
+            <div class="msg-hint" id="meetHint" role="alert"></div>
+            <div class="court-ai-status" id="meetAiStatus" role="status">🤖 حوار الاجتماع يجي من الذكاء الاصطناعي عبر الخادم المشترك — أول اجتماع يبيّن لك حالة الاتصال.</div>
+          </div>
+          <div class="comm-box">
+            <div class="comm-label">🗣️ محضر الاجتماع — حوار الفريق حول الطاولة</div>
+            <div class="court-log" id="meetLog">
+              <div class="feed-empty" id="meetLogEmpty">ما انعقد اجتماع بعد.<br />اضغط «بدء اجتماع طارئ» وشوف الفريق يتحرك لغرفة الاجتماعات ويدور الحوار جدّامك.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" data-page="life" hidden aria-label="شؤون الموظفين">
+        <h2>🌟 شؤون الموظفين</h2>
+        <p class="lead">حياة الشركة اليومية يا مدير: موظف الشهر بإطاره الذهبي على حائط الشركة، طلبات الإجازات اللي تنتظر قرارك، بصمة الدخول الصباحية ولوحة المتأخرين، وبطولة غرفة الألعاب الأسبوعية وحدث غسيل السيارات في المواقف.</p>
+
+        <div class="comm-box eom-box">
+          <div class="comm-label">🏆 موظف الشهر — الإطار الذهبي على حائط الشركة</div>
+          <div class="eom-now">موظف الشهر الحالي: <b id="eomName">—</b> <span class="eom-note" id="eomNote"></span></div>
+          <p class="eom-desc">الفائز ياخذ مكافأة ١٠٠ ر.ع. من مالية الشركة، وصورته تنحط في الإطار الذهبي على الحائط الشمالي جدّام الكل — والباقون طبعاً يغارون ويعلّقون 😄</p>
+          <div class="comm-actions">
+            <button type="button" class="btn-gold" id="eomPickBtn">🏆 اختيار موظف الشهر الجديد</button>
+          </div>
+          <div class="msg-hint" id="eomHint" role="alert"></div>
+        </div>
+
+        <div class="comm">
+          <div class="comm-box">
+            <div class="comm-label">✈️ طلبات الإجازات — قرارك يا مدير</div>
+            <div id="leaveList">
+              <div class="feed-empty" id="leaveEmpty">ما في طلبات إجازة معلّقة الحين.<br />الموظفون يطلبون من نفسهم كل فترة — أو اضغط الزر وخلّ واحداً يطلب الحين.</div>
+            </div>
+            <div class="comm-actions">
+              <button type="button" class="btn-navy" id="leaveNewBtn">✈️ موظف يطلب إجازة الحين</button>
+            </div>
+            <div class="msg-hint" id="leaveHint" role="alert"></div>
+          </div>
+
+          <div class="comm-box">
+            <div class="comm-label">⏰ بصمة الدخول — لوحة المتأخرين اليوم</div>
+            <div id="lateBoard">
+              <div class="feed-empty" id="lateEmpty">بصمة اليوم ما انحسبت بعد — اضغط الزر وسجّل دخول الفريق.</div>
+            </div>
+            <div class="comm-actions">
+              <button type="button" class="btn-navy" id="lateRunBtn">⏰ تشغيل بصمة صباح جديدة</button>
+            </div>
+            <div class="msg-hint" id="lateHint" role="alert"></div>
+          </div>
+        </div>
+
+        <div class="comm">
+          <div class="comm-box">
+            <div class="comm-label">🎮 بطولة الشركة الأسبوعية — غرفة الألعاب</div>
+            <p class="eom-desc">وقت البريك (٢–٥م) بعض الموظفين يروحون غرفة الألعاب في الركن الجنوبي الشرقي بدل النوم — بينج بونج وأركيد. والبطولة الأسبوعية تُلعب هنا: أربعة لاعبين، فائز واحد، وجائزة ٥٠ ر.ع. من المالية.</p>
+            <div class="comm-actions">
+              <button type="button" class="btn-gold" id="tourneyBtn">🎮 بدء بطولة الأسبوع</button>
+              <button type="button" class="btn-navy" id="gamesCamBtn">🔍 شوف غرفة الألعاب</button>
+            </div>
+            <div class="msg-hint" id="tourneyHint" role="alert"></div>
+          </div>
+
+          <div class="comm-box">
+            <div class="comm-label">🚗 مواقف السيارات — برّا الشركة</div>
+            <p class="eom-desc">المواقف على الجهة الشرقية خارج سور الشركة: مرسيدس المدير التنفيذي (S 500 — نفس سيارته في «فاحص السيارة») في أول موقف، وسيارات الموظفين جنبها، كل سيارة بلون صاحبها واسمه عليها.</p>
+            <div class="comm-actions">
+              <button type="button" class="btn-gold" id="washBtn">🫧 حدث غسيل السيارات</button>
+              <button type="button" class="btn-navy" id="parkCamBtn2">🔍 شوف المواقف</button>
+            </div>
+            <div class="msg-hint" id="washHint" role="alert"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" data-page="news" hidden aria-label="صحيفة الشركة">
+        <h2>📰 صحيفة الشركة</h2>
+        <p class="lead">جريدة «بو شنب اليوم» — عناوينها ما تنكتب من الخيال: تتجمع تلقائياً من أحداث حقيقية وقعت في شركتك: أحكام المحكمة، سجن الموظفين، صفقات التداول والصحافة عند الباب، المراجعون، الإجازات، والبطولات. كل ما صار شي مهم، نزل هنا.</p>
+        <div class="paper">
+          <div class="paper-head">
+            <div class="paper-name">بو شنب اليوم</div>
+            <div class="paper-sub">جريدة الشركة الداخلية — تصدر كل ما صار شي يستاهل 🗞️</div>
+          </div>
+          <div id="newsList">
+            <div class="feed-empty">الصحيفة فاضية بعد — أول حدث مهم في الشركة بينزل هنا عنواناً رئيسياً.</div>
+          </div>
+        </div>
+      </section>
+
       <footer class="foot">شركة بو شنب — مكتب افتراضي تفاعلي، كل الغرف والحسابات تحت إدارة أحمد النعيمي</footer>
     </div>
 
@@ -992,7 +1159,10 @@
         away:    { label: "غير متاح", color: "#ef4444" },
         angry:   { label: "زعلان / متضارب", color: "#dc2626" },
         paid:    { label: "استلم الراتب 🎉", color: "#16a34a" },
-        sleeping: { label: "نائم في السكن 💤", color: "#818cf8" }
+        sleeping: { label: "نائم في السكن 💤", color: "#818cf8" },
+        jailed:  { label: "في سجن الشركة ⛓️", color: "#b91c1c" },
+        gaming:  { label: "يلعب في غرفة الألعاب 🎮", color: "#7c3aed" },
+        onleave: { label: "في إجازة ✈️", color: "#0891b2" }
       };
       var EMPLOYEES = [
         { id: "ahmed",   name: "أحمد النعيمي", short: "أحمد", role: "المدير التنفيذي", room: "مكتب المدير التنفيذي",
@@ -1791,6 +1961,7 @@
       function updateLabels() {
         var w = stage.clientWidth, h = stage.clientHeight;
         EMPLOYEES.forEach(function (emp) {
+          if (emp._person && !emp._person.visible) { emp._pill.style.display = "none"; return; }
           projV.setFromMatrixPosition(emp._anchor.matrixWorld);
           projV.project(camera);
           if (projV.z > 1 || projV.z < -1) { emp._pill.style.display = "none"; return; }
@@ -2512,6 +2683,7 @@
         var emp = CAFE_WORKERS[cafeRotation % CAFE_WORKERS.length];
         var seat = CAFE_SEATS[cafeRotation % CAFE_SEATS.length];
         cafeRotation++;
+        if (emp._jailed || emp._onLeave || emp._inMeeting) { cafeCountdown = 5; return; }
         if (quarrel && (quarrel.a === emp || quarrel.b === emp)) { cafeCountdown = 5; return; }
         if (visitorHostOf(emp)) { cafeCountdown = 5; return; }
         // يطلع من باب غرفته على القوس، يدور على حلقة الساحة حول المقهى، ثم ينزل من
@@ -2647,7 +2819,8 @@
       }
       function updateMessenger(dt, t) {
         if (!nashaEmp) return;
-        if (!deliveryTrip) { if (deliveryQueue.length && !greetTrip && !(quarrel && quarrel.nashaOut) && !visitorNashaBusy()) startDelivery(); return; }
+        if (nashaEmp._jailed || nashaEmp._onLeave) { deliveryTrip = null; return; }
+        if (!deliveryTrip) { if (deliveryQueue.length && !greetTrip && !(quarrel && quarrel.nashaOut) && !visitorNashaBusy() && !nashaShiftBusy()) startDelivery(); return; }
         var trip = deliveryTrip, target = trip.target;
         if (trip.phase === "go") {
           if (moveAlong(trip, dt, t)) {
@@ -2728,7 +2901,7 @@
       function updateGreetTrip(dt, t) {
         if (!nashaEmp || !bossEmp) return;
         if (!greetTrip) {
-          if (greetPending && !deliveryTrip && !(quarrel && quarrel.nashaOut) && !visitorNashaBusy()) { greetPending = false; startGreet(); }
+          if (greetPending && !deliveryTrip && !(quarrel && quarrel.nashaOut) && !visitorNashaBusy() && !nashaShiftBusy()) { greetPending = false; startGreet(); }
           return;
         }
         var trip = greetTrip;
@@ -2824,7 +2997,7 @@
       function updateQuarrel(dt, t) {
         if (!quarrel) {
           quarrelCountdown -= dt;
-          if (quarrelCountdown <= 0 && !deliveryTrip && !greetTrip) startQuarrel();
+          if (quarrelCountdown <= 0 && !deliveryTrip && !greetTrip && !nashaShiftBusy()) startQuarrel();
           return;
         }
         var q = quarrel, a = q.a, b = q.b;
@@ -2960,8 +3133,15 @@
         return false;
       }
       function visitorNashaBusy() { return !!vNashaTrip || !!vNashaJob; }
+      /* ناشع مشغول أيضاً ما دامت عنده رحلة دوام نشطة (راجع من السكن لمكتبه أو العكس):
+         لو بدأت رحلة مراجع وهو ماشي في رحلة الدوام، صارت رحلتان تحرّكانه بنفس الوقت
+         وبنفس السرعة باتجاهين متعاكسين، فيتجمد مكانه ولا يوصل لا لمكتبه ولا للمراجع */
+      function nashaShiftBusy() {
+        for (var i = 0; i < shiftTrips.length; i++) if (shiftTrips[i].emp === nashaEmp) return true;
+        return false;
+      }
       function nashaFreeForVisitor() {
-        return !vNashaTrip && !deliveryTrip && !greetTrip && !(quarrel && quarrel.nashaOut);
+        return !vNashaTrip && !deliveryTrip && !greetTrip && !(quarrel && quarrel.nashaOut) && !nashaShiftBusy();
       }
       function seatTaken(s) {
         for (var i = 0; i < visitors.length; i++) {
@@ -3573,6 +3753,16 @@
         finAdd: function (n) { fin.balance += n; renderFinance(); },
         ledger: pushLedger, fmt: fmtOMR
       };
+      /* جسر المشهد ثلاثي الأبعاد للميزات الجديدة (القطو، السجن، الاجتماعات،
+         الألعاب، المواقف): تبني عناصرها داخل نفس المشهد وتحرّك الكاميرا له */
+      window.__office3d = {
+        scene: scene, box: box, M: M, makeSign: makeSign,
+        camTo: function (g) { camGoal = g; spinLeft = 0; },
+        phase: function () { return currentShift; },
+        isWork: function () { return isWorkPhase(currentShift); },
+        ringPt: ringPt, doorFrontOf: doorFrontOf, follow: followPerson,
+        placeAt: placeAt, wakeUp: wakeUp
+      };
 
       /* ---------- CEO walking: Ahmed moves the executive director himself ---------- */
       var ceoEmp = empById("ahmed");
@@ -3855,14 +4045,57 @@
         deliveryTrip = null; greetTrip = null; greetPending = false;
         clearVisitors();
         shiftTrips.length = 0;
+        // وقت البريك: ثلاثة موظفين (يتبدلون كل يوم) يروحون غرفة الألعاب بدل النوم
+        var breakGamers = {};
+        if (phase === "break") {
+          var doy = Math.floor(Date.now() / 86400000);
+          [0, 3, 5].forEach(function (off) {
+            var g = ROOM_WORKERS[(doy + off) % ROOM_WORKERS.length];
+            if (g && !g._jailed && !g._onLeave) breakGamers[g.id] = true;
+          });
+        }
+        window.__breakGamers = breakGamers;
         ROOM_WORKERS.forEach(function (emp, idx) {
           wakeUp(emp);
+          if (emp._onLeave) {
+            // في إجازة معتمدة من المدير — يبقى برّا الشركة لين يرجع من سفره
+            setStatus(emp, "onleave");
+            emp._atHousing = false;
+            if (emp._person) emp._person.visible = false;
+            if (emp._ring) emp._ring.visible = false;
+            return;
+          }
+          if (emp._jailed) {
+            // محكوم عليه في سجن الشركة — يبقى في زنزانته في كل الأوقات لين يطلع
+            setStatus(emp, "jailed");
+            emp._atHousing = false;
+            var jdest = { x: 21.2, z: -14.55 };
+            if (instant) placeAt(emp, jdest, 0);
+            else shiftTrips.push({ emp: emp, seg: 0, path: [
+              { x: emp._person.position.x, z: emp._person.position.z },
+              ringPt(emp._person.position.x, emp._person.position.z),
+              { x: 16.5, z: -10.5 },
+              { x: jdest.x, z: jdest.z }
+            ] });
+            return;
+          }
           if (isWorkPhase(phase)) {
             setStatus(emp, "working");
             if (instant) placeAt(emp, emp.pos, emp.homeRot || 0);
             else if (emp._atHousing) shiftTrips.push(tripFromHousing(emp));
             else { var tr = tripHomeArc(emp); tr.onDone = snapHome(emp); shiftTrips.push(tr); }
             emp._atHousing = false;
+          } else if (phase === "break" && breakGamers[emp.id]) {
+            // لاعب البريك: يروح غرفة الألعاب (بينج بونج وأركيد) بدل سريره في السكن
+            setStatus(emp, "gaming");
+            emp._atHousing = false;
+            var gsp = (window.__gameSpots && window.__gameSpots[emp.id]) || { x: 11.5, z: 10.6 };
+            if (instant) placeAt(emp, gsp, Math.PI);
+            else shiftTrips.push({ emp: emp, seg: 0, path: [
+              { x: emp._person.position.x, z: emp._person.position.z },
+              ringPt(emp._person.position.x, emp._person.position.z),
+              { x: gsp.x, z: gsp.z }
+            ] });
           } else {
             setStatus(emp, "sleeping");
             var bed = BEDS[emp.id];
@@ -3999,7 +4232,7 @@
         "use strict";
         var pageEls = document.querySelectorAll("[data-page]");
         var navBtns = document.querySelectorAll("[data-nav]");
-        var known = { home: 1, contact: 1, finance: 1, trade: 1, rooms: 1, accounts: 1, court: 1, clinic: 1 };
+        var known = { home: 1, contact: 1, finance: 1, trade: 1, rooms: 1, accounts: 1, court: 1, clinic: 1, meet: 1, life: 1, news: 1 };
         function showPage(name) {
           if (!known[name]) name = "home";
           pageEls.forEach(function (el) { el.hidden = el.getAttribute("data-page") !== name; });
@@ -4332,6 +4565,10 @@
           $("courtBannerText").textContent = full;
           $("courtBanner").hidden = false; $("courtBanner").style.display = "block";
           $("courtBanner").scrollIntoView({ behavior: "smooth", block: "center" });
+          // ربط بباقي الشركة: الحكم ينزل في صحيفة الشركة، وحكم الإدانة على موظف
+          // من موظفي الشركة يدخّله سجن الشركة فعلاً داخل المكتب ثلاثي الأبعاد
+          if (window.__newsPush) window.__newsPush("⚖️ محكمة بو شنب تنطق بالحكم: «" + verdictType + "» في قضية " + p.short + " ضد " + d.short, txt);
+          if (verdictType === "إدانة" && window.__jailSend) window.__jailSend(d.id, d.short, txt);
         });
       })();
     </script>
@@ -6130,6 +6367,809 @@
         setTimeout(autoVisit, 14000);
         setInterval(autoVisit, 55000);
         renderWaiting();
+      })();
+    </script>
+    <script>
+      /* ================= الميزات الجديدة التسع =================
+         قطو المكتب 🐱 · سجن الشركة ⛓️ · غرفة الاجتماعات 📋 · موظف الشهر 🏆
+         الإجازات ✈️ · بصمة الدخول ⏰ · صحيفة الشركة 📰 · مواقف السيارات 🚗
+         غرفة الألعاب وبطولتها 🎮 — كلها مبنية فوق جسور المكتب الجاهزة:
+         window.__office (السجل والمالية والحالات) و window.__office3d (المشهد
+         والكاميرا) ونفس خادم الوسيط المشترك للذكاء الاصطناعي، بدون أي مفتاح. */
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var O = window.__office, O3 = window.__office3d;
+        if (!O || !O3 || typeof THREE === "undefined" || typeof EMPLOYEES === "undefined") return;
+        var scene = O3.scene;
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function arNum(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[Number(d)]; }); }
+        function nowTime() {
+          try { return new Intl.DateTimeFormat("ar-AE", { timeZone: "Asia/Dubai", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date()); }
+          catch (e) { return ""; }
+        }
+        function feed(kind, meta, text) { try { O.feed(kind, meta, text); } catch (e) {} }
+        function bubble(emp, text, ms) { try { O.bubble(emp, text, ms || 4200); } catch (e) {} }
+        function workers() { return EMPLOYEES.filter(function (e) { return !e.ceo; }); }
+        function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        function shuffled(arr) { var a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+        function freeWorker(emp) { return emp && !emp.ceo && !emp._jailed && !emp._onLeave && !emp._inMeeting; }
+
+        /* ---------- محرك تنقّل خاص بالميزات: يمشي الموظف على حلقة الساحة ---------- */
+        var movers = [];
+        function moverOf(emp) { for (var i = 0; i < movers.length; i++) if (movers[i].emp === emp) return movers[i]; return null; }
+        function moveEmp(emp, path, onDone, speed) {
+          for (var i = movers.length - 1; i >= 0; i--) if (movers[i].emp === emp) movers.splice(i, 1);
+          if (!path || path.length < 2) { if (onDone) onDone(); return; }
+          movers.push({ emp: emp, path: path, seg: 0, speed: speed || 4.2, onDone: onDone || null });
+        }
+        function pathVia(emp, dest, mid) {
+          var p = emp._person.position;
+          var path = [{ x: p.x, z: p.z }, O3.ringPt(p.x, p.z), O3.ringPt(dest.x, dest.z)];
+          if (mid) path.push(mid);
+          path.push({ x: dest.x, z: dest.z });
+          return path;
+        }
+        function pathHome(emp) {
+          var p = emp._person.position;
+          return [{ x: p.x, z: p.z }, O3.ringPt(p.x, p.z), O3.doorFrontOf(emp), { x: emp.pos.x, z: emp.pos.z }];
+        }
+        function stepMovers(dt, t) {
+          for (var i = movers.length - 1; i >= 0; i--) {
+            var mv = movers[i], emp = mv.emp;
+            var tgt = mv.path[mv.seg + 1];
+            if (!tgt) { movers.splice(i, 1); if (mv.onDone) mv.onDone(); continue; }
+            var dx = tgt.x - emp._person.position.x, dz = tgt.z - emp._person.position.z;
+            var dist = Math.hypot(dx, dz), step = mv.speed * dt;
+            if (dist <= step) { emp._person.position.x = tgt.x; emp._person.position.z = tgt.z; mv.seg++; }
+            else {
+              emp._person.position.x += (dx / dist) * step;
+              emp._person.position.z += (dz / dist) * step;
+              emp._person.rotation.y = Math.atan2(dx, dz);
+            }
+            emp._person.position.y = emp._baseY + (reduceMotion ? 0 : Math.abs(Math.sin(t * 9)) * 0.055);
+            O3.follow(emp);
+            if (mv.seg >= mv.path.length - 1) { movers.splice(i, 1); emp._person.position.y = emp._baseY; O3.follow(emp); if (mv.onDone) mv.onDone(); }
+          }
+        }
+
+        /* ================= 📰 صحيفة الشركة ================= */
+        var newsItems = [];
+        function renderNews() {
+          var el = $("newsList"); if (!el) return;
+          el.innerHTML = "";
+          if (!newsItems.length) {
+            var d = document.createElement("div"); d.className = "feed-empty";
+            d.textContent = "الصحيفة فاضية بعد — أول حدث مهم في الشركة بينزل هنا عنواناً رئيسياً.";
+            el.appendChild(d); return;
+          }
+          newsItems.forEach(function (n, i) {
+            var item = document.createElement("div"); item.className = "news-item" + (i === 0 ? " top" : "");
+            var h = document.createElement("div"); h.className = "nh"; h.textContent = n.h; item.appendChild(h);
+            if (n.b) { var b = document.createElement("div"); b.className = "nb"; b.textContent = n.b; item.appendChild(b); }
+            var tm = document.createElement("div"); tm.className = "nt"; tm.textContent = "🕐 " + n.t + " — مراسل الصحيفة: ناشع";
+            item.appendChild(tm);
+            el.appendChild(item);
+          });
+        }
+        window.__newsPush = function (h, b) {
+          newsItems.unshift({ h: h, b: b || "", t: nowTime() });
+          if (newsItems.length > 40) newsItems.pop();
+          renderNews();
+        };
+        // كل ظهور للصحافة عند باب الشركة (انهيار تداول، تفتيش...) ينزل في الجريدة بعد
+        (function () {
+          var prev = window.__pressEvent;
+          if (typeof prev === "function") {
+            window.__pressEvent = function (headline) {
+              window.__newsPush("📸 الصحافة عند باب الشركة!", headline);
+              prev(headline);
+            };
+          }
+        })();
+        // عتبات المراجعين تنزل في الصحيفة بعد (١٠، ٢٥، ٥٠ مراجعاً...)
+        var visMile = 0;
+        setInterval(function () {
+          var el = $("visToday"); if (!el) return;
+          var n = parseInt(el.textContent.replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }), 10);
+          if (isNaN(n)) return;
+          var mile = n >= 50 ? 50 : n >= 25 ? 25 : n >= 10 ? 10 : 0;
+          if (mile > visMile) {
+            visMile = mile;
+            window.__newsPush("🚶 الشركة تستقبل المراجع رقم " + arNum(n) + " اليوم!", "باب الشركة ما سكّر من الصباح، وناشع يستقبل ويرشد، وسمعة الشركة ترتفع مع كل مراجع ينخدم. المراجعون صاروا حديث المدينة.");
+          }
+        }, 6000);
+
+        /* ================= 🐱 قطو المكتب ================= */
+        var catText = $("catText");
+        function setCatText(t) { if (catText) catText.textContent = t; }
+        var catG = new THREE.Group(); scene.add(catG);
+        (function buildCat() {
+          var fur = O3.M(0xe08a3c, 0.95), furD = O3.M(0xb96a24, 0.95), cream = O3.M(0xfff3df, 0.95), dark = O3.M(0x2b2f36, 0.6);
+          var body = O3.box(0.34, 0.3, 0.62, fur, 0, 0.34, 0, catG);
+          O3.box(0.36, 0.1, 0.2, furD, 0, 0.47, -0.12, catG);
+          O3.box(0.36, 0.1, 0.16, furD, 0, 0.47, 0.14, catG);
+          var head = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 14), fur);
+          head.position.set(0, 0.56, 0.38); head.castShadow = true; catG.add(head);
+          O3.box(0.2, 0.1, 0.06, cream, 0, 0.47, 0.55, catG);
+          [[-0.11], [0.11]].forEach(function (s) {
+            var ear = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.16, 4), fur);
+            ear.position.set(s[0], 0.76, 0.36); ear.castShadow = true; catG.add(ear);
+            var eye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), dark);
+            eye.position.set(s[0] * 0.62, 0.6, 0.56); catG.add(eye);
+          });
+          var nose = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), O3.M(0xd96a7a, 0.7));
+          nose.position.set(0, 0.53, 0.585); catG.add(nose);
+          [[-0.11, 0.2], [0.11, 0.2], [-0.11, -0.2], [0.11, -0.2]].forEach(function (p) {
+            O3.box(0.09, 0.22, 0.09, fur, p[0], 0.11, p[1], catG);
+          });
+          var tail = O3.box(0.07, 0.07, 0.44, furD, 0, 0.44, -0.5, catG);
+          tail.geometry.translate(0, 0, -0.22); tail.position.set(0, 0.44, -0.28); tail.rotation.x = -0.7;
+          catG.userData.tail = tail;
+          catG.position.set(4, 0, 6);
+        })();
+        var cat = { state: "roam", tx: 4, tz: 6, ty: 0, timer: 5, deskEmp: null, vy: 0, jump: 0 };
+        function fwdOf(e) { var r = e.homeRot || 0; return { x: Math.sin(r), z: Math.cos(r) }; }
+        function deskPt(e) { var f = fwdOf(e); return { x: e.pos.x + f.x * 0.95, z: e.pos.z + f.z * 0.95, y: (e.ceo ? 0.18 : 0) + 0.78 }; }
+        function catRoamTarget() {
+          var spots = [
+            { x: 0, z: 7.5 }, { x: -6, z: -3 }, { x: 6.5, z: -4 }, { x: -3.5, z: 9 },
+            { x: 3.5, z: -9.5 }, { x: -12, z: 4 }, { x: 12.5, z: 3 }, { x: 0, z: -6 }
+          ];
+          var s = rand(spots);
+          cat.tx = s.x + (Math.random() * 2 - 1); cat.tz = s.z + (Math.random() * 2 - 1); cat.ty = 0;
+          cat.state = "roam"; cat.timer = 14 + Math.random() * 16;
+        }
+        function catToDesk(e) {
+          var d = deskPt(e);
+          cat.tx = d.x; cat.tz = d.z; cat.ty = d.y; cat.deskEmp = e;
+          cat.state = "toDesk";
+        }
+        function stepCat(dt, t) {
+          var p = catG.position;
+          if (cat.state === "roam" || cat.state === "toDesk" || cat.state === "come") {
+            var dx = cat.tx - p.x, dz = cat.tz - p.z, dist = Math.hypot(dx, dz);
+            var sp = 2.3 * dt;
+            if (dist > 0.05) {
+              p.x += (dx / dist) * Math.min(sp, dist);
+              p.z += (dz / dist) * Math.min(sp, dist);
+              catG.rotation.y = Math.atan2(dx, dz);
+              p.y += ((cat.ty) - p.y) * Math.min(1, dt * 3);
+              if (!reduceMotion) p.y += Math.abs(Math.sin(t * 11)) * 0.012;
+            } else {
+              p.y += (cat.ty - p.y) * Math.min(1, dt * 5);
+              if (cat.state === "toDesk") {
+                cat.state = "sleepDesk"; cat.timer = 22 + Math.random() * 22;
+                setCatText("🐱 القطو نام على مكتب " + cat.deskEmp.short + " — فوق الأوراق بالضبط، و" + cat.deskEmp.short + " ما يقدر يشتغل ولا يقدر يزعله 😻");
+                if (Math.random() < 0.6) bubble(cat.deskEmp, "القطو نايم على مكتبي… فوق الشغل نفسه 😻 ما أقدر أزعله!", 4600);
+              } else if (cat.state === "come") {
+                cat.state = "roam"; cat.timer = 10;
+              } else {
+                cat.timer -= dt;
+                if (cat.timer <= 0) {
+                  if (Math.random() < 0.55) {
+                    var cand = EMPLOYEES.filter(function (e) { return !e.cafeWorker && freeWorker(e) || e.ceo; });
+                    catToDesk(rand(cand.length ? cand : EMPLOYEES));
+                  } else catRoamTarget();
+                }
+              }
+            }
+          } else if (cat.state === "sleepDesk") {
+            cat.timer -= dt;
+            if (catG.userData.tail) catG.userData.tail.rotation.x = -0.7 + Math.sin(t * 1.4) * 0.08;
+            if (cat.timer <= 0) { cat.ty = 0; cat.state = "roam"; cat.timer = 6; setCatText("🐱 القطو صحى من نومته على مكتب " + (cat.deskEmp ? cat.deskEmp.short : "") + " وقام يتمشى بين المكاتب يدور حضناً ثانياً."); catRoamTarget(); }
+          }
+          if (cat.jump > 0) { cat.jump -= dt * 2.4; p.y = Math.max(p.y, Math.sin(Math.max(cat.jump, 0) * Math.PI) * 0.34); }
+          if (catG.userData.tail && cat.state !== "sleepDesk") catG.userData.tail.rotation.x = -0.7 + Math.sin(t * 5) * 0.16;
+        }
+        if ($("catPetBtn")) $("catPetBtn").addEventListener("click", function () {
+          var ceo = empById("ahmed");
+          cat.tx = 0.9; cat.tz = -12.6; cat.ty = 0; cat.state = "come";
+          setCatText("🐱 القطو جاك راكض يا مدير — دلّعه! الموظفون يغارون منه لأنه الوحيد اللي يدخل مكتبك بدون موعد 😄");
+          bubble(ceo, "تعال يا قطو المكتب 😻 أنت الموظف الوحيد اللي ما أقدر أخصم من راتبه!", 4600);
+          feed("them", "🐱 قطو المكتب", "المدير لاعب قطو المكتب جدّام الكل، والقطو سوّى نفسه ما يسمع التعليمات — لأنه فوق القانون أصلاً.");
+        });
+        if ($("catFeedBtn")) $("catFeedBtn").addEventListener("click", function () {
+          cat.jump = 1;
+          setCatText("🐱 أطعمت القطو سمكة كاملة — أكلها وقام يتمسح فيك. شكولاته يقول: «القطو ياكل أحسن من الموظفين!» 🐟");
+          feed("them", "🐱 قطو المكتب", "وجبة سمك فاخرة لقطو المكتب من المدير نفسه. شكولاته علّق: «القطو ياكل أحسن منا!» — والقطو رجع نام كأن شيئاً لم يكن.");
+          window.__newsPush("🐱 قطو المكتب يتناول سمكة فاخرة على حساب الشركة", "المدير التنفيذي أطعم قطو المكتب بنفسه، والموظفون يطالبون بمعاملة مماثلة. إدارة الشركة لم تعلّق.");
+        });
+        if ($("catCamBtn")) $("catCamBtn").addEventListener("click", function () {
+          if (window.__showPage) window.__showPage("home");
+          O3.camTo({ theta: 0.6, phi: 1.02, radius: 15, tx: catG.position.x, ty: 0.4, tz: catG.position.z });
+        });
+
+        /* ================= ⛓️ سجن الشركة ================= */
+        var JAIL_POS = { x: 21.2, z: -14.55 }, JAIL_FRONT = { x: 21.2, z: -11.4 };
+        (function buildJail() {
+          var g = new THREE.Group(); scene.add(g);
+          var wallM = O3.M(0x9aa7b5, 0.9), barM = O3.M(0x3c4656, 0.45, 0.6);
+          O3.box(4.8, 0.12, 4.4, O3.M(0x6b7280, 0.95), 21.2, 0.06, -14.55, g);
+          O3.box(4.8, 2.3, 0.16, wallM, 21.2, 1.15, -16.68, g);
+          O3.box(0.16, 2.3, 4.4, wallM, 18.88, 1.15, -14.55, g);
+          O3.box(0.16, 2.3, 4.4, wallM, 23.52, 1.15, -14.55, g);
+          for (var i = 0; i < 9; i++) {
+            var bar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.2, 8), barM);
+            bar.position.set(19.25 + i * 0.49, 1.1, -12.42); bar.castShadow = true; g.add(bar);
+          }
+          O3.box(4.8, 0.12, 0.12, barM, 21.2, 2.24, -12.42, g);
+          O3.box(4.8, 0.12, 0.12, barM, 21.2, 0.3, -12.42, g);
+          O3.box(1.15, 0.22, 2.1, O3.M(0x6b4a2f, 0.7), 19.9, 0.17, -15.3, g);
+          O3.box(1.06, 0.16, 1.95, O3.M(0xd8d3c3, 0.95), 19.9, 0.36, -15.3, g);
+          O3.box(0.55, 0.12, 0.4, O3.M(0xffffff, 0.95), 19.9, 0.5, -16.05, g);
+          var sign = O3.makeSign("سجن الشركة ⛓️", 3.6, 0.85, "#1e293b", "#fca5a5", "#b91c1c", 54);
+          sign.position.set(21.2, 2.62, -12.42); g.add(sign);
+          var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshStandardMaterial({ color: 0xfff3cf, emissive: 0xffd98a, emissiveIntensity: 0.9 }));
+          lamp.position.set(21.2, 2.15, -14.55); g.add(lamp);
+        })();
+        var jail = null;
+        var jailBar = $("jailBar"), jailText = $("jailText"), jailFreeBtn = $("jailFreeBtn");
+        function jailShowBar() { if (jailBar) jailBar.hidden = false; if (jailFreeBtn) jailFreeBtn.hidden = false; }
+        function jailHideBar() { if (jailBar) jailBar.hidden = true; if (jailFreeBtn) jailFreeBtn.hidden = true; }
+        function releaseJail(reason) {
+          if (!jail) return;
+          var emp = jail.emp; jail = null;
+          emp._jailed = false;
+          O3.placeAt(emp, emp.pos, emp.homeRot || 0);
+          O.setStatus(emp, O3.isWork() ? "working" : "sleeping");
+          jailHideBar();
+          feed("them", "🎉 إطلاق سراح " + emp.short + "!", reason + " — والفريق استقبله عند باب الزنزانة بالقهوة والحلا، و" + emp.short + " وعد إنه «يتوب»… لين المحاكمة الجاية 😄");
+          shuffled(workers()).slice(0, 3).forEach(function (w, i) {
+            setTimeout(function () { bubble(w, i === 0 ? "طلع البطل 🎉" : i === 1 ? "وحشتنا يا " + emp.short + "!" : "القهوة عليّ اليوم احتفالاً ☕", 3800); }, i * 900);
+          });
+          window.__newsPush("🎉 إطلاق سراح " + emp.short + " من سجن الشركة", reason + " — خرج " + emp.short + " من الزنزانة وسط تصفيق الفريق، وأول كلمة قالها: «قهوة السجن كانت تنقصها سكر».");
+          setCatText("🐱 حتى القطو حضر إطلاق السراح — كان نايماً على باب الزنزانة طول فترة الحكم.");
+        }
+        window.__jailSend = function (id, short, verdictText) {
+          var emp = empById(id);
+          if (!emp || emp.ceo) {
+            if (emp && emp.ceo) feed("them", "⛓️ سجن الشركة", "الحكم صدر على المدير نفسه؟! السجن رفض يستقبله — المدير فوق الزنزانة، والزنزانة تعرف حدودها 😄");
+            return;
+          }
+          if (jail && jail.emp !== emp) releaseJail("إطلاق سراح مبكر بقرار من المدير عشان الزنزانة تستقبل نزيلاً جديداً");
+          if (emp._jailed) return;
+          emp._jailed = true;
+          O.setStatus(emp, "jailed");
+          jail = { emp: emp, until: Date.now() + 150000, visits: 0, nextVisit: Date.now() + 16000 };
+          jailShowBar();
+          if (jailText) jailText.textContent = "⛓️ " + emp.short + " دخل سجن الشركة تنفيذاً لحكم المحكمة — الموظفون يزورونه بالقهوة، ويطلع بعد شوي وسط احتفال.";
+          feed("them", "⛓️ تنفيذ حكم المحكمة", "الحارس (ناشع طبعاً) اقتاد " + emp.short + " إلى زنزانة سجن الشركة في الركن الشمالي الشرقي. الحكم: «" + (verdictText || "إدانة") + "» — والزيارات بالقهوة مسموحة.");
+          window.__newsPush("⛓️ " + emp.short + " يدخل سجن الشركة!", "بعد حكم الإدانة في محكمة بو شنب، نُقل " + emp.short + " إلى زنزانة الشركة. الموظفون يتناوبون على زيارته بالقهوة، والقطو نام على باب زنزانته تضامناً.");
+          if (window.__showPage) window.__showPage("home");
+          O3.camTo({ theta: 0.55, phi: 1.0, radius: 16, tx: 21.2, ty: 0.8, tz: -14.2 });
+          O3.wakeUp(emp);
+          moveEmp(emp, pathVia(emp, JAIL_POS, { x: 16.5, z: -10.5 }), function () {
+            emp._person.rotation.y = 0;
+            bubble(emp, "السجن علّمني… إني ما أعيد الغلطة جدّام شهود 😔", 4600);
+          });
+        };
+        if (jailFreeBtn) jailFreeBtn.addEventListener("click", function () { releaseJail("عفو كريم من المدير التنفيذي"); });
+        if ($("jailCamBtn")) $("jailCamBtn").addEventListener("click", function () {
+          if (window.__showPage) window.__showPage("home");
+          O3.camTo({ theta: 0.55, phi: 1.0, radius: 16, tx: 21.2, ty: 0.8, tz: -14.2 });
+        });
+        function stepJail() {
+          if (!jail) return;
+          var now = Date.now();
+          var emp = jail.emp;
+          var left = Math.max(0, Math.round((jail.until - now) / 1000));
+          if (jailText && jail.lastSec !== left) {
+            jail.lastSec = left;
+            jailText.textContent = "⛓️ " + emp.short + " في سجن الشركة — باقي " + arNum(Math.floor(left / 60)) + ":" + arNum(String(left % 60).padStart(2, "0")) + " على إطلاق سراحه · زيارات القهوة لين الحين: " + arNum(jail.visits) + " ☕";
+          }
+          if (now >= jail.until) { releaseJail("انتهت مدة الحكم كاملة"); return; }
+          if (O3.isWork() && now >= jail.nextVisit && !moverOf(emp)) {
+            jail.nextVisit = now + 34000 + Math.random() * 14000;
+            var pool = workers().filter(function (w) { return freeWorker(w) && w !== emp && !moverOf(w); });
+            if (pool.length) {
+              var vis = rand(pool);
+              jail.visits++;
+              O3.wakeUp(vis);
+              moveEmp(vis, pathVia(vis, JAIL_FRONT), function () {
+                vis._person.rotation.y = Math.atan2(emp._person.position.x - vis._person.position.x, emp._person.position.z - vis._person.position.z);
+                bubble(vis, "جبت لك قهوة يا " + emp.short + " ☕ اصبر، بتطلع قريب!", 4000);
+                setTimeout(function () { if (emp._jailed) bubble(emp, "تسلم يا " + vis.short + " 🥹 أهل السجن ما ينسون", 3600); }, 1400);
+                setTimeout(function () {
+                  if (vis._jailed || vis._onLeave || vis._inMeeting) return;
+                  moveEmp(vis, pathHome(vis), function () { O3.placeAt(vis, vis.pos, vis.homeRot || 0); });
+                }, 5200);
+              });
+            }
+          }
+        }
+
+        /* ================= 🚗 مواقف السيارات ================= */
+        var washFoam = null;
+        function buildCar(color, x, z, rotY, label, isMerc) {
+          var g = new THREE.Group(); g.position.set(x, -0.23, z); g.rotation.y = rotY; scene.add(g);
+          var bodyM = O3.M(color, 0.35, 0.55), darkM = O3.M(0x1c2733, 0.25, 0.3);
+          O3.box(1.85, 0.55, 4.3, bodyM, 0, 0.58, 0, g);
+          O3.box(1.65, 0.5, 2.1, darkM, 0, 1.06, -0.25, g);
+          O3.box(1.7, 0.1, 2.2, bodyM, 0, 1.32, -0.25, g);
+          if (isMerc) {
+            O3.box(1.5, 0.16, 0.06, O3.M(0xd97706, 0.35, 0.8), 0, 0.62, 2.16, g);
+            O3.box(1.86, 0.07, 4.32, O3.M(0xd97706, 0.35, 0.8), 0, 0.9, 0, g);
+          }
+          [[-0.85, 1.45], [0.85, 1.45], [-0.85, -1.45], [0.85, -1.45]].forEach(function (w) {
+            var wh = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.18, 16), O3.M(0x14171c, 0.6));
+            wh.rotation.z = Math.PI / 2; wh.position.set(w[0], 0.35, w[1]); wh.castShadow = true; g.add(wh);
+          });
+          var sign = O3.makeSign(label, 2.6, 0.62, "#1e293b", "#eec27a", "#d97706", 52);
+          sign.position.set(0, 2.15, 0); g.add(sign);
+          return g;
+        }
+        (function buildParking() {
+          var g = new THREE.Group(); scene.add(g);
+          O3.box(18, 0.1, 16.5, O3.M(0x3a3f46, 0.98), 34.5, -0.28, -2, g).castShadow = false;
+          for (var i = 0; i < 6; i++) O3.box(0.14, 0.02, 5.6, O3.M(0xf8fafc, 0.9), 30.6 + i * 0.01, -0.22, -8.6 + i * 3.4, g);
+          var ps = O3.makeSign("مواقف شركة بو شنب 🚗", 6.4, 1.15, "#1e293b", "#eec27a", "#d97706", 54);
+          ps.position.set(34.5, 2.5, -10.6); g.add(ps);
+          O3.box(0.14, 2.5, 0.14, O3.M(0x44506b, 0.6), 31.6, 0.95, -10.6, g);
+          O3.box(0.14, 2.5, 0.14, O3.M(0x44506b, 0.6), 37.4, 0.95, -10.6, g);
+          buildCar(0x111827, 30.8, -6.4, -Math.PI / 2, "مرسيدس المدير · S 500", true);
+          var spots = [-6.4, -2.9, 0.6, 4.1];
+          var owners = ["mansour", "ghaboush", "ibrahim", "khashae"];
+          owners.forEach(function (id, i) {
+            var e = empById(id);
+            buildCar(e ? e.shirt : 0x888888, 39.2, spots[i], -Math.PI / 2, "سيارة " + (e ? e.short : ""), false);
+          });
+          var e2 = empById("marhoun"), e3 = empById("shokolata"), e4 = empById("shloul"), e5 = empById("nasha");
+          buildCar(e2 ? e2.shirt : 0x333333, 30.8, 0.6, -Math.PI / 2, "سيارة " + (e2 ? e2.short : ""), false);
+          buildCar(e3 ? e3.shirt : 0xe8730c, 30.8, 4.1, -Math.PI / 2, "سيارة " + (e3 ? e3.short : ""), false);
+          buildCar(e4 ? e4.shirt : 0x15803d, 39.2, 7.6, -Math.PI / 2, "سيارة " + (e4 ? e4.short : ""), false);
+          buildCar(e5 ? e5.shirt : 0xc0392b, 30.8, 7.6, -Math.PI / 2, "سيارة " + (e5 ? e5.short : ""), false);
+          washFoam = new THREE.Group(); washFoam.position.set(30.8, 0.35, -6.4); washFoam.visible = false; scene.add(washFoam);
+          var foamM = O3.M(0xffffff, 1);
+          for (var f = 0; f < 16; f++) {
+            var s = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16 + Math.random() * 0.15, 0), foamM);
+            s.position.set((Math.random() - 0.5) * 1.7, 0.75 + Math.random() * 0.5, (Math.random() - 0.5) * 3.6);
+            washFoam.add(s);
+          }
+        })();
+        function camParking() {
+          if (window.__showPage) window.__showPage("home");
+          O3.camTo({ theta: 0.85, phi: 1.03, radius: 30, tx: 33.5, ty: 0, tz: -2 });
+        }
+        if ($("parkBtn")) $("parkBtn").addEventListener("click", camParking);
+        /* ================= 📋 غرفة الاجتماعات ================= */
+        var MEET_C = { x: -15.5, z: 9.4 };
+        var MEET_SEATS = [
+          { x: -17.3, z: 8.3 }, { x: -15.5, z: 8.25 }, { x: -13.7, z: 8.3 },
+          { x: -17.3, z: 10.5 }, { x: -15.5, z: 10.55 }, { x: -13.7, z: 10.5 },
+          { x: -18.4, z: 9.4 }, { x: -12.6, z: 9.4 }
+        ];
+        (function buildMeetingRoom() {
+          var g = new THREE.Group(); scene.add(g);
+          var rug = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.04, 5.8), O3.M(0x7a4a2b, 1));
+          rug.position.set(MEET_C.x, 0.02, MEET_C.z); rug.receiveShadow = true; g.add(rug);
+          O3.box(9.6, 2.3, 0.14, O3.M(0xbcd9ea, 0.9), MEET_C.x, 1.15, 6.62, g);
+          O3.box(4.8, 0.12, 1.8, O3.M(0x6b4a2f, 0.55), MEET_C.x, 0.76, MEET_C.z, g);
+          [[-2.1, -0.7], [2.1, -0.7], [-2.1, 0.7], [2.1, 0.7]].forEach(function (p) {
+            O3.box(0.1, 0.72, 0.1, O3.M(0x44506b, 0.7), MEET_C.x + p[0], 0.37, MEET_C.z + p[1], g);
+          });
+          O3.box(3.6, 1.4, 0.06, O3.M(0xffffff, 0.4), MEET_C.x, 1.45, 6.72, g);
+          var ms = O3.makeSign("غرفة الاجتماعات 📋", 4.6, 0.95, "#1e293b", "#eec27a", "#d97706", 52);
+          ms.position.set(MEET_C.x, 2.0, 6.78); g.add(ms);
+          MEET_SEATS.forEach(function (s) {
+            var ch = new THREE.Group(); ch.position.set(s.x, 0, s.z);
+            ch.rotation.y = Math.atan2(MEET_C.x - s.x, MEET_C.z - s.z);
+            O3.box(0.56, 0.07, 0.5, O3.M(0x334155, 0.6), 0, 0.47, 0, ch);
+            O3.box(0.56, 0.62, 0.07, O3.M(0x334155, 0.6), 0, 0.94, -0.27, ch);
+            g.add(ch);
+            O3.box(0.34, 0.02, 0.24, O3.M(0xffffff, 0.95), s.x + (MEET_C.x - s.x) * 0.16, 0.84, s.z + (MEET_C.z - s.z) * 0.16, g);
+          });
+          var plant = new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 0), O3.M(0x3e7d3a, 0.9, 0, { flatShading: true }));
+          plant.position.set(-19.9, 0.95, 7.2); plant.castShadow = true; g.add(plant);
+          O3.box(0.4, 0.6, 0.4, O3.M(0x2f7fc4, 0.85), -19.9, 0.3, 7.2, g);
+        })();
+        var meetLog = $("meetLog"), meetLogEmpty = $("meetLogEmpty"), meetHint = $("meetHint"), meetAiStatus = $("meetAiStatus");
+        var meetHistory = [];
+        function meetLine(kind, meta, text) {
+          if (meetLogEmpty) meetLogEmpty.style.display = "none";
+          var b = document.createElement("div"); b.className = "court-line " + kind;
+          var m = document.createElement("div"); m.className = "b-meta";
+          m.appendChild(document.createTextNode(meta));
+          var tm = document.createElement("span"); tm.className = "b-time"; tm.textContent = nowTime();
+          m.appendChild(tm);
+          b.appendChild(m);
+          b.appendChild(document.createTextNode(text));
+          meetLog.appendChild(b);
+          meetLog.scrollTop = meetLog.scrollHeight;
+          meetHistory.push(meta + ": " + text);
+          if (meetHistory.length > 14) meetHistory.shift();
+        }
+        var AGENDA = "اجتماع طارئ في شركة بو شنب. جدول الأعمال: ١) التحقيق: من سرق قهوة المدير من المطبخ؟ ٢) بند قطو المكتب: هل نعطيه راتباً شهرياً بالسمك؟ ٣) نتائج بطولة غرفة الألعاب. ٤) المتأخرون عن بصمة الدخول. ٥) شلول يشرح ليه اشترى دوجكوين الساعة ٣ الفجر.";
+        var MEET_FALLBACK = [
+          "أنا عندي نظرية في موضوع قهوة المدير: القطو هو الوحيد اللي يتحرك في الشركة بدون ما حد يحاسبه… بس ما عندي دليل، والقطو محبوب، فخلّونا نسكت.",
+          "بخصوص بند القطو: أنا مع راتب السمك، بس بشرط يوقع عقد — لأنه الحين ينام على المكاتب بدون أي التزام رسمي.",
+          "أنا وصلت الاجتماع على الوقت، وأي تأخير في البصمة كان بسبب الازدحام عند جهاز البصمة… والجهاز شاهد.",
+          "اقتراحي: بطولة الألعاب الجاية تكون رسمية، والخسران يغسل سيارة المدير في المواقف — عندنا حدث غسيل جاهز أصلاً.",
+          "أنا أطلب رسمياً إن قهوة الاجتماع تكون من المقهى، لأن قهوة المطبخ صارت قضية رأي عام في الشركة.",
+          "سجلّوا في المحضر: أنا بريء من سرقة القهوة، وبراءتي تثبتها الكاميرا… إذا كانت الكاميرا شغالة أصلاً.",
+          "أقترح اجتماعاً ثانياً لمناقشة نتائج هذا الاجتماع، لأن الاجتماعات عندنا أهم من الشغل نفسه.",
+          "أنا مع أي قرار ياخذه المدير، خصوصاً إذا القرار فيه إجازة جماعية للفريق كله."
+        ];
+        function meetAiLine(emp, ceoQuestion) {
+          var payload = {
+            action: "courtReply",
+            party: emp.name, partyShort: emp.short, partyJob: emp.role + " — " + emp.task,
+            role: "مشارك في اجتماع طارئ بالشركة",
+            plaintiff: "المدير التنفيذي أحمد النعيمي (رئيس الاجتماع)", defendant: "—",
+            case: AGENDA, judge: ceoQuestion, history: meetHistory.slice(-8).join("\n")
+          };
+          return new Promise(function (resolve) {
+            var done = false;
+            var timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, 9000);
+            fetch(window.__courtServer.url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) })
+              .then(function (r) { return r.json(); })
+              .then(function (j) {
+                if (done) return; done = true; clearTimeout(timer);
+                var txt = j && (j.reply || j.text || j.answer || j.response);
+                resolve(typeof txt === "string" && txt.trim() ? txt.trim() : null);
+              })
+              .catch(function () { if (!done) { done = true; clearTimeout(timer); resolve(null); } });
+          });
+        }
+        var meeting = null;
+        function endMeeting() {
+          if (!meeting) return;
+          var list = meeting.attendees; meeting = null;
+          meetLine("system", "📋 انتهى الاجتماع", "رفع المدير الجلسة، والفريق راجع لمكاتبه — وقضية قهوة المدير ما زالت غامضة، والقطو ما زال حراً طليقاً.");
+          list.forEach(function (emp) {
+            emp._inMeeting = false;
+            moveEmp(emp, pathHome(emp), function () {
+              O3.placeAt(emp, emp.pos, emp.homeRot || 0);
+              O.setStatus(emp, O3.isWork() ? "working" : emp.status);
+            });
+          });
+          if (meetHint) meetHint.textContent = "";
+        }
+        function runDialogue(attendees) {
+          var ceoQ = [
+            "نبدأ بأهم بند: منو سرق قهوتي من المطبخ؟ أبغا الحقيقة بدون لف ودوران.",
+            "والحين بند قطو المكتب: يستاهل راتب سمك شهري؟ وليش؟",
+            "سمعوني رأيكم في المتأخرين عن البصمة — وش الحل العادل؟",
+            "آخر بند: بطولة الألعاب وحدث غسيل السيارات — منو متحمس ومنو يتهرب؟"
+          ];
+          meetLine("judge", "👨‍⚖️ المدير التنفيذي — يفتتح الاجتماع", "السلام عليكم جميعاً. اجتماعنا الطارئ اليوم عنده جدول أعمال خطير: قهوتي انسرقت، والقطو يطالب براتب سمك، وفي متأخرين عن البصمة. نبدأ: " + ceoQ[0]);
+          var chain = Promise.resolve();
+          attendees.slice(0, 5).forEach(function (emp, i) {
+            chain = chain.then(function () {
+              if (!meeting) return;
+              if (i > 0 && i % 2 === 0) meetLine("judge", "👨‍⚖️ المدير التنفيذي", ceoQ[Math.min(i / 2, ceoQ.length - 1)]);
+              return meetAiLine(emp, ceoQ[Math.floor(i / 2)] || ceoQ[0]).then(function (ai) {
+                if (!meeting) return;
+                if (meetAiStatus) {
+                  meetAiStatus.className = "court-ai-status" + (ai ? " on" : "");
+                  meetAiStatus.textContent = ai ? "🟢 حوار الاجتماع يجي من الذكاء الاصطناعي (Gemini) عبر الخادم المشترك." : "⚪ الذكاء الاصطناعي ما رد هالمرة — الحوار كمل بكلام الفريق الجاهز، وبيحاول من جديد الاجتماع الجاي.";
+                }
+                var text = ai || MEET_FALLBACK[(i + Math.floor(Math.random() * 3)) % MEET_FALLBACK.length];
+                meetLine("witness", emp.name + (ai ? " · 🤖 رد بالذكاء الاصطناعي" : ""), text);
+                bubble(emp, text.length > 90 ? text.slice(0, 90) + "…" : text, 4600);
+              });
+            });
+          });
+          chain.then(function () { if (meeting) setTimeout(endMeeting, 3500); });
+        }
+        if ($("meetStartBtn")) $("meetStartBtn").addEventListener("click", function () {
+          if (meeting) { if (meetHint) meetHint.textContent = "في اجتماع شغال الحين — انتظر يخلص أو ارجع بعد شوي."; return; }
+          if (!O3.isWork()) { if (meetHint) meetHint.textContent = "الفريق برّا الدوام الحين (بريك/نوم) — الاجتماعات تنعقد وقت الدوام: ٨ص–٢ظ و٥م–١٢ل."; return; }
+          var attendees = workers().filter(function (e) { return freeWorker(e); });
+          if (attendees.length < 3) { if (meetHint) meetHint.textContent = "الفريق مشغول الحين (سجن/إجازات) — جرّب بعد شوي."; return; }
+          if (meetHint) meetHint.textContent = "";
+          meeting = { attendees: attendees, arrived: 0 };
+          feed("them", "📋 اجتماع طارئ في الشركة!", "المدير دعا الفريق لغرفة الاجتماعات — جدول الأعمال: سرقة قهوة المدير، راتب القطو بالسمك، والمتأخرون عن البصمة. الكل تحرك من مكتبه!");
+          window.__newsPush("📋 اجتماع طارئ يعصف بشركة بو شنب", "جدول الأعمال تسرّب للصحيفة: التحقيق في سرقة قهوة المدير، ومطالبة قطو المكتب براتب سمك. الشركة كلها على أعصابها.");
+          attendees.forEach(function (emp, i) {
+            emp._inMeeting = true;
+            O.setStatus(emp, "meeting");
+            O3.wakeUp(emp);
+            var seat = MEET_SEATS[i % MEET_SEATS.length];
+            moveEmp(emp, pathVia(emp, seat), function () {
+              emp._person.rotation.y = Math.atan2(MEET_C.x - seat.x, MEET_C.z - seat.z);
+              if (!meeting) return;
+              meeting.arrived++;
+              if (meeting.arrived >= attendees.length) runDialogue(attendees);
+            });
+          });
+          setTimeout(function () { if (meeting && meeting.arrived < attendees.length) runDialogue(attendees); }, 26000);
+        });
+        if ($("meetCamBtn")) $("meetCamBtn").addEventListener("click", function () {
+          if (window.__showPage) window.__showPage("home");
+          O3.camTo({ theta: -0.45, phi: 1.04, radius: 17, tx: MEET_C.x, ty: 0.5, tz: MEET_C.z });
+        });
+
+        /* ================= 🏆 موظف الشهر ================= */
+        var eomCanvas = document.createElement("canvas"); eomCanvas.width = 512; eomCanvas.height = 400;
+        var eomTex = new THREE.CanvasTexture(eomCanvas); eomTex.colorSpace = THREE.SRGBColorSpace;
+        function drawEom(name) {
+          var g = eomCanvas.getContext("2d");
+          g.fillStyle = "#1e293b"; g.fillRect(0, 0, 512, 400);
+          g.strokeStyle = "#d97706"; g.lineWidth = 14; g.strokeRect(14, 14, 484, 372);
+          g.fillStyle = "#eec27a"; g.textAlign = "center";
+          g.font = "700 54px 'IBM Plex Sans Arabic', Arial, sans-serif";
+          g.fillText("🏆 موظف الشهر", 256, 120);
+          g.font = "700 64px 'IBM Plex Sans Arabic', Arial, sans-serif";
+          g.fillStyle = "#ffffff";
+          g.fillText(name || "—", 256, 225);
+          g.font = "600 34px 'IBM Plex Sans Arabic', Arial, sans-serif";
+          g.fillStyle = "#eec27a";
+          g.fillText("شركة بو شنب ⭐", 256, 310);
+          eomTex.needsUpdate = true;
+        }
+        (function buildEomFrame() {
+          var g = new THREE.Group(); g.position.set(-11.3, 2.0, -16.94); scene.add(g);
+          O3.box(2.9, 2.25, 0.09, O3.M(0xd97706, 0.3, 0.8), 0, 0, -0.03, g);
+          var plane = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.0), new THREE.MeshBasicMaterial({ map: eomTex }));
+          g.add(plane);
+          drawEom("…");
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawEom(eomCurrent ? eomCurrent.short : "…"); });
+        })();
+        var eomCurrent = null;
+        var JEALOUS = [
+          "مبروك طبعاً… بس أنا أستاهلها أكثر، وسجلّوا كلامي في المحضر 😒",
+          "الإطار الذهبي حلو، بس صورتي كانت بتطلع أحلى عليه. مجرد رأي 🏆",
+          "ألف مبروك! (وبيننا: الشهر الجاي الإطار لي، استعدوا) 👀",
+          "مبروك يا بطل! أنا ما أغار أبداً… بس قلبي يعورني شوي 💔😄",
+          "يستاهل! وأنا بشتغل ضعف عشان آخذ الإطار منه الشهر الجاي 💪"
+        ];
+        function setEom(emp, withReward, silent) {
+          eomCurrent = emp;
+          drawEom(emp.short);
+          if ($("eomName")) $("eomName").textContent = emp.name + " — " + emp.role;
+          if ($("eomNote")) $("eomNote").textContent = withReward ? "· استلم مكافأة ١٠٠ ر.ع. من المالية 🎁" : "· أول اختيار لهذا الشهر";
+          if (silent) return;
+          if (withReward) {
+            O.finAdd(-100);
+            O.ledger("🏆 مكافأة موظف الشهر: ١٠٠ ر.ع. لـ" + emp.short + " — الرصيد صار " + O.fmt(O.finBalance()) + ".");
+          }
+          feed("them", "🏆 موظف الشهر: " + emp.short + "!", "الإطار الذهبي على حائط الشركة صار بصورة " + emp.short + (withReward ? "، واستلم مكافأة ١٠٠ ر.ع. من المالية" : "") + " — والفريق يصفق… وبعضهم يغار بصوت عالٍ 😄");
+          bubble(emp, "أنا موظف الشهر 🏆 شكراً يا مدير!", 4600);
+          shuffled(workers().filter(function (w) { return w !== emp; })).slice(0, 3).forEach(function (w, i) {
+            setTimeout(function () {
+              var line = JEALOUS[Math.floor(Math.random() * JEALOUS.length)];
+              bubble(w, line, 4200);
+              feed("them gossip", w.short + " يعلّق على موظف الشهر", line);
+            }, 1200 + i * 1600);
+          });
+          window.__newsPush("🏆 " + emp.short + " موظف الشهر في بو شنب!", "صورة " + emp.short + " دخلت الإطار الذهبي على حائط الشركة" + (withReward ? " مع مكافأة ١٠٠ ر.ع." : "") + " — وتصريحات الغيرة من بقية الفريق وصلت الصحيفة قبل التصفيق.");
+        }
+        if ($("eomPickBtn")) $("eomPickBtn").addEventListener("click", function () {
+          var pool = workers().filter(function (w) { return w !== eomCurrent && freeWorker(w); });
+          if (!pool.length) pool = workers().filter(function (w) { return w !== eomCurrent; });
+          if (!pool.length) { if ($("eomHint")) $("eomHint").textContent = "ما في مرشحين الحين."; return; }
+          if ($("eomHint")) $("eomHint").textContent = "";
+          setEom(rand(pool), true, false);
+        });
+        setTimeout(function () { if (!eomCurrent) setEom(rand(workers()), false, false); }, 6000);
+
+        /* ================= ✈️ إجازات الموظفين ================= */
+        var DESTS = [
+          { place: "صلالة 🌴", card: "البطاقة وصلت وعليها صورة ضباب وخريف: «الجو هنا يرد الروح، والشغل صار ذكرى بعيدة. لا تتصلون، الجوال طافي قصداً 😎»" },
+          { place: "دبي 🏙️", card: "البطاقة من جدّام برج خليفة: «أنا بخير، والمولات خطيرة على الراتب. إذا سأل المدير: أنا في مهمة رسمية لدراسة السوق 😄»" },
+          { place: "مسقط 🇴🇲", card: "البطاقة من كورنيش مطرح: «سمك مشوي وبحر وشاي كرك — الإجازة قصيرة بس الروح تجددت. راجع لكم بطاقة كاملة»" },
+          { place: "المالديف 🏝️", card: "البطاقة كلها بحر فيروزي: «المكتب؟ أي مكتب؟ أنا ما أعرف أحداً بهذا الاسم. أمزح… راجع قريب 🏖️»" },
+          { place: "سويسرا 🏔️", card: "البطاقة من جدّام الثلج: «البرد هنا نظيف ومرتب مثل ملفات خاشع. أرسلوا لي قهوة شكولاته بالبريد لو سمحتم»" },
+          { place: "اليابان 🌸", card: "البطاقة من تحت شجرة ساكورا: «كل شي هنا على الوقت بالثانية — تعلمت الدرس، وبصمتي الجاية بتكون قبل الدوام بساعة»" }
+        ];
+        var REASONS = ["أبغا أغيّر جو وأرجع بطاقة جديدة للفريق", "عندي مناسبة عائلية وأبغا أشارك فيها", "أحس إني أستاهل بريك بعد ضغط الشغل", "حجزت من زمان والفرصة ما تتكرر", "أبغا أسافر وأرجع لكم بصور تشرح الصدر"];
+        var leaveReqs = [], leaveSeq = 0;
+        function renderLeave() {
+          var wrap = $("leaveList"); if (!wrap) return;
+          wrap.innerHTML = "";
+          if (!leaveReqs.length) {
+            var d = document.createElement("div"); d.className = "feed-empty"; d.id = "leaveEmpty";
+            d.innerHTML = "ما في طلبات إجازة معلّقة الحين.<br />الموظفون يطلبون من نفسهم كل فترة — أو اضغط الزر وخلّ واحداً يطلب الحين.";
+            wrap.appendChild(d); return;
+          }
+          leaveReqs.forEach(function (r) {
+            var card = document.createElement("div"); card.className = "req-card";
+            var who = document.createElement("span"); who.className = "who"; who.textContent = "✈️ " + r.emp.short;
+            card.appendChild(who);
+            card.appendChild(document.createTextNode(" يطلب إجازة إلى " + r.dest.place + " — «" + r.reason + "»"));
+            var acts = document.createElement("span"); acts.className = "acts";
+            var ok = document.createElement("button"); ok.type = "button"; ok.className = "mini-btn ok"; ok.textContent = "✅ موافقة";
+            ok.addEventListener("click", function () { decideLeave(r, true); });
+            var no = document.createElement("button"); no.type = "button"; no.className = "mini-btn no"; no.textContent = "❌ رفض";
+            no.addEventListener("click", function () { decideLeave(r, false); });
+            acts.appendChild(ok); acts.appendChild(no);
+            card.appendChild(acts);
+            wrap.appendChild(card);
+          });
+        }
+        function newLeaveReq() {
+          var pool = workers().filter(function (e) {
+            return freeWorker(e) && !leaveReqs.some(function (r) { return r.emp === e; });
+          });
+          if (!pool.length) { if ($("leaveHint")) $("leaveHint").textContent = "الكل مشغول أو عنده طلب معلّق الحين."; return; }
+          var emp = rand(pool), dest = rand(DESTS), reason = rand(REASONS);
+          leaveReqs.push({ id: ++leaveSeq, emp: emp, dest: dest, reason: reason });
+          renderLeave();
+          feed("them", "✈️ طلب إجازة جديد من " + emp.short, emp.short + " يطلب إجازة إلى " + dest.place + ": «" + reason + "» — القرار عندك يا مدير في صفحة شؤون الموظفين.");
+          bubble(emp, "يا مدير، قدمت طلب إجازة رسمي ✈️ لا تردني خايب!", 4200);
+        }
+        function decideLeave(r, ok) {
+          leaveReqs = leaveReqs.filter(function (x) { return x !== r; });
+          renderLeave();
+          var emp = r.emp;
+          if (ok) {
+            emp._onLeave = true;
+            if (emp._person) emp._person.visible = false;
+            if (emp._ring) emp._ring.visible = false;
+            O.setStatus(emp, "onleave");
+            feed("them", "✈️ إجازة معتمدة: " + emp.short + " سافر!", "وافقت يا مدير على إجازة " + emp.short + " إلى " + r.dest.place + " — طلع من الشركة الحين، وبيرجع بعد شوي ويبعت بطاقته من السفر.");
+            window.__newsPush("✈️ " + emp.short + " يطير إلى " + r.dest.place + "!", "المدير وافق على الإجازة، و" + emp.short + " غادر الشركة بابتسامة عريضة. الفريق ينتظر البطاقة… والحلا طبعاً.");
+            setTimeout(function () {
+              emp._onLeave = false;
+              if (emp._person) emp._person.visible = true;
+              if (emp._ring) emp._ring.visible = true;
+              O3.placeAt(emp, emp.pos, emp.homeRot || 0);
+              O.setStatus(emp, O3.isWork() ? "working" : "sleeping");
+              feed("them", "📬 بطاقة من " + emp.short + " — رجع من " + r.dest.place, r.dest.card + " — و" + emp.short + " رجع لمكتبه الحين.");
+              bubble(emp, "رجعت من الإجازة 🏖️ وحشتوني… شوي بس!", 4400);
+              window.__newsPush("📬 بطاقة " + emp.short + " من " + r.dest.place + " تصل الشركة", r.dest.card);
+            }, 150000);
+          } else {
+            feed("them gossip", "ناشع — مراسل الشركة 🗞️", "خبر محزن من شؤون الموظفين: المدير رفض إجازة " + emp.short + " إلى " + r.dest.place + "، و" + emp.short + " جاني يشتكي ويقول: «حتى القطو ياخذ نومته على المكاتب بدون طلب رسمي!» — أنا أنقل بس 👀");
+            bubble(emp, "انرفضت إجازتي 😤 بشتكي لناشع رسمياً!", 4400);
+            window.__newsPush("✈️ رفض إجازة " + emp.short + " يشعل الشركة", "المدير قال «لا» لإجازة " + r.dest.place + "، و" + emp.short + " قدّم شكوى فورية لناشع، وناشع نشرها قبل ما توصل الشكوى أصلاً.");
+          }
+        }
+        if ($("leaveNewBtn")) $("leaveNewBtn").addEventListener("click", function () { if ($("leaveHint")) $("leaveHint").textContent = ""; newLeaveReq(); });
+        setTimeout(newLeaveReq, 30000);
+        setInterval(function () { if (leaveReqs.length < 2 && Math.random() < 0.65) newLeaveReq(); }, 85000);
+
+        /* ================= ⏰ بصمة الدخول ================= */
+        var lateCounts = {}, lateRan = false;
+        function renderLateBoard(lateMap) {
+          var wrap = $("lateBoard"); if (!wrap) return;
+          wrap.innerHTML = "";
+          workers().forEach(function (e) {
+            var row = document.createElement("div");
+            var late = lateMap[e.id];
+            row.className = "late-row" + (late ? "" : " clean");
+            var who = document.createElement("span"); who.className = "who"; who.textContent = e.short;
+            row.appendChild(who);
+            var mins = document.createElement("span"); mins.className = "mins";
+            mins.textContent = late ? "⏰ تأخر " + arNum(late) + " دقيقة" : "✅ حضر على الوقت";
+            row.appendChild(mins);
+            var cnt = document.createElement("span"); cnt.className = "cnt";
+            cnt.textContent = "مجموع التأخيرات: " + arNum(lateCounts[e.id] || 0) + " / ٣";
+            row.appendChild(cnt);
+            wrap.appendChild(row);
+          });
+        }
+        function runFingerprint() {
+          var pool = shuffled(workers());
+          var nLate = Math.random() < 0.22 ? 0 : 1 + Math.floor(Math.random() * 2);
+          var lateMap = {};
+          pool.slice(0, nLate).forEach(function (e) { lateMap[e.id] = 4 + Math.floor(Math.random() * 35); });
+          var penalized = [];
+          Object.keys(lateMap).forEach(function (id) {
+            lateCounts[id] = (lateCounts[id] || 0) + 1;
+            if (lateCounts[id] >= 3) { penalized.push(empById(id)); lateCounts[id] = 0; }
+          });
+          lateRan = true;
+          renderLateBoard(lateMap);
+          var lateNames = Object.keys(lateMap).map(function (id) { var e = empById(id); return e ? e.short : id; });
+          if (lateNames.length) {
+            feed("them gossip", "ناشع — مراسل الشركة 🗞️", "⏰ خبر البصمة عاجل: " + lateNames.join(" و ") + " تأخروا عن بصمة الدخول اليوم، وأسماؤهم طالعة في لوحة المتأخرين جدّام الكل — أنا بس أنقل الخبر، الجهاز هو اللي فضحهم 👀");
+            var nasha = empById("nasha");
+            if (nasha && freeWorker(nasha)) bubble(nasha, "أخبار البصمة وصلت 🗞️ المتأخرون معروفون!", 4200);
+          } else {
+            feed("them", "⏰ بصمة الدخول", "يوم مثالي: الفريق كله بصم على الوقت اليوم — حتى القطو وصل قبل الكل ونام عند الجهاز.");
+          }
+          penalized.forEach(function (e) {
+            if (!e) return;
+            O.finAdd(-10);
+            O.ledger("⏰ عقوبة التأخير الثالث لـ" + e.short + ": خصم إداري ١٠ ر.ع. — الرصيد صار " + O.fmt(O.finBalance()) + ".");
+            feed("them", "⏰ عقوبة التأخير الثالث: " + e.short, "ثلاث تأخيرات اكتملت عند " + e.short + " — العقوبة الرسمية: خصم إداري ١٠ ر.ع.، ويجهّز قهوة الفريق أسبوعاً كاملاً من المقهى، وناشع وثّق اللحظة طبعاً.");
+            bubble(e, "ثلاث تأخيرات… والقهر إن القطو يوصل قبلي 😩", 4600);
+            window.__newsPush("⏰ " + e.short + " يأكل عقوبة التأخير الثالث!", "اكتملت ثلاث تأخيرات في بصمة الدخول عند " + e.short + " — العقوبة: خصم ١٠ ر.ع. وقهوة الفريق على حسابه أسبوعاً. لوحة المتأخرين لا ترحم.");
+          });
+          if ($("lateHint")) $("lateHint").textContent = lateNames.length ? "ناشع نشر أسماء المتأخرين في سجل المحادثات كالعادة 🗞️" : "يوم نظيف — ما في متأخرين.";
+        }
+        if ($("lateRunBtn")) $("lateRunBtn").addEventListener("click", runFingerprint);
+        setTimeout(function () { if (!lateRan) runFingerprint(); }, 10000);
+
+        /* ================= 🎮 غرفة الألعاب ================= */
+        window.__gameSpots = {};
+        (function buildGamesRoom() {
+          var g = new THREE.Group(); scene.add(g);
+          var rug = new THREE.Mesh(new THREE.BoxGeometry(7.8, 0.04, 4.8), O3.M(0x3b2d5c, 1));
+          rug.position.set(11.5, 0.02, 10.6); rug.receiveShadow = true; g.add(rug);
+          O3.box(7.8, 2.3, 0.14, O3.M(0xbcd9ea, 0.9), 11.5, 0.95, 12.95, g);
+          var gs = O3.makeSign("غرفة الألعاب 🎮", 4.4, 0.95, "#1e293b", "#c4b5fd", "#7c3aed", 52);
+          gs.position.set(11.5, 1.9, 12.86); gs.rotation.y = Math.PI; g.add(gs);
+          O3.box(2.7, 0.08, 1.5, O3.M(0x15803d, 0.6), 11.5, 0.76, 10.6, g);
+          O3.box(0.04, 0.2, 1.5, O3.M(0xffffff, 0.8), 11.5, 0.9, 10.6, g);
+          [[-1.2, -0.6], [1.2, -0.6], [-1.2, 0.6], [1.2, 0.6]].forEach(function (p) {
+            O3.box(0.09, 0.72, 0.09, O3.M(0x44506b, 0.7), 11.5 + p[0], 0.37, 10.6 + p[1], g);
+          });
+          [[9.0, 0xf43f5e], [14.0, 0x22d3ee]].forEach(function (a) {
+            O3.box(0.95, 1.85, 0.8, O3.M(0x27364d, 0.6), a[0], 0.93, 12.2, g);
+            var scr = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.85), new THREE.MeshStandardMaterial({ color: 0x111827, emissive: a[1], emissiveIntensity: 0.55 }));
+            scr.position.set(a[0], 1.25, 11.79); scr.rotation.y = Math.PI; g.add(scr);
+          });
+          O3.box(1.7, 0.5, 0.7, O3.M(0x7c3aed, 0.8), 11.5, 0.25, 12.3, g);
+          var order = ["mansour", "ghaboush", "ibrahim", "khashae", "nasha", "marhoun", "shokolata", "shloul"];
+          var spots = [
+            { x: 9.9, z: 9.75 }, { x: 13.1, z: 9.75 }, { x: 9.9, z: 11.5 }, { x: 13.1, z: 11.5 },
+            { x: 11.5, z: 9.45 }, { x: 11.5, z: 11.85 }, { x: 10.2, z: 10.6 }, { x: 12.8, z: 10.6 }
+          ];
+          order.forEach(function (id, i) { window.__gameSpots[id] = spots[i]; });
+          // إذا فتحت الصفحة وقت البريك، اللاعبون وُضعوا في نقطة افتراضية — انقلهم لمقاعدهم
+          if (O3.phase() === "break" && window.__breakGamers) {
+            Object.keys(window.__breakGamers).forEach(function (id) {
+              var e = empById(id);
+              if (e && window.__gameSpots[id]) O3.placeAt(e, window.__gameSpots[id], Math.PI);
+            });
+          }
+        })();
+        var tourneyBusy = false;
+        if ($("tourneyBtn")) $("tourneyBtn").addEventListener("click", function () {
+          if (tourneyBusy) { if ($("tourneyHint")) $("tourneyHint").textContent = "البطولة شغالة الحين — انتظر إعلان البطل."; return; }
+          tourneyBusy = true;
+          if ($("tourneyHint")) $("tourneyHint").textContent = "";
+          var players = shuffled(workers()).slice(0, 4);
+          var w1 = rand([players[0], players[1]]), w2 = rand([players[2], players[3]]);
+          var champ = rand([w1, w2]);
+          feed("them", "🎮 بطولة الشركة الأسبوعية بدأت!", "نصف النهائي في غرفة الألعاب: " + players[0].short + " ضد " + players[1].short + "، و" + players[2].short + " ضد " + players[3].short + " — الجمهور (القطو) حاضر طبعاً.");
+          setTimeout(function () {
+            feed("them", "🎮 نتائج نصف النهائي", w1.short + " فاز بصعوبة، و" + w2.short + " سحق منافسه في الأركيد — النهائي بينهما الحين، والتوتر عالٍ!");
+            bubble(w1, "أنا في النهائي 🎮🔥", 3600); bubble(w2, "النهائي لي 💪", 3600);
+          }, 5000);
+          setTimeout(function () {
+            tourneyBusy = false;
+            O.finAdd(-50);
+            O.ledger("🎮 جائزة بطولة الألعاب الأسبوعية: ٥٠ ر.ع. لـ" + champ.short + " — الرصيد صار " + O.fmt(O.finBalance()) + ".");
+            feed("them", "🏆 بطل بطولة الشركة: " + champ.short + "!", champ.short + " فاز ببطولة غرفة الألعاب الأسبوعية واستلم جائزة ٥٠ ر.ع. من المالية — والخسرانون يطالبون بإعادة المباراة من الحين.");
+            bubble(champ, "أنا بطل الشركة في الألعاب 🏆🎮", 4800);
+            window.__newsPush("🏆 " + champ.short + " بطل بطولة الألعاب الأسبوعية!", "نهائي ناري في غرفة الألعاب انتهى بتتويج " + champ.short + " وجائزة ٥٠ ر.ع. — والخسران الأخير يصرّح: «اليد كانت خربانة، مو أنا».");
+            if ($("tourneyHint")) $("tourneyHint").textContent = "🏆 البطل: " + champ.short + " — الجائزة انصرفت من المالية.";
+          }, 11000);
+        });
+        if ($("gamesCamBtn")) $("gamesCamBtn").addEventListener("click", function () {
+          if (window.__showPage) window.__showPage("home");
+          O3.camTo({ theta: 0.35, phi: 1.04, radius: 17, tx: 11.5, ty: 0.5, tz: 10.6 });
+        });
+
+        /* ================= 🫧 حدث غسيل السيارات ================= */
+        if ($("washBtn")) $("washBtn").addEventListener("click", function () {
+          if (washFoam) washFoam.visible = true;
+          if ($("washHint")) $("washHint").textContent = "الغسيل بدأ — شوف مرسيدس المدير في المواقف وهي مليانة رغوة 🫧";
+          feed("them", "🫧 حدث غسيل السيارات في المواقف!", "شكولاته مسك خرطوم الماي وغسل مرسيدس المدير التنفيذي (S 500) في المواقف لين صارت تلمع — والموظفون صفّقوا، وسبرو طلب يغسل سيارته بعده بالدور.");
+          var shk = empById("shokolata");
+          if (shk && freeWorker(shk)) bubble(shk, "أغسل سيارة المدير بنفسي 🫧 هذي مسؤولية!", 4400);
+          camParking();
+          window.__newsPush("🫧 مرسيدس المدير تلمع في مواقف الشركة", "حدث غسيل السيارات الأسبوعي: شكولاته غسل الـS 500 بنفسه، والرغوة وصلت سقف السيارة. المدير فتش النتيجة وأعلن: «مقبولة… بالكاد».");
+          setTimeout(function () {
+            if (washFoam) washFoam.visible = false;
+            feed("them", "🚗✨ انتهى الغسيل", "مرسيدس المدير صارت تلمع في المواقف، والمدير سوّى جولة تفتيش حولها بالإصبع على الكبوت — النتيجة: نظيفة، وشكولاته نجا من الخصم.");
+            if ($("washHint")) $("washHint").textContent = "خلص الغسيل — المرسيدس تلمع ✨";
+          }, 26000);
+        });
+        if ($("parkCamBtn2")) $("parkCamBtn2").addEventListener("click", camParking);
+
+        /* ================= الحلقة الرئيسية للميزات ================= */
+        setTimeout(function () {
+          feed("them", "🐱 قطو المكتب وصل!", "قطو المكتب دخل الشركة رسمياً — يعيش معنا، ينام على المكاتب، والموظفون يلاعبونه ويطعمونه. ناشع يطالب بتوثيق راتبه بالسمك في اجتماع قادم.");
+          window.__newsPush("🐱 قطو المكتب يستولي على قلوب الشركة (ومكاتبها)", "وصل قطو المكتب رسمياً إلى شركة بو شنب: ينام على مكتب من يعجبه، ويأكل السمك على حساب الشركة، ولا يحضر الاجتماعات إلا نائماً.");
+          window.__newsPush("📰 «بو شنب اليوم» تصدر من قلب الأحداث", "صحيفة الشركة تبدأ رصد كل شي يصير: أحكام المحكمة، صفقات شلول، المراجعون، الإجازات والبطولات — ناشع مراسلنا في كل مكان.");
+        }, 4500);
+        var lastT = performance.now();
+        function featLoop(now) {
+          requestAnimationFrame(featLoop);
+          var dt = Math.min((now - lastT) / 1000, 0.05); lastT = now;
+          var t = now / 1000;
+          try {
+            stepMovers(dt, t);
+            stepCat(dt, t);
+            stepJail();
+          } catch (e) {}
+        }
+        requestAnimationFrame(featLoop);
       })();
     </script>
   </body>
