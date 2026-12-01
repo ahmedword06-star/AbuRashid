@@ -157,6 +157,25 @@
       .wbtn.home { font-size: 19px; color: var(--gold); }
       .wbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .dpad .sp { width: 52px; height: 52px; }
+      .camzoom { display: flex; gap: 6px; }
+      .wbtn.zb { width: 52px; height: 44px; font-size: 19px; }
+
+      /* ---------- شريط التنقل السريع ---------- */
+      .quicknav {
+        display: flex; flex-wrap: wrap; gap: 7px; align-items: center;
+        background: var(--navy); border: 1px solid var(--navy-2); border-radius: 16px;
+        padding: 9px 10px; margin: 0 0 12px; box-shadow: var(--shadow);
+      }
+      .quicknav .qn-label { color: #eec27a; font-weight: 700; font-size: 15px; padding: 4px 6px; white-space: nowrap; }
+      .quicknav button {
+        flex: 1 1 auto; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.09); color: #fff;
+        border-radius: 11px; padding: 9px 10px; min-height: 44px;
+        font-size: 14px; font-weight: 700; white-space: nowrap;
+        display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      }
+      .quicknav button:active { background: var(--gold); border-color: var(--gold); }
+      .quicknav button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      @media (max-width: 640px) { .quicknav button { flex: 1 1 21%; font-size: 13px; padding: 8px 5px; } }
 
       /* ---------- Detail panel ---------- */
       .detail {
@@ -642,10 +661,28 @@
       <div class="modebar" data-page="home">
         <span class="autotime" id="autoTimeBadge">🕐 الوقت تلقائي حسب جوالك…</span>
         <button type="button" class="btn-navy" id="inspectBtn" style="min-height:44px;padding:10px 18px;border-radius:999px">🕵️ تفتيش مفاجئ</button>
-        <span class="hint">🖱️ اسحب للتدوير حول المكتب دورة كاملة ٣٦٠° — أو اضغط زر ⟳ ليدور حول الشركة بنفسه — واضغط على أي موظف لعرض بطاقته، وبأزرار الاتجاهات أسفل المكتب تمشّي المدير التنفيذي بنفسك في الشركة (أو بأسهم لوحة المفاتيح)</span>
+        <span class="hint">🧭 شريط «التنقل السريع» تحت يطيّرك لأي مكان في الشركة بضغطة وحدة — أو اسحب للتدوير حول المكتب ٣٦٠°، ولوحة 🎥 أسفل المكتب تحرّك الكاميرا وتقرّبها وتبعّدها (أو بأسهم لوحة المفاتيح)، واضغط على أي موظف لعرض بطاقته</span>
       </div>
 
-      <div class="shift-bar" data-page="home" role="status"><span class="sdot" id="shiftDot"></span><span id="shiftText">🕐 دوام الشركة: …</span><span class="sb-sched">جدول الدوام: ٨ص–٢ظ على المكاتب · ٢–٥م نوم في السكن · ٥م–١٢ل على المكاتب · ١٢ل–٨ص نوم في سكن الموظفين 🏠 (زر 🏠 في المشهد يعرض السكن)</span></div>
+      <div class="shift-bar" data-page="home" role="status"><span class="sdot" id="shiftDot"></span><span id="shiftText">🕐 دوام الشركة: …</span><span class="sb-sched">جدول الدوام: ٨ص–٢ظ على المكاتب · ٢–٥م بريك (نوم في السكن + جيم ومسبح وحديقة وسينما وألعاب) · ٥م–١٢ل على المكاتب · ١٢ل–٨ص نوم في سكن الموظفين 🏠</span></div>
+
+      <nav class="quicknav" data-page="home" aria-label="التنقل السريع في الشركة">
+        <span class="qn-label">🧭 التنقل السريع:</span>
+        <button type="button" data-dest="offices">🏢 المكاتب</button>
+        <button type="button" data-dest="cafe">☕ المقهى</button>
+        <button type="button" data-dest="dorm">🏠 السكن</button>
+        <button type="button" data-dest="parking">🚗 المواقف</button>
+        <button type="button" data-dest="gym">🏋️ الجيم</button>
+        <button type="button" data-dest="pool">🏊 المسبح</button>
+        <button type="button" data-dest="garden">🌳 الحديقة</button>
+        <button type="button" data-dest="cinema">🎬 السينما</button>
+        <button type="button" data-dest="court">⚖️ المحكمة</button>
+        <button type="button" data-dest="clinic">🏥 العيادة</button>
+        <button type="button" data-dest="jail">⛓️ السجن</button>
+        <button type="button" data-dest="meeting">📋 الاجتماعات</button>
+        <button type="button" data-dest="games">🎮 الألعاب</button>
+        <button type="button" data-dest="cat">🐱 القطو</button>
+      </nav>
 
       <section class="stage" id="stage" data-page="home" aria-label="المكتب الافتراضي ثلاثي الأبعاد">
         <div id="labels"></div>
@@ -658,18 +695,22 @@
           <button type="button" class="zbtn reset" id="dormBtn" aria-label="عرض سكن الموظفين" title="سكن الموظفين 🏠">🏠</button>
           <button type="button" class="zbtn reset" id="parkBtn" aria-label="عرض مواقف السيارات خارج الشركة" title="مواقف السيارات 🚗">🚗</button>
         </div>
-        <div class="walkctl" aria-label="تحريك المدير التنفيذي في الشركة">
-          <span class="wlabel"><span class="dot"></span>🚶 حرّك المدير — أنت تحركه</span>
+        <div class="walkctl" aria-label="تحكم بالكاميرا — تدوير وإمالة وتقريب">
+          <span class="wlabel">🎥 حرّك الكاميرا</span>
           <div class="dpad">
             <span class="sp"></span>
-            <button type="button" class="wbtn" data-dir="up" aria-label="المدير يمشي للأمام">▲</button>
+            <button type="button" class="wbtn" data-cam="up" aria-label="رفع زاوية الكاميرا">▲</button>
             <span class="sp"></span>
-            <button type="button" class="wbtn" data-dir="right" aria-label="المدير يمشي لليمين">▶</button>
-            <button type="button" class="wbtn home" id="walkHome" aria-label="رجوع المدير إلى مكتبه">🏢</button>
-            <button type="button" class="wbtn" data-dir="left" aria-label="المدير يمشي لليسار">◀</button>
+            <button type="button" class="wbtn" data-cam="right" aria-label="تدوير الكاميرا يميناً">▶</button>
+            <button type="button" class="wbtn" data-cam="reset" aria-label="إعادة عرض الكاميرا">⟲</button>
+            <button type="button" class="wbtn" data-cam="left" aria-label="تدوير الكاميرا يساراً">◀</button>
             <span class="sp"></span>
-            <button type="button" class="wbtn" data-dir="down" aria-label="المدير يمشي للخلف">▼</button>
+            <button type="button" class="wbtn" data-cam="down" aria-label="خفض زاوية الكاميرا">▼</button>
             <span class="sp"></span>
+          </div>
+          <div class="camzoom">
+            <button type="button" class="wbtn zb" data-cam="zin" aria-label="تقريب الكاميرا">＋</button>
+            <button type="button" class="wbtn zb" data-cam="zout" aria-label="إبعاد الكاميرا">－</button>
           </div>
         </div>
         <aside class="detail" id="detail" hidden>
@@ -771,7 +812,7 @@
         <div class="fin-grid">
           <div class="fin-card balance"><span>🏦 رصيد الشركة الآن</span><b id="finBalance">—</b><div class="sub2" id="finMonthLine">—</div></div>
           <div class="fin-card"><span>📈 إيرادات الشهر</span><b id="finRevenue">—</b><div class="sub2">خدمات ومشاريع الشركة</div></div>
-          <div class="fin-card"><span>💸 رواتب الشهر (المجموع)</span><b id="finSalTotal">—</b><div class="sub2">لكل الموظفين السبعة</div></div>
+          <div class="fin-card"><span>💸 رواتب الشهر (المجموع)</span><b id="finSalTotal">—</b><div class="sub2">لكل فريق الشركة — ١٢ موظفاً</div></div>
           <div class="fin-card"><span>🧾 مصاريف التشغيل الشهرية</span><b id="finExpTotal">—</b><div class="sub2">تُخصم تلقائياً نهاية كل شهر</div></div>
         </div>
         <div class="comm">
@@ -1111,6 +1152,26 @@
             <div class="msg-hint" id="washHint" role="alert"></div>
           </div>
         </div>
+
+        <div class="comm">
+          <div class="comm-box">
+            <div class="comm-label">🏋️ مرافق البريك — الجيم والمسبح</div>
+            <p class="eom-desc">شمال الشركة من برّا: الجيم بأجهزته (مشي ودراجة ثابتة وأثقال وبنش) والمسبح بمائه المتحرك وكراسي الاستلقاء والمظلات. وقت البريك (٢–٥م) بعض الموظفين يتمرنون في الجيم ويسبحون في المسبح بدل النوم — ويتبدلون كل يوم. ويدير المرفقين موظفان مختصان يبقيان فيهما طول الدوام والبريك: عضلات مسؤول الجيم 💪 وغطاس منقذ المسبح 🛟 — عشان باقي الموظفين يستخدمونهما كمستخدمين وهم مرتاحون.</p>
+            <div class="comm-actions">
+              <button type="button" class="btn-navy" id="gymCamBtn">🏋️ شوف الجيم</button>
+              <button type="button" class="btn-navy" id="poolCamBtn">🏊 شوف المسبح</button>
+            </div>
+          </div>
+
+          <div class="comm-box">
+            <div class="comm-label">🌳 الحديقة وسينما الشركة</div>
+            <p class="eom-desc">الحديقة غرب الشركة: أشجار ونافورة وجلسة خارجية وطاولة شاي. وسينما الشركة شرق السكن: شاشة كبيرة ومقاعد حمراء وفيلم يعرض وقت البريك. الموظفون يتوزعون على المرافق كل بريك — والتنقل لها كلها من شريط «التنقل السريع» فوق المكتب. وبستان مسؤول الحديقة يعتني بها من محطته فيها 🌳، ورقيب شرطي الشركة يحرس السجن من نقطة حراسته ويستقبل المحكومين عند زنزانتهم ⛓️.</p>
+            <div class="comm-actions">
+              <button type="button" class="btn-navy" id="gardenCamBtn">🌳 شوف الحديقة</button>
+              <button type="button" class="btn-navy" id="cinemaCamBtn">🎬 شوف السينما</button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="block" data-page="news" hidden aria-label="صحيفة الشركة">
@@ -1162,6 +1223,10 @@
         sleeping: { label: "نائم في السكن 💤", color: "#818cf8" },
         jailed:  { label: "في سجن الشركة ⛓️", color: "#b91c1c" },
         gaming:  { label: "يلعب في غرفة الألعاب 🎮", color: "#7c3aed" },
+        gym:     { label: "يتمرن في الجيم 🏋️", color: "#dc2626" },
+        swim:    { label: "يسبح في المسبح 🏊", color: "#0284c7" },
+        garden:  { label: "يستريح في الحديقة 🌳", color: "#16a34a" },
+        cinema:  { label: "يتفرج في السينما 🎬", color: "#9333ea" },
         onleave: { label: "في إجازة ✈️", color: "#0891b2" }
       };
       var EMPLOYEES = [
@@ -1191,7 +1256,19 @@
           shirt: 0xe8730c, skin: 0x8a5a34, cafeWorker: true, homeRot: 0, pos: { x: 0, z: 1.5 } },
         { id: "shloul", name: "شلول", short: "شلول", role: "مسؤول التداول والعملات الرقمية", room: "غرفة التداول",
           task: "تداول العملات الرقمية لمحفظة الشركة من غرفة التداول ومتابعة السوق لحظة بلحظة وتحقيق الأرباح", platform: null, status: "working",
-          shirt: 0x15803d, skin: 0xcaa06a, homeRot: Math.PI, pos: { x: 17.5, z: 9.8 } }
+          shirt: 0x15803d, skin: 0xcaa06a, homeRot: Math.PI, pos: { x: 17.5, z: 9.8 } },
+        { id: "ghattas", name: "غطاس", short: "غطاس", role: "مسؤول المسبح والمنقذ", room: "المسبح",
+          task: "إدارة مسبح الشركة شمالاً: مراقبة السباحين والإنقاذ، نظافة الماء وترتيب كراسي الاستلقاء والمظلات — يبقى عند المسبح طول الدوام عشان الموظفون يسبحون بأمان وقت البريك", platform: null, status: "working",
+          shirt: 0x0284c7, skin: 0xb97e56, facility: "pool", homeRot: Math.PI, pos: { x: 10.8, z: -22.5 }, visitPt: { x: 10.8, z: -20.7 } },
+        { id: "bustan", name: "بستان", short: "بستان", role: "مسؤول الحديقة", room: "حديقة الشركة",
+          task: "العناية بحديقة الشركة غرباً: سقي الأشجار والنافورة، ترتيب المقاعد وجلسة الشاي — يبقى في الحديقة طول الدوام والموظفون يزورونها وقت البريك للراحة", platform: null, status: "working",
+          shirt: 0x4d7c0f, skin: 0x8a5a34, facility: "garden", homeRot: -Math.PI / 2, pos: { x: -28.2, z: 1.8 } },
+        { id: "adalat", name: "عضلات", short: "عضلات", role: "مسؤول الجيم", room: "الجيم",
+          task: "إدارة جيم الشركة شمالاً: ترتيب أجهزة المشي والدراجة والأثقال والبنش، ومساعدة الموظفين في تمرينهم وقت البريك — يبقى في الجيم طول الدوام", platform: null, status: "working",
+          shirt: 0xdc2626, skin: 0xd9a075, facility: "gym", homeRot: 0, pos: { x: -15, z: -25.3 } },
+        { id: "raqeeb", name: "رقيب", short: "رقيب", role: "شرطي الشركة — حارس السجن", room: "سجن الشركة",
+          task: "حراسة سجن الشركة في الركن الشمالي الشرقي: يقف عند الزنزانة طول الدوام، يستقبل المحكومين من المحكمة عند الباب، ويفتح لهم عند إطلاق السراح ويحفظ النظام", platform: null, status: "working",
+          shirt: 0x475569, skin: 0xcaa06a, facility: "jail", homeRot: Math.PI, pos: { x: 19.6, z: -11.2 }, visitPt: { x: 19.6, z: -9.6 } }
       ];
       var PLATFORMS = {
         instagram: { name: "إنستغرام", desc: "صور ومنشورات وستوري الشركة", handle: "@v2.199", color: "#d62976", emp: "mansour" },
@@ -1535,7 +1612,7 @@
         ring.rotation.x = -Math.PI / 2; ring.position.set(c0.x, baseY + 0.021, c0.z); grp.add(ring);
         var person = makePerson(emp);
         person.position.set(c0.x, baseY, c0.z); person.rotation.y = rot; grp.add(person);
-        if (!emp.cafeWorker) {
+        if (!emp.cafeWorker && !emp.facility) {
           var chair = makeChair(emp.ceo ? 0xc08a2d : 0x334155);
           chair.position.set(c0.x, baseY, c0.z); chair.rotation.y = rot; grp.add(chair);
           var dw = big ? 3.3 : 2.3;
@@ -1727,7 +1804,7 @@
         ringEdge.rotation.x = -Math.PI / 2; ringEdge.position.set(0, 0.013, 2.6); scene.add(ringEdge);
         // ممرّات من حلقة الساحة إلى أبواب المكاتب على الجدران — طول كل ممرّ على قدّ بُعد بابه
         EMPLOYEES.forEach(function (emp) {
-          if (emp.ceo || emp.cafeWorker) return;
+          if (emp.ceo || emp.cafeWorker || emp.facility) return;
           var dx = emp.pos.x, dz = emp.pos.z - 2.6;
           var d = Math.hypot(dx, dz) || 1;
           var doorD = d - 2.75;
@@ -2184,7 +2261,11 @@
         nasha: "تمام يا مدير، استلمت تعليماتك ✅ أنا ناشع مراسلك — أوصّلها بنفسي وأرجع لك بالأخبار، وكل شي يوصلني أبلّغك فيه أول بأول 🏃‍♂️",
         marhoun: "تمام يا مدير، استلمت تعليماتك ✅ بنفذها الحين في حساب التيك توك — أصوّر الفيديو وأركّب الترند وأتابع التعليقات، وبخبرك أول ما ينشر 🎬",
         shokolata: "تمام يا مدير، استلمت تعليماتك ✅ المقهى تحت أمرك — أجهّز القهوة والمشروبات للفريق وأستقبل الضيوف، وبخبرك أول ما يجهز كل شي ☕",
-        shloul: "تمام يا مدير، استلمت تعليماتك ✅ أنا شلول من غرفة التداول — أراقب سوق العملات الرقمية لحظة بلحظة، أشتري عند النزول وأبيع عند الصعود، وأي ربح يدخل محفظة الشركة فوراً 🪙"
+        shloul: "تمام يا مدير، استلمت تعليماتك ✅ أنا شلول من غرفة التداول — أراقب سوق العملات الرقمية لحظة بلحظة، أشتري عند النزول وأبيع عند الصعود، وأي ربح يدخل محفظة الشركة فوراً 🪙",
+        ghattas: "تمام يا مدير، استلمت تعليماتك ✅ أنا غطاس عند المسبح — أراقب الماء والسباحين، وأي موظف يجي يسبح وقت البريك أنا مسؤول عن سلامته 🛟",
+        bustan: "تمام يا مدير، استلمت تعليماتك ✅ أنا بستان في الحديقة — أسقي الأشجار وأرتّب جلسة الشاي، والحديقة جاهزة للي يبغا يريّح وقت البريك 🌳",
+        adalat: "تمام يا مدير، استلمت تعليماتك ✅ أنا عضلات في الجيم — الأجهزة مرتّبة والأثقال مكانها، واللي يجي يتمرن وقت البريك أنا أدرّبه بنفسي 💪",
+        raqeeb: "تمام يا مدير، استلمت تعليماتك ✅ أنا رقيب عند سجن الشركة — واقف عند الزنزانة والنظام محفوظ، وأي محكوم يوصل من المحكمة أنا أستلمه عند الباب ⛓️"
       };
       function sendInstruction() {
         var text = msgInput.value.trim();
@@ -2641,8 +2722,8 @@
         var dx = x - PLAZA_C.x, dz = z - PLAZA_C.z, d = Math.hypot(dx, dz) || 1;
         return { x: PLAZA_C.x + dx / d * 9.2, z: PLAZA_C.z + dz / d * 9.2 };
       }
-      function doorFrontOf(emp) { var f = fwdOf(emp); return { x: emp.pos.x + f.x * 2.75, z: emp.pos.z + f.z * 2.75 }; }
-      function insideOf(emp) { var f = fwdOf(emp); return { x: emp.pos.x + f.x * 2.05, z: emp.pos.z + f.z * 2.05 }; }
+      function doorFrontOf(emp) { if (emp.visitPt) return { x: emp.visitPt.x, z: emp.visitPt.z }; var f = fwdOf(emp); return { x: emp.pos.x + f.x * 2.75, z: emp.pos.z + f.z * 2.75 }; }
+      function insideOf(emp) { if (emp.visitPt) return { x: (emp.visitPt.x + emp.pos.x) / 2, z: (emp.visitPt.z + emp.pos.z) / 2 }; var f = fwdOf(emp); return { x: emp.pos.x + f.x * 2.05, z: emp.pos.z + f.z * 2.05 }; }
       // رحلة من موقع الموظف الحالي إلى داخل غرفة موظف ثانٍ (أو غرفته هو): خروج للحلقة، دوران عليها، ثم دخول من الباب
       function tripToRoom(emp, target) {
         var p = emp._person.position;
@@ -3152,7 +3233,7 @@
       }
       function visTargetPool() {
         return ROOM_WORKERS.filter(function (e) {
-          return e.id !== "nasha" && !e.cafeWorker &&
+          return e.id !== "nasha" && !e.cafeWorker && !e.facility &&
             !(cafeTrip && cafeTrip.emp === e) &&
             !(quarrel && (quarrel.a === e || quarrel.b === e)) &&
             !visitorHostOf(e);
@@ -3504,7 +3585,7 @@
       renderVisBar();
 
       /* ---------- مالية الشركة: رصيد ورواتب ومصاريف تشغيل (محاكاة للضحك بالريال العماني) ---------- */
-      var SALARIES = { mansour: 450, ghaboush: 420, ibrahim: 480, khashae: 520, nasha: 380, marhoun: 430, shokolata: 350, shloul: 470 };
+      var SALARIES = { mansour: 450, ghaboush: 420, ibrahim: 480, khashae: 520, nasha: 380, marhoun: 430, shokolata: 350, shloul: 470, ghattas: 400, bustan: 380, adalat: 420, raqeeb: 450 };
       var EXPENSES = [
         { name: "كهرباء وماء", amount: 130 },
         { name: "قهوة ومستلزمات المقهى", amount: 55 },
@@ -3764,12 +3845,10 @@
         placeAt: placeAt, wakeUp: wakeUp
       };
 
-      /* ---------- CEO walking: Ahmed moves the executive director himself ---------- */
+      /* ---------- المدير التنفيذي: يتحرك تلقائياً فقط (مشاوير السكن والمقهى) ----------
+         التحكم اليدوي بالمشي انشال — لوحة الاتجاهات صارت تحرّك الكاميرا (تحتها) */
       var ceoEmp = empById("ahmed");
       var CEO_HOME = { x: ceoEmp.pos.x, z: ceoEmp.pos.z };
-      var walkKeys = { up: false, down: false, left: false, right: false };
-      var ceoWalking = false;
-      var ceoReturning = false;
       var ceoTrip = null;
       function ceoGroundY(x, z) {
         return (x >= -5.7 && x <= 5.7 && z >= -17.0 && z <= -12.1) ? 0.18 : 0;
@@ -3782,88 +3861,55 @@
         ceoEmp._ring.position.y = ceoEmp._baseY + 0.021;
         ceoEmp._anchor.position.y = ceoEmp._baseY + 2.0;
       }
-      document.querySelectorAll(".wbtn[data-dir]").forEach(function (btn) {
-        var dir = btn.getAttribute("data-dir");
-        function on(e) { e.preventDefault(); walkKeys[dir] = true; ceoReturning = false; btn.classList.add("active"); }
-        function off() { walkKeys[dir] = false; btn.classList.remove("active"); }
+      /* ---------- لوحة تحكّم بالكاميرا: الاتجاهات تدوّر الكاميرا وتميل زاويتها،
+         وزرّا +/− يقرّبان ويبعّدان — بالضغط المستمر، أو بأسهم لوحة المفاتيح ---------- */
+      var camKeys = { up: false, down: false, left: false, right: false, zin: false, zout: false };
+      document.querySelectorAll(".wbtn[data-cam]").forEach(function (btn) {
+        var dir = btn.getAttribute("data-cam");
+        if (dir === "reset") {
+          btn.addEventListener("click", function () {
+            camGoal = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
+            spinLeft = 0;
+          });
+          return;
+        }
+        function on(e) { e.preventDefault(); camKeys[dir] = true; camGoal = null; spinLeft = 0; btn.classList.add("active"); }
+        function off() { camKeys[dir] = false; btn.classList.remove("active"); }
         btn.addEventListener("pointerdown", on);
         btn.addEventListener("pointerup", off);
         btn.addEventListener("pointerleave", off);
         btn.addEventListener("pointercancel", off);
         btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       });
-      document.getElementById("walkHome").addEventListener("click", function () {
-        ceoReturning = true;
-        walkKeys.up = walkKeys.down = walkKeys.left = walkKeys.right = false;
-        document.querySelectorAll(".wbtn.active").forEach(function (b) { b.classList.remove("active"); });
-      });
-      var KEYMAP = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
+      var CAMKEYMAP = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right", w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
       window.addEventListener("keydown", function (e) {
         var tag = (e.target && e.target.tagName) || "";
-        if (tag === "TEXTAREA" || tag === "INPUT") return;
-        var dir = KEYMAP[e.key];
-        if (dir) { walkKeys[dir] = true; ceoReturning = false; e.preventDefault(); }
+        if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
+        var dir = CAMKEYMAP[e.key];
+        if (dir) { camKeys[dir] = true; camGoal = null; spinLeft = 0; e.preventDefault(); }
       });
       window.addEventListener("keyup", function (e) {
-        var dir = KEYMAP[e.key];
-        if (dir) walkKeys[dir] = false;
+        var dir = CAMKEYMAP[e.key];
+        if (dir) camKeys[dir] = false;
       });
+      function updateCamPad(dt) {
+        if (!(camKeys.up || camKeys.down || camKeys.left || camKeys.right || camKeys.zin || camKeys.zout)) return;
+        if (camKeys.left) cam.theta += dt * 0.85;
+        if (camKeys.right) cam.theta -= dt * 0.85;
+        if (camKeys.up) cam.phi -= dt * 0.5;
+        if (camKeys.down) cam.phi += dt * 0.5;
+        if (camKeys.zin) cam.radius *= Math.pow(0.45, dt);
+        if (camKeys.zout) cam.radius *= Math.pow(2.2, dt);
+        clampCam();
+      }
       function updateCeoWalk(dt, t) {
+        // المدير يتحرك تلقائياً فقط: رحلة لسريره في السكن وقت البريك والنوم، ورجوعاً لمكتبه وقت الدوام
         var p = ceoEmp._person.position;
-        // تحكّم أحمد اليدوي يلغي أي رحلة تلقائية ويصحّي المدير من نومه
-        var manualInput = ceoReturning || walkKeys.up || walkKeys.down || walkKeys.left || walkKeys.right;
-        if (manualInput) {
-          if (ceoTrip) ceoTrip = null;
-          if (ceoEmp._sleeping) wakeUp(ceoEmp);
-        } else if (ceoTrip) {
-          // رحلة تلقائية: المدير رايح لسريره في السكن أو راجع لمكتبه
+        if (ceoTrip) {
           ceoEmp._baseY = ceoGroundY(p.x, p.z);
           if (moveAlong(ceoTrip, dt, t)) { var doneCb = ceoTrip.onDone; ceoTrip = null; if (doneCb) doneCb(); }
           syncCeo();
-          return;
-        } else if (ceoEmp._sleeping) {
-          return; // نايم في سريره بالسكن — لا حركة لين يصحى
         }
-        var ix = (walkKeys.right ? 1 : 0) - (walkKeys.left ? 1 : 0);
-        var iz = (walkKeys.up ? 1 : 0) - (walkKeys.down ? 1 : 0);
-        var dx = 0, dz = 0;
-        if (ceoReturning) {
-          dx = CEO_HOME.x - p.x; dz = CEO_HOME.z - p.z;
-          var distHome = Math.hypot(dx, dz);
-          if (distHome < 0.08) {
-            p.x = CEO_HOME.x; p.z = CEO_HOME.z;
-            ceoEmp._person.rotation.y = 0;
-            ceoReturning = false; ceoWalking = false;
-            syncCeo();
-            setCafeText("🏢 رجع المدير التنفيذي إلى مكتبه — جالس على مكتبه ويدير الشركة من جديد.");
-            return;
-          }
-          dx /= distHome; dz /= distHome;
-        } else if (ix !== 0 || iz !== 0) {
-          var fx = -Math.sin(cam.theta), fz = -Math.cos(cam.theta);
-          var rx = Math.cos(cam.theta), rz = -Math.sin(cam.theta);
-          dx = rx * ix + fx * iz;
-          dz = rz * ix + fz * iz;
-          var len = Math.hypot(dx, dz) || 1;
-          dx /= len; dz /= len;
-        } else {
-          if (ceoWalking) { ceoWalking = false; syncCeo(); }
-          return;
-        }
-        var speed = 4.6;
-        p.x = Math.max(-22.8, Math.min(22.8, p.x + dx * speed * dt));
-        p.z = Math.max(-16.2, Math.min(24.8, p.z + dz * speed * dt));
-        ceoEmp._person.rotation.y = Math.atan2(dx, dz);
-        if (!ceoWalking) {
-          ceoWalking = true;
-          setCafeText("🚶 المدير التنفيذي يتمشى في الشركة الحين — أنت تحركه بنفسك من أزرار الاتجاهات.");
-        }
-        p.y = ceoGroundY(p.x, p.z) + (reduceMotion ? 0 : Math.abs(Math.sin(t * 9)) * 0.06);
-        if (!reduceMotion) {
-          ceoEmp._arms[0].rotation.x = -0.25 + Math.sin(t * 9) * 0.5;
-          ceoEmp._arms[1].rotation.x = -0.25 - Math.sin(t * 9) * 0.5;
-        }
-        syncCeo();
       }
 
       /* ---------- resize & loop ---------- */
@@ -3904,7 +3950,8 @@
         // الأسرّة: صف شمالي وصف جنوبي، رأس كل سرير جهة الشمال وبطانيته بلون قميص صاحبه
         var BED_POS = [
           { x: -10.5, z: 16.6 }, { x: -7, z: 16.6 }, { x: -3.5, z: 16.6 }, { x: 0, z: 16.6 },
-          { x: 0, z: 23.9 }, { x: 3.5, z: 23.9 }, { x: 7, z: 23.9 }, { x: 10.5, z: 23.9 }
+          { x: 0, z: 23.9 }, { x: 3.5, z: 23.9 }, { x: 7, z: 23.9 }, { x: 10.5, z: 23.9 },
+          { x: 10.5, z: 16.6 }, { x: -10.5, z: 23.9 }, { x: -7, z: 23.9 }, { x: -3.5, z: 23.9 }
         ];
         ROOM_WORKERS.forEach(function (emp, i) {
           var bp = BED_POS[i % BED_POS.length];
@@ -3973,7 +4020,7 @@
       var currentShift = "";
       var SHIFT_INFO = {
         "work-am": { dot: "#22c55e", text: "🟢 دوام صباحي الآن (٨ص – ٢ظ) — كل الموظفين على مكاتبهم في الشركة", cafe: "🏢 الدوام الصباحي شغّال — الموظفون على مكاتبهم، والمقهى يجهّز قهوة الصباح ☕" },
-        "break": { dot: "#f59e0b", text: "😴 بريك الآن (٢ظ – ٥م) — كل الموظفين نايمين في أسرّتهم بسكن الموظفين، والمدير التنفيذي نايم في سريره الذهبي معهم 💤", cafe: "😴 وقت البريك — كل الموظفين والمدير التنفيذي نايمين في أسرّتهم بالسكن 💤 ويرجعون لمكاتبهم الساعة ٥." },
+        "break": { dot: "#f59e0b", text: "🏖️ بريك الآن (٢ظ – ٥م) — الموظفون موزّعون على مرافق الشركة: نوم في السكن، تمرين في الجيم 🏋️، سباحة في المسبح 🏊، قعدة في الحديقة 🌳، فيلم في السينما 🎬، ولعب في غرفة الألعاب 🎮 — والمدير التنفيذي نايم في سريره الذهبي 💤", cafe: "🏖️ وقت البريك — الفريق موزّع بين السكن والجيم والمسبح والحديقة والسينما وغرفة الألعاب، والمدير نايم في سريره الذهبي بالسكن 💤 ويرجعون لمكاتبهم الساعة ٥." },
         "work-pm": { dot: "#22c55e", text: "🟢 دوام مسائي الآن (٥م – ١٢ل) — الموظفون رجعوا لمكاتبهم", cafe: "🏢 الدوام المسائي بدأ — الموظفون رجعوا لمكاتبهم بعد البريك." },
         "sleep": { dot: "#818cf8", text: "🌙 وقت النوم الآن (١٢ل – ٨ص) — الموظفون والمدير التنفيذي نائمون في سكن الموظفين 💤", cafe: "🌙 الشركة هادئة — الموظفون والمدير التنفيذي نايمين في السكن، والدوام يبدأ الساعة ٨ الصباح." }
       };
@@ -4045,16 +4092,21 @@
         deliveryTrip = null; greetTrip = null; greetPending = false;
         clearVisitors();
         shiftTrips.length = 0;
-        // وقت البريك: ثلاثة موظفين (يتبدلون كل يوم) يروحون غرفة الألعاب بدل النوم
+        // وقت البريك: ثلاثة موظفين (يتبدلون كل يوم) يروحون غرفة الألعاب بدل النوم —
+        // من موظفي المكاتب فقط: موظفو المرافق (غطاس وبستان وعضلات ورقيب) يبقون في مرافقهم يديرونها
         var breakGamers = {};
         if (phase === "break") {
           var doy = Math.floor(Date.now() / 86400000);
+          var officeOnly = ROOM_WORKERS.filter(function (e) { return !e.facility; });
           [0, 3, 5].forEach(function (off) {
-            var g = ROOM_WORKERS[(doy + off) % ROOM_WORKERS.length];
+            var g = officeOnly[(doy + off) % officeOnly.length];
             if (g && !g._jailed && !g._onLeave) breakGamers[g.id] = true;
           });
         }
         window.__breakGamers = breakGamers;
+        // مرافق البريك الجديدة (جيم/مسبح/حديقة/سينما): توزيعها يحسبه قسم المرافق
+        // وينشره في window.__breakSpots — كل موظف له مكانه وحالته وطريقه
+        var breakSpots = (phase === "break" && window.__breakSpots) ? window.__breakSpots : {};
         ROOM_WORKERS.forEach(function (emp, idx) {
           wakeUp(emp);
           if (emp._onLeave) {
@@ -4079,6 +4131,26 @@
             ] });
             return;
           }
+          if (emp.facility && phase !== "sleep") {
+            // موظف مرفق (غطاس/بستان/عضلات/رقيب): يبقى عند مرفقه يديره وقت الدوام
+            // ووقت البريك معاً — عشان باقي الموظفين يستخدمون المرفق كمستخدمين.
+            // وقت النوم فقط يروح لسريره في السكن مثل الكل (الفرع الأخير تحت)
+            setStatus(emp, "working");
+            var wasHousing = !!emp._atHousing;
+            emp._atHousing = false;
+            if (instant) placeAt(emp, emp.pos, emp.homeRot || 0);
+            else if (wasHousing) shiftTrips.push(tripFromHousing(emp));
+            else {
+              var fp2 = emp._person.position;
+              if (Math.hypot(fp2.x - emp.pos.x, fp2.z - emp.pos.z) > 0.8) {
+                shiftTrips.push({ emp: emp, seg: 0, path: [
+                  { x: fp2.x, z: fp2.z }, ringPt(fp2.x, fp2.z), ringPt(emp.pos.x, emp.pos.z), doorFrontOf(emp),
+                  { x: emp.pos.x, z: emp.pos.z }
+                ], onDone: snapHome(emp) });
+              } else placeAt(emp, emp.pos, emp.homeRot || 0);
+            }
+            return;
+          }
           if (isWorkPhase(phase)) {
             setStatus(emp, "working");
             if (instant) placeAt(emp, emp.pos, emp.homeRot || 0);
@@ -4096,6 +4168,27 @@
               ringPt(emp._person.position.x, emp._person.position.z),
               { x: gsp.x, z: gsp.z }
             ] });
+          } else if (phase === "break" && breakSpots[emp.id]) {
+            // نشاط بريك: يروح مرفقه (جيم/مسبح/حديقة/سينما) ويمارس نشاطه لين يرجع الدوام
+            var bs = breakSpots[emp.id];
+            setStatus(emp, bs.status);
+            emp._atHousing = false;
+            var bdest = { x: bs.x, z: bs.z };
+            if (instant) {
+              placeAt(emp, bdest, bs.rot || 0);
+              if (window.__breakPose) window.__breakPose(emp, bs);
+            } else {
+              var bpath = [
+                { x: emp._person.position.x, z: emp._person.position.z },
+                ringPt(emp._person.position.x, emp._person.position.z),
+                ringPt(bs.x, bs.z)
+              ];
+              (bs.mids || []).forEach(function (m) { bpath.push({ x: m.x, z: m.z }); });
+              bpath.push(bdest);
+              shiftTrips.push({ emp: emp, seg: 0, path: bpath, onDone: (function (e, b) {
+                return function () { if (window.__breakPose) window.__breakPose(e, b); else e._person.rotation.y = b.rot || 0; };
+              })(emp, bs) });
+            }
           } else {
             setStatus(emp, "sleeping");
             var bed = BEDS[emp.id];
@@ -4208,6 +4301,7 @@
           updateShiftTrips(dt, t);
           updateFinance(dt);
           updateCeoWalk(dt, t);
+          updateCamPad(dt);
           updateInspector(dt, t);
           if (cctv.on) { cam.theta = 0.785; cam.phi = 1.08; cam.radius = 40; cam.tx = 0; cam.ty = 0.8; cam.tz = -2; camGoal = null; spinLeft = 0; }
           updateBubbles();
@@ -6548,7 +6642,7 @@
                 cat.timer -= dt;
                 if (cat.timer <= 0) {
                   if (Math.random() < 0.55) {
-                    var cand = EMPLOYEES.filter(function (e) { return !e.cafeWorker && freeWorker(e) || e.ceo; });
+                    var cand = EMPLOYEES.filter(function (e) { return !e.cafeWorker && !e.facility && freeWorker(e) || e.ceo; });
                     catToDesk(rand(cand.length ? cand : EMPLOYEES));
                   } else catRoamTarget();
                 }
@@ -6602,6 +6696,12 @@
           sign.position.set(21.2, 2.62, -12.42); g.add(sign);
           var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshStandardMaterial({ color: 0xfff3cf, emissive: 0xffd98a, emissiveIntensity: 0.9 }));
           lamp.position.set(21.2, 2.15, -14.55); g.add(lamp);
+          // نقطة حراسة رقيب — شرطي السجن: مكتب صغير ولافتة جدّام الزنزانة من جهة الجنوب
+          O3.box(1.3, 0.75, 0.55, O3.M(0x3c4656, 0.6), 18.15, 0.38, -11.6, g);
+          O3.box(1.45, 0.07, 0.68, O3.M(0xd97706, 0.5), 18.15, 0.79, -11.6, g);
+          O3.box(0.1, 1.9, 0.1, O3.M(0x44506b, 0.6), 18.15, 0.95, -10.7, g);
+          var gsign = O3.makeSign("نقطة الحراسة — رقيب ⛓️", 2.9, 0.7, "#1e293b", "#fca5a5", "#b91c1c", 46);
+          gsign.position.set(18.15, 2.05, -10.7); g.add(gsign);
         })();
         var jail = null;
         var jailBar = $("jailBar"), jailText = $("jailText"), jailFreeBtn = $("jailFreeBtn");
@@ -6613,6 +6713,19 @@
           emp._jailed = false;
           O3.placeAt(emp, emp.pos, emp.homeRot || 0);
           O.setStatus(emp, O3.isWork() ? "working" : "sleeping");
+          // رقيب شرطي السجن يفتح باب الزنزانة بنفسه عند إطلاق السراح ويرجع لنقطة حراسته
+          var guardR = empById("raqeeb");
+          if (guardR && guardR !== emp && !guardR._jailed && !guardR._onLeave) {
+            O3.wakeUp(guardR);
+            moveEmp(guardR, pathVia(guardR, { x: 22.7, z: -11.2 }), function () {
+              guardR._person.rotation.y = Math.atan2(emp._person.position.x - guardR._person.position.x, emp._person.position.z - guardR._person.position.z);
+              bubble(guardR, "🔓 أنا رقيب — فتحت باب الزنزانة يا " + emp.short + "، برّا! وحاول ما ترجع لي 😄", 4400);
+              setTimeout(function () {
+                if (guardR._jailed || guardR._onLeave || guardR._inMeeting) return;
+                moveEmp(guardR, pathHome(guardR), function () { O3.placeAt(guardR, guardR.pos, guardR.homeRot || 0); });
+              }, 6500);
+            });
+          }
           jailHideBar();
           feed("them", "🎉 إطلاق سراح " + emp.short + "!", reason + " — والفريق استقبله عند باب الزنزانة بالقهوة والحلا، و" + emp.short + " وعد إنه «يتوب»… لين المحاكمة الجاية 😄");
           shuffled(workers()).slice(0, 3).forEach(function (w, i) {
@@ -6634,7 +6747,7 @@
           jail = { emp: emp, until: Date.now() + 150000, visits: 0, nextVisit: Date.now() + 16000 };
           jailShowBar();
           if (jailText) jailText.textContent = "⛓️ " + emp.short + " دخل سجن الشركة تنفيذاً لحكم المحكمة — الموظفون يزورونه بالقهوة، ويطلع بعد شوي وسط احتفال.";
-          feed("them", "⛓️ تنفيذ حكم المحكمة", "الحارس (ناشع طبعاً) اقتاد " + emp.short + " إلى زنزانة سجن الشركة في الركن الشمالي الشرقي. الحكم: «" + (verdictText || "إدانة") + "» — والزيارات بالقهوة مسموحة.");
+          feed("them", "⛓️ تنفيذ حكم المحكمة", "رقيب، شرطي الشركة، اقتاد " + emp.short + " إلى زنزانة سجن الشركة في الركن الشمالي الشرقي واستلمه عند بابها بنفسه. الحكم: «" + (verdictText || "إدانة") + "» — والزيارات بالقهوة مسموحة.");
           window.__newsPush("⛓️ " + emp.short + " يدخل سجن الشركة!", "بعد حكم الإدانة في محكمة بو شنب، نُقل " + emp.short + " إلى زنزانة الشركة. الموظفون يتناوبون على زيارته بالقهوة، والقطو نام على باب زنزانته تضامناً.");
           if (window.__showPage) window.__showPage("home");
           O3.camTo({ theta: 0.55, phi: 1.0, radius: 16, tx: 21.2, ty: 0.8, tz: -14.2 });
@@ -6643,6 +6756,19 @@
             emp._person.rotation.y = 0;
             bubble(emp, "السجن علّمني… إني ما أعيد الغلطة جدّام شهود 😔", 4600);
           });
+          // رقيب شرطي السجن يستقبل المدان عند باب الزنزانة بنفسه ويرجع لنقطة حراسته
+          var guardJ = empById("raqeeb");
+          if (guardJ && guardJ !== emp && !guardJ._jailed && !guardJ._onLeave) {
+            O3.wakeUp(guardJ);
+            moveEmp(guardJ, pathVia(guardJ, { x: 22.7, z: -11.2 }), function () {
+              guardJ._person.rotation.y = Math.atan2(emp._person.position.x - guardJ._person.position.x, emp._person.position.z - guardJ._person.position.z);
+              bubble(guardJ, "⛓️ أنا رقيب، شرطي السجن — استلمت النزيل " + emp.short + " رسمياً. الزنزانة جاهزة والنظام محفوظ!", 4600);
+              setTimeout(function () {
+                if (guardJ._jailed || guardJ._onLeave || guardJ._inMeeting) return;
+                moveEmp(guardJ, pathHome(guardJ), function () { O3.placeAt(guardJ, guardJ.pos, guardJ.homeRot || 0); });
+              }, 6500);
+            });
+          }
         };
         if (jailFreeBtn) jailFreeBtn.addEventListener("click", function () { releaseJail("عفو كريم من المدير التنفيذي"); });
         if ($("jailCamBtn")) $("jailCamBtn").addEventListener("click", function () {
@@ -7170,6 +7296,433 @@
           } catch (e) {}
         }
         requestAnimationFrame(featLoop);
+      })();
+    </script>
+    <script>
+      /* ================= مرافق البريك الجديدة + التنقل السريع =================
+         الجيم 🏋️ والمسبح 🏊 شمال الشركة من برّا، الحديقة 🌳 غربها، وسينما
+         الشركة 🎬 شرق السكن — كلها مبنية داخل نفس المشهد ثلاثي الأبعاد فوق
+         جسر window.__office3d. وقت البريك يتوزع الموظفون عليها (مع النوم في
+         السكن واللعب في غرفة الألعاب) عبر window.__breakSpots اللي يحسبه هذا
+         القسم ويقرأه جدول الدوام في المشهد، وشريط «التنقل السريع» يطيّر
+         الكاميرا لأي مكان في الشركة بضغطة وحدة. */
+      (function () {
+        "use strict";
+        var $ = function (id) { return document.getElementById(id); };
+        var O = window.__office, O3 = window.__office3d;
+        if (!O || !O3 || typeof THREE === "undefined" || typeof EMPLOYEES === "undefined") return;
+        var scene = O3.scene;
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function feed(kind, meta, text) { try { O.feed(kind, meta, text); } catch (e) {} }
+        // موظفو المكاتب فقط هم «مستخدمو» المرافق وقت البريك — موظفو المرافق الأربعة
+        // (غطاس وبستان وعضلات ورقيب) مستثنون: يبقون في مرافقهم يديرونها
+        function workers() { return EMPLOYEES.filter(function (e) { return !e.ceo && !e.facility; }); }
+
+        /* ---------- أماكن الأنشطة وطرق المشي لها حول مبنى الشركة ---------- */
+        var GYM_SPOTS = [
+          { x: -19.5, z: -30.2, rot: Math.PI }, { x: -13.2, z: -30.2, rot: Math.PI },
+          { x: -9.9, z: -28.4, rot: Math.PI }, { x: -21.3, z: -26.5, rot: -Math.PI / 2 }
+        ];
+        var POOL_SPOTS = [{ x: 9.8, z: -27 }, { x: 13, z: -27 }, { x: 16.2, z: -27 }];
+        var GARDEN_SPOTS = [
+          { x: -32.7, z: 2.7, rot: -2.35 }, { x: -37.3, z: -2.7, rot: 0.75 },
+          { x: -32.9, z: -3.4, rot: -Math.PI / 2 }
+        ];
+        var CINEMA_SPOTS = [
+          { x: 21, z: 20.6 }, { x: 24, z: 20.6 }, { x: 27, z: 20.6 },
+          { x: 21, z: 23 }, { x: 24, z: 23 }, { x: 27, z: 23 }
+        ];
+        /* توزيع البريك: نفس لاعبي الألعاب اللي يختارهم جدول الدوام (نفس بذرة
+           اليوم)، والباقون يتوزعون: اثنان للجيم، وواحد لكل من المسبح والحديقة
+           والسينما — والأماكن داخل كل مرفق تتبدل كل يوم */
+        function computeBreakSpots() {
+          var doy = Math.floor(Date.now() / 86400000);
+          var ws = workers();
+          var gamers = {};
+          [0, 3, 5].forEach(function (off) {
+            var g = ws[(doy + off) % ws.length];
+            if (g) gamers[g.id] = true;
+          });
+          var rest = ws.filter(function (e) { return !gamers[e.id]; });
+          var res = {};
+          if (rest.length) {
+            var r = doy % rest.length;
+            var ordered = rest.slice(r).concat(rest.slice(0, r));
+            var plan = [
+              { kind: "gym", status: "gym", spots: GYM_SPOTS, mids: [{ x: -24, z: -14 }, { x: -24, z: -23 }], pick: doy % GYM_SPOTS.length },
+              { kind: "gym", status: "gym", spots: GYM_SPOTS, mids: [{ x: -24, z: -14 }, { x: -24, z: -23 }], pick: (doy + 1) % GYM_SPOTS.length },
+              { kind: "pool", status: "swim", spots: POOL_SPOTS, mids: [{ x: 24, z: -14 }, { x: 24, z: -23 }], pick: doy % POOL_SPOTS.length },
+              { kind: "garden", status: "garden", spots: GARDEN_SPOTS, mids: [{ x: -26, z: 1 }], pick: doy % GARDEN_SPOTS.length },
+              { kind: "cinema", status: "cinema", spots: CINEMA_SPOTS, mids: [{ x: 19, z: 11 }], pick: doy % CINEMA_SPOTS.length }
+            ];
+            ordered.forEach(function (emp, i) {
+              var p = plan[i % plan.length];
+              var s = p.spots[p.pick];
+              res[emp.id] = { kind: p.kind, status: p.status, x: s.x, z: s.z, rot: s.rot || 0, mids: p.mids };
+            });
+          }
+          window.__breakSpots = res;
+        }
+        computeBreakSpots();
+        setInterval(computeBreakSpots, 300000);
+
+        /* وضعية الوصول للمرفق: السباح يستلقي على الماء، ولاعب الجيم تتحرك
+           ذراعاه بالتمرين في حلقة هذا القسم، والباقون يقفون باتجاه نشاطهم */
+        window.__breakPose = function (emp, entry) {
+          if (!emp || !entry || !emp._person) return;
+          emp._actKind = entry.kind;
+          if (entry.kind === "pool") {
+            emp._person.rotation.y = Math.PI / 2;
+            emp._person.rotation.x = -Math.PI / 2;
+            emp._person.position.y = 0.55;
+            emp._sleeping = true;
+            O3.follow(emp);
+          } else {
+            emp._person.rotation.y = entry.rot || 0;
+            if (entry.kind === "gym") emp._sleeping = true;
+          }
+        };
+        // إذا فتحت الصفحة وقت البريك، جدول الدوام وضعهم في الأسرّة — انقلهم لمرافقهم
+        if (O3.phase() === "break" && window.__breakSpots) {
+          Object.keys(window.__breakSpots).forEach(function (id) {
+            var emp = empById(id), entry = window.__breakSpots[id];
+            if (!emp || emp._jailed || emp._onLeave) return;
+            O3.wakeUp(emp);
+            O3.placeAt(emp, { x: entry.x, z: entry.z }, entry.rot || 0);
+            O.setStatus(emp, entry.status);
+            window.__breakPose(emp, entry);
+          });
+        }
+
+        var poolWater = null, fountainWater = null, fountainSpray = null, waveRings = [];
+
+        /* ================= 🏋️ الجيم — شمال غرب الشركة ================= */
+        (function buildGym() {
+          var g = new THREE.Group(); scene.add(g);
+          var cx = -15, cz = -27;
+          var slab = O3.box(17, 0.6, 12, O3.M(0x9fb2c8, 0.9), cx, -0.3, cz, g); slab.castShadow = false;
+          O3.box(14, 0.05, 9, O3.M(0x374151, 1), cx, 0.03, cz, g).castShadow = false;
+          O3.box(17, 2.6, 0.16, O3.M(0xdfe9f2, 0.9), cx, 1.3, -32.9, g);
+          O3.box(17, 0.14, 0.2, O3.M(0xdc2626, 0.6), cx, 2.66, -32.9, g);
+          var sign = O3.makeSign("الجيم 🏋️", 5.4, 1.05, "#1e293b", "#fecaca", "#dc2626", 54);
+          sign.position.set(cx, 1.95, -32.78); g.add(sign);
+          O3.box(6.5, 1.15, 0.05, O3.M(0xbfe3f2, 0.2, 0.5), -19.2, 1.2, -32.79, g);
+          [-19.5, -17].forEach(function (tx) {
+            O3.box(0.95, 0.16, 2.3, O3.M(0x22262c, 0.5), tx, 0.1, -30.5, g);
+            O3.box(0.8, 0.03, 1.9, O3.M(0x4b5563, 0.7), tx, 0.2, -30.5, g);
+            O3.box(0.08, 1.05, 0.08, O3.M(0x707880, 0.35, 0.7), tx - 0.38, 0.6, -31.5, g);
+            O3.box(0.08, 1.05, 0.08, O3.M(0x707880, 0.35, 0.7), tx + 0.38, 0.6, -31.5, g);
+            O3.box(0.85, 0.08, 0.08, O3.M(0x707880, 0.35, 0.7), tx, 1.12, -31.5, g);
+            O3.box(0.7, 0.5, 0.06, O3.M(0x111827, 0.4), tx, 1.32, -31.55, g);
+            var scr = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.36), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+            scr.position.set(tx, 1.32, -31.51); g.add(scr);
+          });
+          (function bike() {
+            var bx = -13.2, bz = -30.6;
+            var wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.09, 20), O3.M(0x22262c, 0.5));
+            wheel.rotation.z = Math.PI / 2; wheel.position.set(bx, 0.42, bz - 0.55); wheel.castShadow = true; g.add(wheel);
+            O3.box(0.09, 0.75, 0.09, O3.M(0x707880, 0.35, 0.7), bx, 0.55, bz + 0.25, g);
+            O3.box(0.5, 0.09, 0.32, O3.M(0x111827, 0.6), bx, 0.98, bz + 0.28, g);
+            O3.box(0.09, 0.8, 0.09, O3.M(0x707880, 0.35, 0.7), bx, 0.75, bz - 0.5, g);
+            O3.box(0.55, 0.07, 0.07, O3.M(0x22262c, 0.5), bx, 1.18, bz - 0.5, g);
+            O3.box(0.5, 0.08, 1.3, O3.M(0x44506b, 0.6), bx, 0.04, bz, g);
+          })();
+          (function benchPress() {
+            var bx = -9.9, bz = -29.9;
+            O3.box(0.55, 0.42, 2.0, O3.M(0x7f1d1d, 0.7), bx, 0.24, bz, g);
+            O3.box(0.09, 1.15, 0.09, O3.M(0x44506b, 0.5), bx - 0.45, 0.58, bz - 0.75, g);
+            O3.box(0.09, 1.15, 0.09, O3.M(0x44506b, 0.5), bx + 0.45, 0.58, bz - 0.75, g);
+            var bar = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.2, 10), O3.M(0x9aa2ab, 0.3, 0.8));
+            bar.rotation.z = Math.PI / 2; bar.position.set(bx, 1.18, bz - 0.75); g.add(bar);
+            [-0.95, 0.95].forEach(function (ox) {
+              var plate = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.09, 18), O3.M(0x1f2937, 0.5));
+              plate.rotation.z = Math.PI / 2; plate.position.set(bx + ox, 1.18, bz - 0.75); plate.castShadow = true; g.add(plate);
+            });
+          })();
+          (function dumbbellRack() {
+            O3.box(0.5, 0.55, 4.4, O3.M(0x44506b, 0.6), -22.75, 0.28, -26.5, g);
+            for (var i = 0; i < 5; i++) {
+              var dz = -28.3 + i * 0.9;
+              O3.box(0.16, 0.16, 0.16, O3.M(0x111827, 0.5), -22.75, 0.66, dz - 0.14, g);
+              O3.box(0.16, 0.16, 0.16, O3.M(0x111827, 0.5), -22.75, 0.66, dz + 0.14, g);
+              O3.box(0.07, 0.07, 0.3, O3.M(0x9aa2ab, 0.3, 0.8), -22.75, 0.66, dz, g);
+            }
+          })();
+          O3.box(0.45, 1.15, 0.45, O3.M(0xe8f4ff, 0.5), -7.6, 0.58, -24.6, g);
+          var bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.5, 12), O3.M(0x7dd3fc, 0.3));
+          bottle.position.set(-7.6, 1.4, -24.6); g.add(bottle);
+        })();
+
+        /* ================= 🏊 المسبح — شمال شرق الشركة ================= */
+        (function buildPool() {
+          var g = new THREE.Group(); scene.add(g);
+          var cx = 13, cz = -27;
+          var deck = O3.box(18, 0.6, 12, O3.M(0xe6dbc2, 0.95), cx, -0.3, cz, g); deck.castShadow = false;
+          O3.box(12.8, 0.5, 7.8, O3.M(0x38a8d8, 0.6), cx, 0.15, cz, g);
+          O3.box(13.4, 0.14, 0.5, O3.M(0xf2f8ff, 0.7), cx, 0.47, -30.9, g);
+          O3.box(13.4, 0.14, 0.5, O3.M(0xf2f8ff, 0.7), cx, 0.47, -23.1, g);
+          O3.box(0.5, 0.14, 8.4, O3.M(0xf2f8ff, 0.7), 6.35, 0.47, cz, g);
+          O3.box(0.5, 0.14, 8.4, O3.M(0xf2f8ff, 0.7), 19.65, 0.47, cz, g);
+          poolWater = O3.box(12.2, 0.1, 7.2, new THREE.MeshStandardMaterial({ color: 0x2fb3e8, roughness: 0.2, transparent: true, opacity: 0.85, emissive: 0x1d7fb8, emissiveIntensity: 0.35 }), cx, 0.42, cz, g);
+          poolWater.castShadow = false;
+          for (var i = 0; i < 3; i++) {
+            var ring = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.68, 26), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.4, side: THREE.DoubleSide }));
+            ring.rotation.x = -Math.PI / 2;
+            ring.position.set(9.5 + i * 3.4, 0.5, cz);
+            g.add(ring); waveRings.push(ring);
+          }
+          [-0.35, 0.35].forEach(function (ox) {
+            var rail = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.0, 8), O3.M(0x9aa2ab, 0.3, 0.8));
+            rail.position.set(cx + ox, 0.75, -23.35); g.add(rail);
+          });
+          O3.box(0.85, 0.05, 0.3, O3.M(0x9aa2ab, 0.3, 0.8), cx, 1.22, -23.35, g);
+          [8, 13, 18].forEach(function (lx) {
+            var lg = new THREE.Group(); lg.position.set(lx, 0, -22.2); g.add(lg);
+            O3.box(0.85, 0.14, 1.5, O3.M(0xf2f8ff, 0.8), 0, 0.22, 0, lg);
+            var back = O3.box(0.85, 0.14, 0.9, O3.M(0xf2f8ff, 0.8), 0, 0.5, 0.95, lg); back.rotation.x = 0.7;
+            O3.box(0.8, 0.06, 0.5, O3.M(0xef6461, 0.8), 0, 0.32, -0.3, lg);
+          });
+          [10.5, 15.5].forEach(function (ux) {
+            var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.3, 8), O3.M(0x707880, 0.4, 0.6));
+            pole.position.set(ux, 1.15, -21.9); pole.castShadow = true; g.add(pole);
+            var umb = new THREE.Mesh(new THREE.ConeGeometry(1.5, 0.55, 10), O3.M(0xef6461, 0.8));
+            umb.position.set(ux, 2.4, -21.9); umb.castShadow = true; g.add(umb);
+          });
+          O3.box(0.12, 2.3, 0.12, O3.M(0x44506b, 0.6), 10.6, 1.15, -21.7, g);
+          O3.box(0.12, 2.3, 0.12, O3.M(0x44506b, 0.6), 15.4, 1.15, -21.7, g);
+          var sign = O3.makeSign("المسبح 🏊", 5.2, 1.05, "#1e293b", "#bae6fd", "#0284c7", 54);
+          sign.position.set(cx, 2.0, -21.7); g.add(sign);
+        })();
+
+        /* ================= 🌳 الحديقة — غرب الشركة ================= */
+        (function buildGarden() {
+          var g = new THREE.Group(); scene.add(g);
+          var cx = -35, cz = 0;
+          var grass = O3.box(17, 0.5, 15, O3.M(0x4c9a52, 1), cx, -0.25, cz, g); grass.castShadow = false;
+          O3.box(15, 0.06, 13, O3.M(0x63b06a, 1), cx, 0.02, cz, g).castShadow = false;
+          for (var i = 0; i < 4; i++) {
+            var st = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.05, 10), O3.M(0xd9c9a8, 0.95));
+            st.position.set(-28.6 - i * 1.7, 0.05, 0); g.add(st);
+          }
+          function tree(tx, tz, s) {
+            var tg = new THREE.Group(); tg.position.set(tx, 0, tz); tg.scale.setScalar(s); g.add(tg);
+            var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 1.7, 8), O3.M(0x6b4a2f, 0.9));
+            trunk.position.y = 0.85; trunk.castShadow = true; tg.add(trunk);
+            var leaf = O3.M(0x2e7d32, 0.95, 0, { flatShading: true });
+            [[0, 2.3, 0, 1.05], [0.55, 1.9, 0.2, 0.7], [-0.5, 2.0, -0.15, 0.65]].forEach(function (p) {
+              var f = new THREE.Mesh(new THREE.IcosahedronGeometry(p[3], 0), leaf);
+              f.position.set(p[0], p[1], p[2]); f.castShadow = true; tg.add(f);
+            });
+          }
+          tree(-41.5, -5.6, 1.15); tree(-28.8, -5.9, 0.95); tree(-41.8, 5.4, 1.0); tree(-29, 5.8, 1.2); tree(-35, -6.6, 0.85);
+          var basin = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.9, 0.55, 22), O3.M(0x9fb2c8, 0.8));
+          basin.position.set(cx, 0.28, cz); basin.castShadow = true; g.add(basin);
+          fountainWater = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 0.08, 22), new THREE.MeshStandardMaterial({ color: 0x4fc3e8, roughness: 0.2, transparent: true, opacity: 0.85, emissive: 0x1d7fb8, emissiveIntensity: 0.3 }));
+          fountainWater.position.set(cx, 0.52, cz); g.add(fountainWater);
+          var pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 1.05, 10), O3.M(0x9fb2c8, 0.8));
+          pillar.position.set(cx, 1.0, cz); g.add(pillar);
+          var bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.3, 0.22, 14), O3.M(0x9fb2c8, 0.8));
+          bowl.position.set(cx, 1.6, cz); g.add(bowl);
+          fountainSpray = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.85, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xbfe8fa, transparent: true, opacity: 0.4, side: THREE.DoubleSide }));
+          fountainSpray.position.set(cx, 2.05, cz); g.add(fountainSpray);
+          function bench(bx, bz, rot) {
+            var bg = new THREE.Group(); bg.position.set(bx, 0, bz); bg.rotation.y = rot; g.add(bg);
+            O3.box(1.7, 0.09, 0.45, O3.M(0x6b4a2f, 0.8), 0, 0.46, 0, bg);
+            var bk = O3.box(1.7, 0.55, 0.08, O3.M(0x6b4a2f, 0.8), 0, 0.85, -0.24, bg); bk.rotation.x = 0.12;
+            O3.box(0.08, 0.46, 0.4, O3.M(0x44506b, 0.6), -0.75, 0.23, 0, bg);
+            O3.box(0.08, 0.46, 0.4, O3.M(0x44506b, 0.6), 0.75, 0.23, 0, bg);
+          }
+          bench(-32.7, 2.7, -2.35);
+          bench(-37.3, -2.7, 0.75);
+          var tt = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.06, 18), O3.M(0x8a97a8, 0.5));
+          tt.position.set(-34.2, 0.72, -3.4); tt.castShadow = true; g.add(tt);
+          var tl = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.7, 10), O3.M(0x44506b, 0.6));
+          tl.position.set(-34.2, 0.36, -3.4); g.add(tl);
+          var ket = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 0.26, 12), O3.M(0xd97706, 0.35, 0.6));
+          ket.position.set(-34.3, 0.88, -3.4); g.add(ket);
+          [[-33.9, -3.15], [-34.5, -3.65]].forEach(function (cp) {
+            var cup = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.08, 10), O3.M(0xffffff, 0.6));
+            cup.position.set(cp[0], 0.79, cp[1]); g.add(cup);
+          });
+          var stool = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.33, 0.45, 12), O3.M(0xc2691e, 0.8));
+          stool.position.set(-32.9, 0.23, -3.4); stool.castShadow = true; g.add(stool);
+          O3.box(0.12, 2.3, 0.12, O3.M(0x44506b, 0.6), -26.9, 1.15, -1.9, g);
+          O3.box(0.12, 2.3, 0.12, O3.M(0x44506b, 0.6), -26.9, 1.15, 1.9, g);
+          var sign = O3.makeSign("حديقة الشركة 🌳", 4.6, 1.0, "#1e293b", "#bbf7d0", "#16a34a", 50);
+          sign.position.set(-26.9, 2.0, 0); sign.rotation.y = Math.PI / 2; g.add(sign);
+        })();
+
+        /* ================= 🎬 سينما الشركة — شرق السكن ================= */
+        var filmCanvas = document.createElement("canvas"); filmCanvas.width = 512; filmCanvas.height = 256;
+        var filmTex = new THREE.CanvasTexture(filmCanvas); filmTex.colorSpace = THREE.SRGBColorSpace;
+        function drawFilm(f) {
+          var g2 = filmCanvas.getContext("2d");
+          var skies = [["#f7b733", "#fc4a1a"], ["#2193b0", "#6dd5ed"], ["#41295a", "#2f0743"], ["#134e5e", "#71b280"]];
+          var sk = skies[f % skies.length];
+          var grad = g2.createLinearGradient(0, 0, 0, 256);
+          grad.addColorStop(0, sk[0]); grad.addColorStop(1, sk[1]);
+          g2.fillStyle = grad; g2.fillRect(0, 0, 512, 256);
+          g2.fillStyle = "#fff7ae";
+          g2.beginPath(); g2.arc(70 + (f * 37) % 380, 52, 24, 0, 7); g2.fill();
+          g2.fillStyle = "rgba(20,40,30,.85)";
+          g2.beginPath(); g2.moveTo(0, 256); g2.lineTo(0, 190); g2.lineTo(130, 150); g2.lineTo(260, 195); g2.lineTo(390, 155); g2.lineTo(512, 200); g2.lineTo(512, 256); g2.closePath(); g2.fill();
+          var carX = (f * 55) % 620 - 60;
+          g2.fillStyle = "#e11d48"; g2.fillRect(carX, 196, 74, 22);
+          g2.fillStyle = "#fb7185"; g2.fillRect(carX + 14, 182, 42, 16);
+          g2.fillStyle = "#111827";
+          g2.beginPath(); g2.arc(carX + 16, 220, 9, 0, 7); g2.fill();
+          g2.beginPath(); g2.arc(carX + 58, 220, 9, 0, 7); g2.fill();
+          g2.fillStyle = "rgba(255,255,255,.8)";
+          for (var i = 0; i < 14; i++) g2.fillRect((i * 83 + f * 13) % 512, 18 + (i * 29) % 60, 3, 3);
+          filmTex.needsUpdate = true;
+        }
+        drawFilm(0);
+        (function buildCinema() {
+          var g = new THREE.Group(); scene.add(g);
+          var cx = 24, cz = 20;
+          var slab = O3.box(14, 0.6, 11, O3.M(0x39445c, 0.9), cx, -0.3, cz, g); slab.castShadow = false;
+          O3.box(12.5, 0.05, 9.5, O3.M(0x4a1525, 1), cx, 0.03, cz, g).castShadow = false;
+          var wallM = O3.M(0x232c3f, 0.9);
+          O3.box(14, 3.4, 0.18, wallM, cx, 1.7, 14.6, g);
+          O3.box(0.18, 3.4, 11, wallM, 17.1, 1.7, cz, g);
+          O3.box(0.18, 3.4, 11, wallM, 30.9, 1.7, cz, g);
+          O3.box(5.2, 3.4, 0.18, wallM, 19.5, 1.7, 25.4, g);
+          O3.box(5.2, 3.4, 0.18, wallM, 28.5, 1.7, 25.4, g);
+          O3.box(14.6, 0.18, 11.6, O3.M(0x111827, 0.7), cx, 3.52, cz, g);
+          O3.box(7.6, 3.1, 0.14, O3.M(0x050505, 0.6), cx, 1.85, 14.78, g);
+          var screen = new THREE.Mesh(new THREE.PlaneGeometry(6.9, 2.6), new THREE.MeshBasicMaterial({ map: filmTex }));
+          screen.position.set(cx, 1.85, 14.87); g.add(screen);
+          O3.box(0.7, 3.1, 0.2, O3.M(0x991b1b, 0.95), cx - 4.15, 1.85, 14.8, g);
+          O3.box(0.7, 3.1, 0.2, O3.M(0x991b1b, 0.95), cx + 4.15, 1.85, 14.8, g);
+          [20.6, 23.0].forEach(function (rz) {
+            [21, 24, 27].forEach(function (rx) {
+              O3.box(0.98, 0.42, 0.85, O3.M(0xb03a2e, 0.85), rx, 0.24, rz, g);
+              O3.box(0.98, 0.85, 0.18, O3.M(0x991b1b, 0.85), rx, 0.72, rz + 0.45, g);
+              O3.box(0.14, 0.3, 0.7, O3.M(0x7f1d1d, 0.85), rx - 0.55, 0.5, rz, g);
+              O3.box(0.14, 0.3, 0.7, O3.M(0x7f1d1d, 0.85), rx + 0.55, 0.5, rz, g);
+            });
+          });
+          O3.box(1.1, 1.05, 0.7, O3.M(0xf2f8ff, 0.7), 18.6, 0.53, 23.6, g);
+          O3.box(1.2, 0.12, 0.8, O3.M(0xdc2626, 0.7), 18.6, 1.12, 23.6, g);
+          O3.box(0.5, 0.35, 0.4, O3.M(0xfde68a, 0.8), 18.6, 1.35, 23.6, g);
+          var sign = O3.makeSign("سينما الشركة 🎬", 5.4, 1.05, "#1e293b", "#fbcfe8", "#9333ea", 50);
+          sign.position.set(cx, 3.0, 25.55); g.add(sign);
+        })();
+
+        /* ================= 👥 محطات موظفي المرافق الجدد =================
+           غطاس عند المسبح، عضلات في الجيم، بستان في الحديقة — لكل واحد محطة
+           عمل ولافتة باسمه عند مرفقه، ويبقى هناك يدير المكان طول الدوام
+           والبريك (رقيب محطته عند السجن مبنية مع الزنزانة في قسم الميزات) */
+        (function buildFacilityStations() {
+          var g = new THREE.Group(); scene.add(g);
+          // محطة المنقذ عند المسبح: كرسي إنقاذ عالٍ أحمر + عوّامة + لافتة غطاس
+          [[12.35, -23.15], [13.15, -23.15], [12.35, -22.45], [13.15, -22.45]].forEach(function (p) {
+            O3.box(0.09, 1.25, 0.09, O3.M(0xf2f8ff, 0.7), p[0], 0.63, p[1], g);
+          });
+          O3.box(1.0, 0.1, 0.85, O3.M(0xef6461, 0.8), 12.75, 1.3, -22.8, g);
+          O3.box(1.0, 0.75, 0.09, O3.M(0xef6461, 0.8), 12.75, 1.72, -23.18, g);
+          var buoy = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.09, 10, 22), O3.M(0xf97316, 0.7));
+          buoy.position.set(12.75, 0.85, -22.35); buoy.castShadow = true; g.add(buoy);
+          O3.box(0.1, 1.9, 0.1, O3.M(0x44506b, 0.6), 9.3, 0.95, -21.6, g);
+          var ps = O3.makeSign("المنقذ — غطاس 🛟", 2.9, 0.72, "#1e293b", "#bae6fd", "#0284c7", 48);
+          ps.position.set(9.3, 2.0, -21.6); g.add(ps);
+          // كاونتر مسؤول الجيم: عضلات يقف خلفه ويستقبل المتمرنين
+          O3.box(2.3, 0.95, 0.6, O3.M(0x374151, 0.7), -15, 0.48, -24.35, g);
+          O3.box(2.45, 0.07, 0.72, O3.M(0xdc2626, 0.6), -15, 0.99, -24.35, g);
+          var gs2 = O3.makeSign("مسؤول الجيم — عضلات 💪", 2.9, 0.66, "#1e293b", "#fecaca", "#dc2626", 44);
+          gs2.position.set(-15, 1.45, -24.02); g.add(gs2);
+          O3.box(0.5, 0.35, 0.28, O3.M(0xf2f8ff, 0.9), -15.75, 1.2, -24.35, g);
+          var towel = O3.box(0.42, 0.5, 0.05, O3.M(0x38bdf8, 0.9), -14.3, 1.28, -24.35, g); towel.rotation.z = 0.06;
+          // محطة بستان في الحديقة: لافتة + أحواض زرع يعتني بها + إبريق سقي
+          O3.box(0.1, 1.9, 0.1, O3.M(0x44506b, 0.6), -27.4, 0.95, 3.9, g);
+          var bs2 = O3.makeSign("بستان — مسؤول الحديقة 🌳", 3.1, 0.72, "#1e293b", "#bbf7d0", "#16a34a", 44);
+          bs2.position.set(-27.4, 2.0, 3.9); bs2.rotation.y = Math.PI / 2; g.add(bs2);
+          [[-29.6, 3.6], [-26.9, -0.9]].forEach(function (p) {
+            var pot = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.45, 12), O3.M(0xb45309, 0.85));
+            pot.position.set(p[0], 0.23, p[1]); pot.castShadow = true; g.add(pot);
+            var leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), O3.M(0x2e7d32, 0.95, 0, { flatShading: true }));
+            leaf.position.set(p[0], 0.85, p[1]); leaf.castShadow = true; g.add(leaf);
+          });
+          var can = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.16, 0.3, 12), O3.M(0x65a30d, 0.5, 0.4));
+          can.position.set(-29.2, 0.15, 1.1); can.castShadow = true; g.add(can);
+        })();
+
+        /* ================= 🧭 التنقل السريع ================= */
+        var DESTS = {
+          offices: { theta: 0.52, phi: 0.97, radius: 52, tx: 0, ty: 0.6, tz: -0.6 },
+          cafe: { theta: 0.5, phi: 1.02, radius: 15, tx: 0, ty: 0.6, tz: 2.6 },
+          dorm: { theta: 0.15, phi: 1.02, radius: 27, tx: 0, ty: 0, tz: 15.5 },
+          parking: { theta: 0.85, phi: 1.03, radius: 30, tx: 33.5, ty: 0, tz: -2 },
+          gym: { theta: 0.52, phi: 1.03, radius: 25, tx: -15, ty: 0.4, tz: -27 },
+          pool: { theta: 0.52, phi: 1.03, radius: 25, tx: 13, ty: 0.4, tz: -27 },
+          garden: { theta: 1.25, phi: 1.03, radius: 24, tx: -35, ty: 0.4, tz: 0 },
+          cinema: { theta: 0.52, phi: 1.03, radius: 23, tx: 24, ty: 0.6, tz: 20 },
+          jail: { theta: 0.55, phi: 1.0, radius: 16, tx: 21.2, ty: 0.8, tz: -14.2 },
+          meeting: { theta: -0.45, phi: 1.04, radius: 17, tx: -15.5, ty: 0.5, tz: 9.4 },
+          games: { theta: 0.35, phi: 1.04, radius: 17, tx: 11.5, ty: 0.5, tz: 10.6 }
+        };
+        function goDest(name) {
+          if (window.__showPage) window.__showPage("home");
+          var d = DESTS[name];
+          if (d) O3.camTo({ theta: d.theta, phi: d.phi, radius: d.radius, tx: d.tx, ty: d.ty, tz: d.tz });
+        }
+        document.querySelectorAll(".quicknav [data-dest]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var d = b.getAttribute("data-dest");
+            if (d === "court") { if (window.__showPage) window.__showPage("court"); return; }
+            if (d === "clinic") { if (window.__showPage) window.__showPage("clinic"); return; }
+            if (d === "cat") { var cb = $("catCamBtn"); if (cb) { cb.click(); return; } }
+            goDest(d);
+          });
+        });
+        [["gymCamBtn", "gym"], ["poolCamBtn", "pool"], ["gardenCamBtn", "garden"], ["cinemaCamBtn", "cinema"]].forEach(function (pair) {
+          var el = $(pair[0]);
+          if (el) el.addEventListener("click", function () { goDest(pair[1]); });
+        });
+
+        /* ================= حلقة المرافق: ماء يتحرك وفيلم يعرض وتمرين وسباحة ================= */
+        var filmLast = 0, filmFrame = 0;
+        function facLoop(now) {
+          requestAnimationFrame(facLoop);
+          var t = now / 1000;
+          try {
+            if (!reduceMotion) {
+              if (poolWater) poolWater.position.y = 0.42 + Math.sin(t * 1.7) * 0.022;
+              waveRings.forEach(function (r, i) {
+                var ph = (t * 0.4 + i / 3) % 1;
+                r.scale.setScalar(0.4 + ph * 1.9);
+                r.material.opacity = 0.5 * (1 - ph);
+              });
+              if (fountainWater) fountainWater.position.y = 0.52 + Math.sin(t * 2.2) * 0.02;
+              if (fountainSpray) fountainSpray.rotation.y = t * 2.4;
+              if (now - filmLast > 700) {
+                filmLast = now;
+                drawFilm(filmFrame++);
+                if (O3.phase() !== "break") EMPLOYEES.forEach(function (e) { if (e._actKind) delete e._actKind; });
+              }
+            }
+            if (O3.phase() === "break" && !reduceMotion) {
+              EMPLOYEES.forEach(function (emp) {
+                if (emp._actKind === "gym" && emp._sleeping) {
+                  emp._arms[0].rotation.x = -0.85 + Math.sin(t * 2.8 + emp.pos.x) * 0.5;
+                  emp._arms[1].rotation.x = -0.85 + Math.cos(t * 2.8 + emp.pos.x) * 0.5;
+                } else if (emp._actKind === "pool" && emp._sleeping) {
+                  emp._person.position.y = 0.55 + Math.sin(t * 1.9 + emp.pos.x) * 0.045;
+                }
+              });
+            }
+          } catch (e) {}
+        }
+        requestAnimationFrame(facLoop);
+
+        setTimeout(function () {
+          feed("them", "🏋️ مرافق جديدة افتتحت في الشركة!", "المدير افتتح الجيم والمسبح شمال الشركة، والحديقة غربها، وسينما الشركة شرق السكن — ووقت البريك صار الفريق يتوزع عليها: تمرين وسباحة وقعدة شاي وفيلم. وشريط «التنقل السريع» فوق المكتب يوصّلك لأي مكان بضغطة وحدة 🧭");
+          if (window.__newsPush) window.__newsPush("🏋️ بو شنب تفتتح الجيم والمسبح والحديقة والسينما!", "مرافق البريك الجديدة غيّرت حياة الشركة: الموظفون يتمرنون ويسبحون ويتفرجون على الأفلام وقت البريك، وناشع يطالب ببطاقة عضوية ذهبية للمسبح باسم الصحافة.");
+        }, 9000);
+        setTimeout(function () {
+          feed("them", "👥 توظيف جديد في مرافق الشركة!", "المدير وظّف أربعة موظفين جدد مختصين بالمرافق: غطاس منقذ المسبح 🛟، بستان مسؤول الحديقة 🌳، عضلات مسؤول الجيم 💪، ورقيب شرطي سجن الشركة ⛓️ — كل واحد يبقى في مرفقه يديره طول الدوام والبريك، وباقي الموظفين يستخدمون المرافق وقت البريك براحتهم كمستخدمين. وكل واحد منهم له بطاقته وغرفته وراتبه وسريره في السكن مثل الكل.");
+          if (window.__newsPush) window.__newsPush("👥 أربعة موظفين جدد ينضمون لمرافق بو شنب!", "غطاس للمسبح، بستان للحديقة، عضلات للجيم، ورقيب لسجن الشركة — التوظيف الجديد حرّر الموظفين القدامى: صاروا يروحون الجيم والمسبح وقت البريك زبائن مدلّلين، لا موظفين فيها.");
+        }, 15000);
       })();
     </script>
   </body>
