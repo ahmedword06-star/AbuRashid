@@ -246,6 +246,9 @@
         font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
       }
       .cafe-bar .cdot { width: 10px; height: 10px; border-radius: 50%; background: #b0714a; flex: none; }
+      .shift-bar { margin: 0 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 11px 16px; box-shadow: var(--shadow); font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+      .shift-bar .sdot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; flex: none; }
+      .shift-bar .sb-sched { color: var(--muted); font-size: 13px; font-weight: 600; }
 
       /* ---------- Comms / instructions ---------- */
       .comm { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
@@ -416,11 +419,17 @@
       .call-pop .cp-decline { background: #dc2626; color: #fff; border: 0; border-radius: 999px; padding: 13px; font-size: 16px; font-weight: 700; min-height: 50px; }
       .call-pop .cp-end { background: #374151; color: #fff; border: 0; border-radius: 999px; padding: 13px; font-size: 16px; font-weight: 700; min-height: 50px; width: 100%; margin-top: 14px; }
       .call-pop .cp-answer:focus-visible, .call-pop .cp-decline:focus-visible, .call-pop .cp-end:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-      /* ---------- سوق الأسهم ---------- */
-      .stock-news { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; margin-top: 12px; font-size: 15px; line-height: 1.7; }
-      #stockChart { width: 100%; height: 170px; display: block; background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; }
-      .stock-up { color: #16a34a !important; }
-      .stock-down { color: #dc2626 !important; }
+      /* ---------- قسم التداول والعملات الرقمية ---------- */
+      .trade-news { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; margin-top: 12px; font-size: 15px; line-height: 1.7; }
+      #tradeChart { width: 100%; height: 170px; display: block; background: var(--panel-2); border: 1px solid var(--line); border-radius: 14px; }
+      .trade-up { color: #16a34a !important; }
+      .trade-down { color: #dc2626 !important; }
+      .coin-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+      .coin-chip { border: 1.5px solid var(--line); background: var(--panel); color: inherit; font: inherit; border-radius: 999px; padding: 8px 16px; font-size: 14.5px; font-weight: 700; min-height: 40px; cursor: pointer; }
+      .coin-chip[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+      .coin-chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .sal-row .cprice { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .sal-row .chold { color: var(--muted); font-size: 13px; white-space: nowrap; }
       .ledger-list { display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.6; }
       .ledger-list .li { background: var(--panel-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 12px; }
       /* ---------- Court (محكمة بو شنب) ---------- */
@@ -551,7 +560,7 @@
         <button type="button" data-nav="home" aria-pressed="true">🏢 المكتب والموظفون</button>
         <button type="button" data-nav="contact" aria-pressed="false">📞 مركز الاتصال</button>
         <button type="button" data-nav="finance" aria-pressed="false">💰 مالية الشركة</button>
-        <button type="button" data-nav="stock" aria-pressed="false">📈 سوق الأسهم</button>
+        <button type="button" data-nav="trade" aria-pressed="false">🪙 التداول</button>
         <button type="button" data-nav="rooms" aria-pressed="false">🚪 غرف الموظفين</button>
         <button type="button" data-nav="accounts" aria-pressed="false">💼 حسابات الشركة</button>
         <button type="button" data-nav="court" aria-pressed="false">⚖️ المحكمة</button>
@@ -564,6 +573,8 @@
         <span class="hint">🖱️ اسحب للتدوير حول المكتب دورة كاملة ٣٦٠° — أو اضغط زر ⟳ ليدور حول الشركة بنفسه — واضغط على أي موظف لعرض بطاقته، وبأزرار الاتجاهات أسفل المكتب تمشّي المدير التنفيذي بنفسك في الشركة (أو بأسهم لوحة المفاتيح)</span>
       </div>
 
+      <div class="shift-bar" data-page="home" role="status"><span class="sdot" id="shiftDot"></span><span id="shiftText">🕐 دوام الشركة: …</span><span class="sb-sched">جدول الدوام: ٨ص–٢ظ على المكاتب · ٢–٥م بريك في السكن والمقهى · ٥م–١٢ل على المكاتب · ١٢ل–٨ص نوم في سكن الموظفين 🏠 (زر 🏠 في المشهد يعرض السكن)</span></div>
+
       <section class="stage" id="stage" data-page="home" aria-label="المكتب الافتراضي ثلاثي الأبعاد">
         <div id="labels"></div>
         <div class="zoomctl">
@@ -572,6 +583,7 @@
           <button type="button" class="zbtn reset" id="zreset" aria-label="إعادة العرض">⟲</button>
           <button type="button" class="zbtn reset" id="spin360" aria-label="دوران كامل حول الشركة ٣٦٠ درجة">⟳</button>
           <button type="button" class="zbtn reset" id="cctvBtn" aria-label="كاميرا الأمن — عرض المراقبة بالأبيض والأسود" aria-pressed="false" title="كاميرا الأمن 📹">📹</button>
+          <button type="button" class="zbtn reset" id="dormBtn" aria-label="عرض سكن الموظفين" title="سكن الموظفين 🏠">🏠</button>
         </div>
         <div class="walkctl" aria-label="تحريك المدير التنفيذي في الشركة">
           <span class="wlabel"><span class="dot"></span>🚶 حرّك المدير — أنت تحركه</span>
@@ -702,21 +714,24 @@
         </div>
       </section>
 
-      <section class="block" data-page="stock" hidden aria-label="سوق أسهم الشركة">
-        <h2>📈 سوق الأسهم — سهم شركة بو شنب</h2>
-        <p class="lead">سهم شركتك «شنب» يتحرك مباشرة حسب أداء الموظفين: اللي يشتغل وينفّذ يرفع السهم، واللي في استراحة أو زعلان أو متضارب ينزّله. المكافآت والتفتيش الناجح يرفعونه، والفضايح تنزّله — وإذا انهار تحت الخط الأحمر، الصحافة بتوقف عند باب الشركة 📸</p>
+      <section class="block" data-page="trade" hidden aria-label="قسم التداول والعملات الرقمية">
+        <h2>🪙 قسم التداول — العملات الرقمية</h2>
+        <p class="lead">شلول هو متداول الشركة: من غرفة التداول يراقب سوق العملات الرقمية لحظة بلحظة، يشتري عند النزول ويبيع عند الصعود، وأرباحه تدخل محفظة الشركة. هذي محاكاة تداول داخل الشركة — الأسعار تتحرك مباشرة قدّامك، وتقدر يا مدير تتدخّل بصفقاتك من هنا أو تترك السوق لشلول. وإذا انهارت المحفظة، الصحافة بتوقف عند باب الشركة 📸</p>
         <div class="fin-grid">
-          <div class="fin-card balance"><span>💹 سعر سهم «شنب» الآن</span><b id="stockPrice">—</b><div class="sub2" id="stockChange">—</div></div>
-          <div class="fin-card"><span>🔝 أعلى سعر اليوم</span><b id="stockHigh">—</b><div class="sub2">منذ فتح السوق</div></div>
-          <div class="fin-card"><span>🔻 أدنى سعر اليوم</span><b id="stockLow">—</b><div class="sub2" id="stockState">السوق مستقر</div></div>
-          <div class="fin-card"><span>👥 أداء الموظفين الآن</span><b id="stockPerf">—</b><div class="sub2">هو اللي يحرّك السهم صعوداً ونزولاً</div></div>
+          <div class="fin-card balance"><span>💰 قيمة محفظة الشركة الآن</span><b id="tradePortVal">—</b><div class="sub2" id="tradePortChg">—</div></div>
+          <div class="fin-card"><span>📈 أرباح محققة من الصفقات</span><b id="tradeProfit">—</b><div class="sub2" id="tradeCount">—</div></div>
+          <div class="fin-card"><span>🚀 أقوى عملة اليوم</span><b id="tradeBest">—</b><div class="sub2" id="tradeBestChg">—</div></div>
+          <div class="fin-card"><span>👨‍💼 متداول الشركة — شلول</span><b id="tradeShloul">—</b><div class="sub2">يراقب السوق من غرفة التداول</div></div>
         </div>
         <div class="comm-box">
-          <div class="comm-label">حركة السهم مباشرة</div>
-          <svg id="stockChart" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="رسم بياني لحركة سهم شركة بو شنب"></svg>
-          <div class="stock-news" id="stockNews">📰 السوق فتح — سهم «شنب» بدأ التداول.</div>
-          <div class="comm-label" style="margin-top:14px">مساهمة كل موظف في السهم</div>
-          <div id="stockPerfRows"></div>
+          <div class="comm-label">سوق العملات الرقمية — محفظة الشركة (اضغط شراء أو بيع لتتدخّل بنفسك يا مدير)</div>
+          <div id="tradeCoinRows"></div>
+          <div class="comm-label" style="margin-top:14px">حركة السعر مباشرة — اختر العملة</div>
+          <div class="coin-chips" id="tradeChips" role="group" aria-label="اختيار عملة الرسم البياني"></div>
+          <svg id="tradeChart" viewBox="0 0 600 170" preserveAspectRatio="none" role="img" aria-label="رسم بياني لحركة سعر العملة الرقمية المختارة"></svg>
+          <div class="trade-news" id="tradeNews">📰 سوق الكريبتو فتح — شلول بدأ يراقب الشاشات من غرفة التداول.</div>
+          <div class="comm-label" style="margin-top:14px">سجل صفقات شلول والمدير</div>
+          <div class="ledger-list" id="tradeLog"></div>
         </div>
       </section>
 
@@ -960,7 +975,8 @@
         break:   { label: "في استراحة", color: "#3b82f6" },
         away:    { label: "غير متاح", color: "#ef4444" },
         angry:   { label: "زعلان / متضارب", color: "#dc2626" },
-        paid:    { label: "استلم الراتب 🎉", color: "#16a34a" }
+        paid:    { label: "استلم الراتب 🎉", color: "#16a34a" },
+        sleeping: { label: "نائم في السكن 💤", color: "#818cf8" }
       };
       var EMPLOYEES = [
         { id: "ahmed",   name: "أحمد النعيمي", short: "أحمد", role: "المدير التنفيذي", room: "مكتب المدير التنفيذي",
@@ -986,7 +1002,10 @@
           shirt: 0x111827, skin: 0xc98d5f, homeRot: -0.6632, pos: { x: 6.46, z: -5.67 } },
         { id: "shokolata", name: "شكولاته", short: "شكولاته", role: "مسؤول مقهى الشركة", room: "المقهى والاستراحة",
           task: "تحضير القهوة والمشروبات للموظفين والضيوف وإدارة مقهى الشركة والاستراحة", platform: null, status: "working",
-          shirt: 0xe8730c, skin: 0x8a5a34, cafeWorker: true, homeRot: 0, pos: { x: 0, z: 1.5 } }
+          shirt: 0xe8730c, skin: 0x8a5a34, cafeWorker: true, homeRot: 0, pos: { x: 0, z: 1.5 } },
+        { id: "shloul", name: "شلول", short: "شلول", role: "مسؤول التداول والعملات الرقمية", room: "غرفة التداول",
+          task: "تداول العملات الرقمية لمحفظة الشركة من غرفة التداول ومتابعة السوق لحظة بلحظة وتحقيق الأرباح", platform: null, status: "working",
+          shirt: 0x15803d, skin: 0xcaa06a, homeRot: Math.PI, pos: { x: 7.8, z: 8.6 } }
       ];
       var PLATFORMS = {
         instagram: { name: "إنستغرام", desc: "صور ومنشورات وستوري الشركة", handle: "@v2.199", color: "#d62976", emp: "mansour" },
@@ -1177,6 +1196,9 @@
       arcRoom(empById("ibrahim"), "غرفة الواتساب", "#fffdf7", "#1e293b", "#d97706");
       arcRoom(empById("ghaboush"), "غرفة السناب شات", "#fffdf7", "#1e293b", "#d97706");
       // (الغرف الست كلها على القوس حول الساحة — لا غرفة في الوسط: الوسط للساحة والمقهى)
+      // غرفة التداول — غرفة شلول في الجهة الجنوبية الشرقية، واجهتها وبابها يطلّان شمالاً
+      // على الساحة والمقهى، ولافتتها خضراء داكنة بلون شاشات التداول
+      arcRoom(empById("shloul"), "غرفة التداول", "#0b2e25", "#4ade80", "#16a34a");
       (function ringLight() {
         var g = new THREE.Group(); g.position.set(8.6, 0, 9.6); g.rotation.y = -0.55;
         var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.5, 8), M(0x22262c, 0.5));
@@ -1943,7 +1965,8 @@
         khashae: "تمام يا مدير، استلمت تعليماتك ✅ بنفذها الحين في قيت هب — برفع المشاريع وأحدّث المستودعات وبخبرك أول ما أخلص.",
         nasha: "تمام يا مدير، استلمت تعليماتك ✅ أنا ناشع مراسلك — أوصّلها بنفسي وأرجع لك بالأخبار، وكل شي يوصلني أبلّغك فيه أول بأول 🏃‍♂️",
         marhoun: "تمام يا مدير، استلمت تعليماتك ✅ بنفذها الحين في حساب التيك توك — أصوّر الفيديو وأركّب الترند وأتابع التعليقات، وبخبرك أول ما ينشر 🎬",
-        shokolata: "تمام يا مدير، استلمت تعليماتك ✅ المقهى تحت أمرك — أجهّز القهوة والمشروبات للفريق وأستقبل الضيوف، وبخبرك أول ما يجهز كل شي ☕"
+        shokolata: "تمام يا مدير، استلمت تعليماتك ✅ المقهى تحت أمرك — أجهّز القهوة والمشروبات للفريق وأستقبل الضيوف، وبخبرك أول ما يجهز كل شي ☕",
+        shloul: "تمام يا مدير، استلمت تعليماتك ✅ أنا شلول من غرفة التداول — أراقب سوق العملات الرقمية لحظة بلحظة، أشتري عند النزول وأبيع عند الصعود، وأي ربح يدخل محفظة الشركة فوراً 🪙"
       };
       function sendInstruction() {
         var text = msgInput.value.trim();
@@ -2851,7 +2874,7 @@
       }
 
       /* ---------- مالية الشركة: رصيد ورواتب ومصاريف تشغيل (محاكاة للضحك بالريال العماني) ---------- */
-      var SALARIES = { mansour: 450, ghaboush: 420, ibrahim: 480, khashae: 520, nasha: 380, marhoun: 430, shokolata: 350 };
+      var SALARIES = { mansour: 450, ghaboush: 420, ibrahim: 480, khashae: 520, nasha: 380, marhoun: 430, shokolata: 350, shloul: 470 };
       var EXPENSES = [
         { name: "كهرباء وماء", amount: 130 },
         { name: "قهوة ومستلزمات المقهى", amount: 55 },
@@ -3067,8 +3090,8 @@
             addBubble("them", "🚨 فضيحة في الشركة!", "المفتش أخذ الرشوة… وبعدين بلّغ عنك يا مدير! غرامة ٦٠٠ ر.ع. فوق الـ٢٠٠، والصحافة سمعت بالخبر ووقفت عند باب الشركة تصوّر 📸");
             setCafeText("🚨 انكشفت الرشوة! المفتش بلّغ، وغرامة كبيرة، والصحافة عند الباب!");
             showBubble(insp, "أنا ما أقبل الرشوة… أنا أجمع أدلّة 📋 انكشفت يا مدير!", 4500);
-            if (window.__pressEvent) window.__pressEvent("«مدير شركة بو شنب حاول يرشو مفتش الدولة وانكشف!» — فضيحة تهز سوق الأسهم 📸");
-            if (window.__stockBoost) window.__stockBoost(-9);
+            if (window.__pressEvent) window.__pressEvent("«مدير شركة بو شنب حاول يرشو مفتش الدولة وانكشف!» — فضيحة تهز الشركة وسوق الكريبتو 📸");
+            if (window.__tradeBoost) window.__tradeBoost(-9);
           } else {
             addBubble("them", "💸 عدّت على خير… هالمرة", "المفتش أخذ الـ٢٠٠ ر.ع. وطلع بدون ما يكتب شي. بس قلبك كان يدق يا مدير 😅 لا تعيدها!");
             setCafeText("😅 عدّت الرشوة على خير هالمرة — المفتش طلع، والكل تنفّس الصعداء.");
@@ -3076,24 +3099,24 @@
           }
         } else {
           if (Math.random() < 0.62) {
-            addBubble("them", "🤝 التفتيش عدّى بنجاح!", "استقبلت المفتش بالقهوة والأوراق الجاهزة — شيّك على كل شي وطلع معجب: «شركة مرتّبة ونظيفة!» 👏 والسهم ارتفع من السمعة الطيبة.");
+            addBubble("them", "🤝 التفتيش عدّى بنجاح!", "استقبلت المفتش بالقهوة والأوراق الجاهزة — شيّك على كل شي وطلع معجب: «شركة مرتّبة ونظيفة!» 👏 والسمعة الطيبة حرّكت سوق الكريبتو لصالح محفظة الشركة.");
             setCafeText("🎉 المفتش طلع معجب بالشركة! تعاونك نجّح التفتيش، والسمعة صارت ذهب.");
             showBubble(insp, "شركة مرتّبة وناس محترمة 👏 استمروا!", 4200);
-            if (window.__stockBoost) window.__stockBoost(5);
+            if (window.__tradeBoost) window.__tradeBoost(5);
           } else {
             fin.balance -= 150;
             pushLedger("🧾 غرامة تفتيش: مخالفة بسيطة ١٥٠ ر.ع. — الرصيد صار " + fmtOMR(fin.balance) + ".");
             addBubble("them", "🧾 مخالفة بسيطة!", "المفتش لقى مخالفة صغيرة (مصباح المقهى مطفي من أسبوع!) وكتب غرامة ١٥٠ ر.ع. — بس طلع بدون فضايح، وسمعة الشركة بخير.");
             setCafeText("🧾 غرامة بسيطة ١٥٠ ر.ع. من التفتيش — عدّت بدون فضايح.");
             showBubble(insp, "غرامة بسيطة هالمرة… صلّحوا مصباح المقهى 📋", 4200);
-            if (window.__stockBoost) window.__stockBoost(-2);
+            if (window.__tradeBoost) window.__tradeBoost(-2);
           }
         }
         renderFinance();
         setTimeout(leave, 2800);
       };
 
-      /* ---------- جسور للميزات الجديدة (الأصوات، المكالمات الواردة، سوق الأسهم) ---------- */
+      /* ---------- جسور للميزات الجديدة (الأصوات، المكالمات الواردة، قسم التداول) ---------- */
       window.__office = {
         feed: addBubble, bubble: showBubble, cafe: setCafeText, setStatus: setStatus,
         finBalance: function () { return fin.balance; },
@@ -3201,6 +3224,225 @@
       resize();
 
       var clk = new THREE.Clock();
+      /* ---------- سكن الموظفين: مبنى سكني مرتّب تحت المكاتب (جنوب الشركة) ----------
+         في نفس المشهد، جنوب مبنى المكاتب مباشرة وعلى نفس مستوى الأرض: منصة سكنية
+         بجدران فاتحة وباب يواجه الشركة، ممرّ مشاة يربطه بباب الشركة الجنوبي،
+         وبداخله ٨ أسرّة — سرير لكل موظف بلون قميصه واسمه عليه — وصالة استراحة
+         بأريكة وطاولة، وركن مطبخ صغير وطاولة طعام. */
+      var BEDS = {};
+      (function makeHousing() {
+        var g = new THREE.Group(); scene.add(g);
+        var wallM = M(0xf2f8ff, 0.95);
+        var slab = box(28, 0.66, 11, M(0xd9c9a8, 0.9), 0, -0.33, 20.1, g); slab.castShadow = false;
+        var walk = box(2.4, 0.66, 2.6, M(0xc9b489, 0.9), 3.9, -0.33, 13.3, g); walk.castShadow = false;
+        // الجدار الشمالي — الباب في النص عند x=3.9 بمحاذاة ممر المشاة وباب الشركة الجنوبي
+        box(16.7, 2.3, 0.14, wallM, -5.65, 1.15, 14.75, g);
+        box(8.9, 2.3, 0.14, wallM, 9.55, 1.15, 14.75, g);
+        box(28, 0.3, 0.18, M(0xd97706, 0.6), 0, 2.42, 14.75, g);
+        box(28, 2.3, 0.14, wallM, 0, 1.15, 25.45, g);       // الجدار الجنوبي
+        box(0.14, 2.3, 10.6, wallM, -13.93, 1.15, 20.1, g); // الجدار الغربي
+        box(0.14, 2.3, 10.6, wallM, 13.93, 1.15, 20.1, g);  // الجدار الشرقي
+        var dormSign = makeSign("سكن الموظفين", 5.4, 1.05, "#1e293b", "#eec27a", "#d97706", 54);
+        dormSign.position.set(0, 1.95, 14.92); g.add(dormSign);
+        // الأسرّة: صف شمالي وصف جنوبي، رأس كل سرير جهة الشمال وبطانيته بلون قميص صاحبه
+        var BED_POS = [
+          { x: -10.5, z: 16.6 }, { x: -7, z: 16.6 }, { x: -3.5, z: 16.6 }, { x: 0, z: 16.6 },
+          { x: 0, z: 23.9 }, { x: 3.5, z: 23.9 }, { x: 7, z: 23.9 }, { x: 10.5, z: 23.9 }
+        ];
+        ROOM_WORKERS.forEach(function (emp, i) {
+          var bp = BED_POS[i % BED_POS.length];
+          BEDS[emp.id] = bp;
+          var frame = M(0x6b4a2f, 0.7), mat1 = M(0xf5f0e6, 0.95), blank = M(emp.shirt, 0.9), pil = M(0xffffff, 0.95);
+          box(1.15, 0.22, 2.15, frame, bp.x, 0.11, bp.z, g);
+          box(1.06, 0.18, 2.02, mat1, bp.x, 0.31, bp.z, g);
+          box(1.15, 0.75, 0.09, frame, bp.x, 0.37, bp.z - 1.1, g);
+          box(0.62, 0.13, 0.42, pil, bp.x, 0.46, bp.z - 0.72, g);
+          box(1.08, 0.09, 1.3, blank, bp.x, 0.44, bp.z + 0.32, g);
+          var ns = makeSign(emp.short, 1.15, 0.32, "#1e293b", "#eec27a", "#d97706", 64);
+          ns.position.set(bp.x, 1.0, bp.z - 1.13); g.add(ns);
+        });
+        // صالة الاستراحة: سجادة وأريكة وطاولة قهوة
+        var rug = new THREE.Mesh(new THREE.CircleGeometry(2.7, 36), M(0x5b8fb9, 1));
+        rug.rotation.x = -Math.PI / 2; rug.position.set(-6.8, 0.012, 20.2); rug.receiveShadow = true; g.add(rug);
+        var rug2 = new THREE.Mesh(new THREE.CircleGeometry(2.0, 36), M(0x8fc1e3, 1));
+        rug2.rotation.x = -Math.PI / 2; rug2.position.set(-6.8, 0.015, 20.2); rug2.receiveShadow = true; g.add(rug2);
+        var fab = M(0x46617e, 0.95), fab2 = M(0x557491, 0.95);
+        box(2.9, 0.45, 1.05, fab, -6.8, 0.34, 21.95, g);
+        box(2.9, 0.85, 0.26, fab, -6.8, 0.82, 22.42, g);
+        box(0.26, 0.4, 1.05, fab, -8.12, 0.66, 21.95, g);
+        box(0.26, 0.4, 1.05, fab, -5.48, 0.66, 21.95, g);
+        box(1.32, 0.15, 0.9, fab2, -7.48, 0.62, 22.0, g);
+        box(1.32, 0.15, 0.9, fab2, -6.12, 0.62, 22.0, g);
+        var ct = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.06, 20), M(0x8a97a8, 0.5));
+        ct.position.set(-6.8, 0.45, 20.3); ct.castShadow = true; g.add(ct);
+        var ctl = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.42, 10), M(0x44506b, 0.6));
+        ctl.position.set(-6.8, 0.21, 20.3); g.add(ctl);
+        // طاولة طعام شرقية بأربعة كراسٍ
+        var dt2 = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.09, 26), M(0x8a97a8, 0.55));
+        dt2.position.set(7.5, 0.74, 20.2); dt2.castShadow = true; dt2.receiveShadow = true; g.add(dt2);
+        var dl = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.7, 10), M(0x44506b, 0.6));
+        dl.position.set(7.5, 0.37, 20.2); g.add(dl);
+        [[6.0, 20.2], [9.0, 20.2], [7.5, 18.7], [7.5, 21.7]].forEach(function (sp, i) {
+          var st = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.33, 0.45, 14), M([0x0e7a6d, 0xc2691e, 0x6d4fa1, 0x2874a6][i], 0.7));
+          st.position.set(sp[0], 0.23, sp[1]); st.castShadow = true; g.add(st);
+        });
+        // ركن مطبخ صغير على الجدار الغربي
+        box(0.85, 0.95, 3.6, M(0x14665a, 0.6), -13.35, 0.48, 20.1, g);
+        box(0.95, 0.07, 3.8, M(0xd97706, 0.5), -13.35, 0.99, 20.1, g);
+        var ket = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.28, 12), M(0x9aa2ab, 0.3, 0.8));
+        ket.position.set(-13.35, 1.17, 19.2); ket.castShadow = true; g.add(ket);
+        makePlant(-12.7, 15.7, 0.9);
+        makePlant(13.0, 24.7, 0.9);
+        makePendant(-6.8, 20.2);
+        makePendant(7.5, 20.2);
+      })();
+
+      /* ---------- جدول دوام الشركة: الموظفون يتحركون حسب ساعة جهازك ----------
+         ٨ص–٢ظ: دوام صباحي على المكاتب · ٢ظ–٥م: بريك (راحة في السكن والمقهى)
+         ٥م–١٢ل: دوام مسائي على المكاتب · ١٢ل–٨ص: نوم في سكن الموظفين */
+      var shiftTrips = [];
+      var currentShift = "";
+      var BREAK_SPOTS = [
+        { x: -3.4, z: 6.85, rot: Math.PI, housing: false },
+        { x: 3.4, z: 6.85, rot: Math.PI, housing: false },
+        { x: -2.0, z: 4.9, rot: 2.43, housing: false },
+        { x: 2.0, z: 4.9, rot: -2.43, housing: false },
+        { x: -6.8, z: 19.0, rot: 0, housing: true },
+        { x: -5.0, z: 21.2, rot: -2.08, housing: true },
+        { x: 7.5, z: 18.8, rot: 0, housing: true },
+        { x: 9.0, z: 21.2, rot: -2.16, housing: true }
+      ];
+      var SHIFT_INFO = {
+        "work-am": { dot: "#22c55e", text: "🟢 دوام صباحي الآن (٨ص – ٢ظ) — كل الموظفين على مكاتبهم في الشركة", cafe: "🏢 الدوام الصباحي شغّال — الموظفون على مكاتبهم، والمقهى يجهّز قهوة الصباح ☕" },
+        "break": { dot: "#f59e0b", text: "☕ بريك الآن (٢ظ – ٥م) — الموظفون يرتاحون في سكن الموظفين والمقهى", cafe: "☕ وقت البريك — الموظفون يرتاحون في السكن والمقهى، ويرجعون لمكاتبهم الساعة ٥." },
+        "work-pm": { dot: "#22c55e", text: "🟢 دوام مسائي الآن (٥م – ١٢ل) — الموظفون رجعوا لمكاتبهم", cafe: "🏢 الدوام المسائي بدأ — الموظفون رجعوا لمكاتبهم بعد البريك." },
+        "sleep": { dot: "#818cf8", text: "🌙 وقت النوم الآن (١٢ل – ٨ص) — الموظفون نائمون في سكن الموظفين 💤", cafe: "🌙 الشركة هادئة — الموظفون نايمين في السكن، والدوام يبدأ الساعة ٨ الصباح." }
+      };
+      function shiftPhase() {
+        var h = new Date().getHours();
+        if (h >= 8 && h < 14) return "work-am";
+        if (h >= 14 && h < 17) return "break";
+        if (h >= 17) return "work-pm";
+        return "sleep";
+      }
+      function isWorkPhase(p) { return p === "work-am" || p === "work-pm"; }
+      function sidePtFor(x) { return x < 0 ? { x: -6.9, z: 2.6 } : { x: 6.9, z: 2.6 }; }
+      function housingPath(emp, dest) {
+        var p = emp._person.position;
+        return [
+          { x: p.x, z: p.z }, ringPt(p.x, p.z), sidePtFor(p.x),
+          { x: 3.02, z: 8.8 }, { x: 3.9, z: 10.6 }, { x: 3.9, z: 13.4 }, { x: 3.9, z: 16.4 },
+          { x: dest.x, z: dest.z }
+        ];
+      }
+      function snapHome(emp) {
+        return function () {
+          emp._person.position.set(emp.pos.x, emp._baseY, emp.pos.z);
+          emp._person.rotation.y = emp.homeRot || 0;
+          followPerson(emp);
+        };
+      }
+      function tripFromHousing(emp) {
+        var p = emp._person.position;
+        return { emp: emp, seg: 0, onDone: snapHome(emp), path: [
+          { x: p.x, z: p.z },
+          { x: 3.9, z: 16.4 }, { x: 3.9, z: 13.4 }, { x: 3.9, z: 10.6 }, { x: 3.02, z: 8.8 },
+          sidePtFor(emp.pos.x), ringPt(emp.pos.x, emp.pos.z), doorFrontOf(emp),
+          { x: emp.pos.x, z: emp.pos.z }
+        ] };
+      }
+      function placeAt(emp, p, rot) {
+        emp._person.rotation.x = 0;
+        emp._person.position.set(p.x, emp._baseY, p.z);
+        emp._person.rotation.y = rot || 0;
+        followPerson(emp);
+      }
+      function lieDown(emp) {
+        emp._sleeping = true;
+        emp._person.rotation.y = 0;
+        emp._person.rotation.x = -Math.PI / 2;
+        emp._person.position.y = emp._baseY + 0.6;
+        followPerson(emp);
+      }
+      function wakeUp(emp) {
+        if (!emp._sleeping) return;
+        emp._sleeping = false;
+        emp._person.rotation.x = 0;
+        emp._person.position.y = emp._baseY;
+      }
+      function updateShiftBar(phase) {
+        var info = SHIFT_INFO[phase];
+        if (!info) return;
+        var st = document.getElementById("shiftText");
+        if (st) st.textContent = info.text;
+        var dot = document.getElementById("shiftDot");
+        if (dot) dot.style.background = info.dot;
+      }
+      function applyShift(phase, instant) {
+        currentShift = phase;
+        window.__workNow = isWorkPhase(phase);
+        cafeTrip = null; cafeCountdown = 25;
+        if (quarrel) { quarrel = null; if (peaceBtn) peaceBtn.hidden = true; }
+        deliveryTrip = null; greetTrip = null; greetPending = false;
+        shiftTrips.length = 0;
+        ROOM_WORKERS.forEach(function (emp, idx) {
+          wakeUp(emp);
+          if (isWorkPhase(phase)) {
+            setStatus(emp, "working");
+            if (instant) placeAt(emp, emp.pos, emp.homeRot || 0);
+            else if (emp._atHousing) shiftTrips.push(tripFromHousing(emp));
+            else { var tr = tripHomeArc(emp); tr.onDone = snapHome(emp); shiftTrips.push(tr); }
+            emp._atHousing = false;
+          } else if (phase === "break") {
+            setStatus(emp, "break");
+            var spot = BREAK_SPOTS[idx % BREAK_SPOTS.length];
+            emp._atHousing = !!spot.housing;
+            if (instant) placeAt(emp, spot, spot.rot || 0);
+            else {
+              var p0 = emp._person.position;
+              var path = spot.housing ? housingPath(emp, spot) : [
+                { x: p0.x, z: p0.z }, ringPt(p0.x, p0.z), ringPt(spot.x, spot.z), { x: spot.x, z: spot.z }
+              ];
+              shiftTrips.push({ emp: emp, seg: 0, path: path, onDone: (function (e, s) {
+                return function () { e._person.rotation.y = s.rot || 0; };
+              })(emp, spot) });
+            }
+          } else {
+            setStatus(emp, "sleeping");
+            var bed = BEDS[emp.id];
+            var dest = { x: bed.x, z: bed.z + 0.72 };
+            emp._atHousing = true;
+            if (instant) { placeAt(emp, dest, 0); lieDown(emp); }
+            else shiftTrips.push({ emp: emp, seg: 0, path: housingPath(emp, dest), onDone: (function (e) {
+              return function () { lieDown(e); };
+            })(emp) });
+          }
+        });
+        updateShiftBar(phase);
+        var info = SHIFT_INFO[phase];
+        if (info && info.cafe) setCafeText(info.cafe);
+      }
+      function updateShiftTrips(dt, t) {
+        for (var i = shiftTrips.length - 1; i >= 0; i--) {
+          var tr = shiftTrips[i];
+          if (moveAlong(tr, dt, t)) {
+            shiftTrips.splice(i, 1);
+            if (tr.onDone) tr.onDone();
+          }
+        }
+      }
+      var dormBtn = document.getElementById("dormBtn");
+      if (dormBtn) dormBtn.addEventListener("click", function () {
+        camGoal = { theta: 0.15, phi: 1.02, radius: 27, tx: 0, ty: 0, tz: 15.5 };
+        spinLeft = 0;
+      });
+      applyShift(shiftPhase(), true);
+      setInterval(function () {
+        var p = shiftPhase();
+        if (p === currentShift) return;
+        if (isWorkPhase(p) && isWorkPhase(currentShift)) { currentShift = p; updateShiftBar(p); return; }
+        applyShift(p, false);
+      }, 15000);
       function animate() {
         requestAnimationFrame(animate);
         try {
@@ -3224,6 +3466,7 @@
           }
           if (!reduceMotion) {
             EMPLOYEES.forEach(function (emp, i) {
+              if (emp._sleeping) return;
               var ph = i * 1.7;
               emp._person.position.y = emp._baseY + Math.sin(t * 1.6 + ph) * 0.012;
               emp._head.rotation.y = Math.sin(t * 0.45 + ph) * 0.16;
@@ -3232,10 +3475,13 @@
             });
             if (meetingBall) meetingBall.rotation.y = t * 0.25;
           }
-          updateCafe(dt, t);
-          updateMessenger(dt, t);
-          updateGreetTrip(dt, t);
-          updateQuarrel(dt, t);
+          if (isWorkPhase(currentShift)) {
+            updateCafe(dt, t);
+            updateMessenger(dt, t);
+            updateGreetTrip(dt, t);
+            updateQuarrel(dt, t);
+          }
+          updateShiftTrips(dt, t);
           updateFinance(dt);
           updateCeoWalk(dt, t);
           updateInspector(dt, t);
@@ -3262,7 +3508,7 @@
         "use strict";
         var pageEls = document.querySelectorAll("[data-page]");
         var navBtns = document.querySelectorAll("[data-nav]");
-        var known = { home: 1, contact: 1, finance: 1, stock: 1, rooms: 1, accounts: 1, court: 1, clinic: 1 };
+        var known = { home: 1, contact: 1, finance: 1, trade: 1, rooms: 1, accounts: 1, court: 1, clinic: 1 };
         function showPage(name) {
           if (!known[name]) name = "home";
           pageEls.forEach(function (el) { el.hidden = el.getAttribute("data-page") !== name; });
@@ -4627,7 +4873,7 @@
     </script>
     <script>
       /* ---------- ميزات جديدة: أصوات المكتب والمطرقة، المكالمات الواردة المضحكة،
-         سوق الأسهم، كاميرا الأمن، التفتيش المفاجئ، والوقت التلقائي ---------- */
+         قسم التداول والعملات الرقمية، كاميرا الأمن، التفتيش المفاجئ، والوقت التلقائي ---------- */
       (function () {
         "use strict";
         var $ = function (id) { return document.getElementById(id); };
@@ -4790,110 +5036,250 @@
         var coopB = $("inspCoopBtn"); if (coopB) coopB.addEventListener("click", function () { inspChoice("coop"); });
         var bribeB = $("inspBribeBtn"); if (bribeB) bribeB.addEventListener("click", function () { inspChoice("bribe"); });
 
-        /* ===== سوق الأسهم: سهم «شنب» يتحرك حسب أداء الموظفين ===== */
-        var ST = { price: 25, open: 25, high: 25, low: 25, hist: [], crashed: false };
-        for (var hi = 0; hi < 40; hi++) ST.hist.push(25);
-        var newsEl = $("stockNews");
-        function setNews(t) { if (newsEl) newsEl.textContent = t; }
-        function pushHist() {
-          ST.hist.push(ST.price); if (ST.hist.length > 60) ST.hist.shift();
-          if (ST.price > ST.high) ST.high = ST.price;
-          if (ST.price < ST.low) ST.low = ST.price;
-        }
-        var PERF = { working: 1, meeting: 0.6, paid: 0.9, break: 0.15, away: -0.5, angry: -1.1 };
-        function workers() { return EMPLOYEES.filter(function (e) { return !e.ceo; }); }
-        function perfScore() {
-          var ws = workers(), s = 0;
-          ws.forEach(function (e) { s += (PERF[e.status] != null ? PERF[e.status] : 0.5); });
-          return s / ws.length;
-        }
-        window.__stockBoost = function (pct) {
-          ST.price = Math.max(2, ST.price * (1 + pct / 100));
-          pushHist();
-          setNews(pct >= 0 ? "📰 خبر عاجل رفع السهم " + pct + "%!" : "📰 خبر سيئ نزّل السهم " + Math.abs(pct) + "%!");
-          renderStock();
-        };
-        var NEWS_EVENTS = [
-          { t: "📰 عميل كبير وقّع عقداً جديداً مع الشركة!", p: 3 },
-          { t: "📰 منشور إنستغرام الشركة صار ترند اليوم!", p: 2.5 },
-          { t: "📰 تقرير: شركة بو شنب «الأسرع رداً على الواتساب» في المنطقة!", p: 2 },
-          { t: "📰 عميل سحب مشروعه فجأة بدون سبب…", p: -3 },
-          { t: "📰 إشاعة: شركة منافسة تحاول تسرّب أسرار الشنب!", p: -2 }
+        /* ===== قسم التداول: شلول يتداول العملات الرقمية لمحفظة الشركة =====
+           محاكاة تداول داخل الشركة: أسعار تتحرك لحظة بلحظة، شلول من غرفة التداول
+           يشتري عند النزول ويبيع عند الصعود ويحقّق أرباحاً (وأحياناً خسائر!)،
+           والمدير يقدر يتدخّل بصفقاته من نفس الصفحة. إذا انهارت المحفظة،
+           الصحافة بتوقف عند باب الشركة مثل العادة 📸 */
+        var USD_OMR = 0.3845;
+        var COINS = [
+          { sym: "BTC", name: "بيتكوين", icon: "₿", price: 97400, open: 97400, vol: 0.007, hold: 0.12, avg: 81500, hist: [] },
+          { sym: "ETH", name: "إيثيريوم", icon: "Ξ", price: 3415, open: 3415, vol: 0.010, hold: 1.8, avg: 2940, hist: [] },
+          { sym: "SOL", name: "سولانا", icon: "◎", price: 213.5, open: 213.5, vol: 0.014, hold: 26, avg: 171, hist: [] },
+          { sym: "DOGE", name: "دوجكوين", icon: "Ð", price: 0.318, open: 0.318, vol: 0.021, hold: 6500, avg: 0.262, hist: [] }
         ];
-        function renderChart() {
-          var svg = $("stockChart");
-          if (!svg) return;
-          var W = 600, H = 170, pad = 10;
-          var min = Math.min.apply(null, ST.hist.concat([13.5]));
-          var max = Math.max.apply(null, ST.hist.concat([27]));
-          var range = Math.max(4, max - min);
-          function X(i) { return pad + (W - 2 * pad) * i / (ST.hist.length - 1); }
-          function Y(v) { return H - pad - (H - 2 * pad) * (v - min) / range; }
-          var pts = ST.hist.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ");
-          var color = ST.price >= ST.open ? "#16a34a" : "#dc2626";
-          var yc = Y(15);
-          svg.innerHTML =
-            '<line x1="' + pad + '" y1="' + yc.toFixed(1) + '" x2="' + (W - pad) + '" y2="' + yc.toFixed(1) + '" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.65"/>' +
-            '<text x="' + (W - pad - 4) + '" y="' + (yc - 5).toFixed(1) + '" font-size="11" fill="#dc2626" text-anchor="end">خط الانهيار ١٥ ر.ع.</text>' +
-            '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
-            '<circle cx="' + X(ST.hist.length - 1).toFixed(1) + '" cy="' + Y(ST.price).toFixed(1) + '" r="4.5" fill="' + color + '"/>';
+        COINS.forEach(function (c) { for (var i = 0; i < 40; i++) c.hist.push(c.price); });
+        var TR = { cash: 3000, profit: 0, trades: 0, sel: "BTC", crashed: false, start: 0 };
+        var TR_LOG = [];
+        function coinBySym(s) { for (var i = 0; i < COINS.length; i++) if (COINS[i].sym === s) return COINS[i]; return COINS[0]; }
+        function portValue() { var v = TR.cash; COINS.forEach(function (c) { v += c.hold * c.price * USD_OMR; }); return v; }
+        TR.start = portValue();
+        function fmtUSD(p) { return "$" + p.toLocaleString("en-US", { maximumFractionDigits: p >= 1000 ? 0 : (p >= 10 ? 2 : 4) }); }
+        function fmtR(n) { return n.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " ر.ع."; }
+        function fmtQty(q) { return q >= 100 ? Math.round(q).toLocaleString("en-US") : String(Math.round(q * 10000) / 10000); }
+        var tradeNewsEl = $("tradeNews");
+        function setTradeNews(t) { if (tradeNewsEl) tradeNewsEl.textContent = t; }
+        function renderTradeLog() {
+          var el = $("tradeLog"); if (!el) return;
+          el.innerHTML = "";
+          if (!TR_LOG.length) {
+            var d0 = document.createElement("div"); d0.className = "li"; d0.textContent = "ما في صفقات بعد — شلول يراقب السوق.";
+            el.appendChild(d0); return;
+          }
+          TR_LOG.forEach(function (txt) {
+            var d = document.createElement("div"); d.className = "li"; d.textContent = txt;
+            el.appendChild(d);
+          });
         }
-        function renderStock() {
-          var p = $("stockPrice"); if (!p) return;
-          var chg = (ST.price - ST.open) / ST.open * 100;
-          p.textContent = ST.price.toFixed(2) + " ر.ع.";
-          p.className = chg >= 0 ? "stock-up" : "stock-down";
-          var c = $("stockChange");
-          c.textContent = (chg >= 0 ? "▲ +" : "▼ ") + chg.toFixed(1) + "% اليوم" + (ST.crashed ? " · 🚨 منهَار!" : "");
-          c.className = "sub2 " + (chg >= 0 ? "stock-up" : "stock-down");
-          $("stockHigh").textContent = ST.high.toFixed(2) + " ر.ع.";
-          $("stockLow").textContent = ST.low.toFixed(2) + " ر.ع.";
-          $("stockState").textContent = ST.crashed ? "🚨 منهَار — الصحافة عند الباب!" : (ST.price < 18 ? "⚠️ قريب من خط الانهيار" : "السوق مستقر");
-          var perf = perfScore();
-          $("stockPerf").textContent = Math.round(perf * 100) + "%";
-          renderChart();
-          var rows = $("stockPerfRows");
-          if (rows) {
-            rows.innerHTML = "";
-            workers().forEach(function (e) {
-              var v = PERF[e.status] != null ? PERF[e.status] : 0.5;
-              var r = document.createElement("div"); r.className = "sal-row";
-              var w = document.createElement("span"); w.className = "who2"; w.textContent = e.short + " · " + e.room;
-              var st = document.createElement("span"); st.className = "amt " + (v >= 0.5 ? "stock-up" : (v < 0 ? "stock-down" : ""));
-              st.style.marginInlineStart = "auto";
-              st.textContent = (STATUSES[e.status] ? STATUSES[e.status].label : e.status) + (v >= 0.5 ? " ▲ يرفع السهم" : (v < 0 ? " ▼ ينزّل السهم" : " · تأثير بسيط"));
-              r.appendChild(w); r.appendChild(st);
-              rows.appendChild(r);
+        function tradeLog(txt) { TR_LOG.unshift(txt); if (TR_LOG.length > 7) TR_LOG.pop(); renderTradeLog(); }
+        function doBuy(c, omr, who) {
+          if (TR.cash < omr || omr <= 0) return null;
+          var qty = omr / (c.price * USD_OMR);
+          c.avg = (c.avg * c.hold + c.price * qty) / (c.hold + qty);
+          c.hold += qty; TR.cash -= omr; TR.trades++;
+          tradeLog((who === "المدير" ? "👔" : "🪙") + " " + who + " اشترى " + fmtQty(qty) + " " + c.sym + " (" + c.name + ") بقيمة " + fmtR(omr) + " — السعر " + fmtUSD(c.price) + ".");
+          renderTrade();
+          return { qty: qty };
+        }
+        function doSell(c, frac, who) {
+          if (c.hold <= 0) return null;
+          var qty = c.hold * frac;
+          var proceeds = qty * c.price * USD_OMR;
+          var profit = qty * (c.price - c.avg) * USD_OMR;
+          TR.profit += profit; TR.cash += proceeds; c.hold -= qty; TR.trades++;
+          if (c.hold < 1e-9) c.hold = 0;
+          tradeLog((who === "المدير" ? "👔" : "🪙") + " " + who + " باع " + fmtQty(qty) + " " + c.sym + " (" + c.name + ") بقيمة " + fmtR(proceeds) + " — " + (profit >= 0 ? "ربح " + fmtR(profit) + " 🎉" : "خسارة " + fmtR(Math.abs(profit)) + " 📉") + ".");
+          renderTrade();
+          return { qty: qty, profit: profit };
+        }
+        /* أحداث خارجية (تفتيش/فضيحة/سمعة) تحرّك السوق كله */
+        window.__tradeBoost = function (pct) {
+          COINS.forEach(function (c) { c.price = Math.max(c.price * (1 + pct / 100), c.open * 0.15); c.hist.push(c.price); if (c.hist.length > 60) c.hist.shift(); });
+          setTradeNews(pct >= 0 ? "📰 أخبار الشركة الطيبة حرّكت سوق الكريبتو +" + pct + "% — شلول مبتسم قدّام الشاشات!" : "📰 أخبار الشركة السيئة هوت بسوق الكريبتو " + pct + "% — شلول يمسك أعصابه!");
+          renderTrade();
+        };
+        var TRADE_NEWS = [
+          { sym: "BTC", p: 6, t: "📰 خبر: مؤسسة عالمية كبيرة اشترت بيتكوين — السوق ولّع!" },
+          { sym: "BTC", p: -7, t: "📰 خبر: تصريحات متشددة عن الكريبتو هوت ببيتكوين!" },
+          { sym: "ETH", p: 8, t: "📰 تحديث شبكة إيثيريوم نجح — المستثمرون متحمسون!" },
+          { sym: "ETH", p: -6, t: "📰 رسوم شبكة إيثيريوم ارتفعت — المتداولون متضايقون!" },
+          { sym: "SOL", p: -9, t: "📰 بطء قصير في شبكة سولانا — المتداولون قلقون!" },
+          { sym: "SOL", p: 9, t: "📰 تطبيق دفع جديد على سولانا — العملة قفزت!" },
+          { sym: "DOGE", p: 14, t: "📰 تغريدة مشهورة عن دوجكوين — العملة طارت! 🚀" },
+          { sym: "DOGE", p: -11, t: "📰 هدوء مفاجئ حول دوجكوين — المضاربون باعوا وطلعوا!" },
+          { sym: "ALL", p: 4, t: "📰 مزاج السوق أخضر اليوم — العملات الرقمية كلها مرتفعة!" },
+          { sym: "ALL", p: -5, t: "📰 موجة بيع في سوق الكريبتو — الأحمر يغطي الشاشات!" }
+        ];
+        function renderTradeChart() {
+          var svg = $("tradeChart");
+          if (!svg) return;
+          var c = coinBySym(TR.sel);
+          var W = 600, H = 170, pad = 10;
+          var min = Math.min.apply(null, c.hist), max = Math.max.apply(null, c.hist);
+          if (c.avg > 0 && c.hold > 0) { min = Math.min(min, c.avg); max = Math.max(max, c.avg); }
+          var range = Math.max((max - min), max * 0.02, 0.0001);
+          min -= range * 0.08; max += range * 0.08; range = max - min;
+          function X(i) { return pad + (W - 2 * pad) * i / (c.hist.length - 1); }
+          function Y(v) { return H - pad - (H - 2 * pad) * (v - min) / range; }
+          var pts = c.hist.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ");
+          var color = c.price >= c.open ? "#16a34a" : "#dc2626";
+          var html = "";
+          if (c.hold > 0) {
+            var ya = Y(c.avg);
+            html += '<line x1="' + pad + '" y1="' + ya.toFixed(1) + '" x2="' + (W - pad) + '" y2="' + ya.toFixed(1) + '" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6 5" opacity="0.7"/>' +
+              '<text x="' + (W - pad - 4) + '" y="' + (ya - 5).toFixed(1) + '" font-size="11" fill="#d97706" text-anchor="end">متوسط شراء الشركة ' + fmtUSD(c.avg) + '</text>';
+          }
+          html += '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+            '<circle cx="' + X(c.hist.length - 1).toFixed(1) + '" cy="' + Y(c.price).toFixed(1) + '" r="4.5" fill="' + color + '"/>';
+          svg.innerHTML = html;
+        }
+        function buildTradeRows() {
+          var rows = $("tradeCoinRows");
+          if (!rows) return;
+          rows.innerHTML = "";
+          COINS.forEach(function (c) {
+            var r = document.createElement("div"); r.className = "sal-row";
+            var w = document.createElement("span"); w.className = "who2"; w.textContent = c.icon + " " + c.name + " " + c.sym;
+            var pr = document.createElement("span"); pr.className = "cprice";
+            var ch = document.createElement("span"); ch.className = "amt";
+            var hd = document.createElement("span"); hd.className = "chold";
+            var ctl = document.createElement("span"); ctl.className = "sal-adj";
+            var bB = document.createElement("button"); bB.type = "button"; bB.className = "adj-btn bonus"; bB.textContent = "📥 شراء ٥٠٠";
+            var bS = document.createElement("button"); bS.type = "button"; bS.className = "adj-btn deduct"; bS.textContent = "📤 بيع الكل";
+            bB.addEventListener("click", function () {
+              if (!doBuy(c, 500, "المدير")) setTradeNews("⚠️ الكاش في محفظة التداول ما يكفي صفقة ٥٠٠ ر.ع. يا مدير — بِع عملة أولاً أو انتظر صفقات شلول.");
+              else setTradeNews("👔 نفّذت صفقتك يا مدير: شراء " + c.name + " بقيمة ٥٠٠ ر.ع. — شلول يراقب الصفقة من شاشته.");
+            });
+            bS.addEventListener("click", function () {
+              var res = doSell(c, 1, "المدير");
+              if (res) setTradeNews("👔 بعت كل " + c.name + " يا مدير — " + (res.profit >= 0 ? "ربح " + fmtR(res.profit) + " دخل المحفظة 🎉" : "الخسارة " + fmtR(Math.abs(res.profit)) + "… السوق ما يرحم 📉"));
+            });
+            ctl.appendChild(bB); ctl.appendChild(bS);
+            r.appendChild(w); r.appendChild(pr); r.appendChild(ch); r.appendChild(hd); r.appendChild(ctl);
+            rows.appendChild(r);
+            c._ui = { price: pr, chg: ch, hold: hd, sell: bS };
+          });
+          var chips = $("tradeChips");
+          if (chips) {
+            chips.innerHTML = "";
+            COINS.forEach(function (c) {
+              var b = document.createElement("button");
+              b.type = "button"; b.className = "coin-chip"; b.textContent = c.icon + " " + c.sym;
+              b.setAttribute("aria-pressed", TR.sel === c.sym ? "true" : "false");
+              b.addEventListener("click", function () {
+                TR.sel = c.sym;
+                chips.querySelectorAll(".coin-chip").forEach(function (x, i) { x.setAttribute("aria-pressed", COINS[i].sym === TR.sel ? "true" : "false"); });
+                renderTradeChart();
+              });
+              chips.appendChild(b);
             });
           }
         }
-        function stockTick() {
-          var perf = perfScore();
-          var drift = perf * 0.011 + (Math.random() - 0.5) * 0.02;
-          ST.price = Math.max(2, ST.price * (1 + drift));
-          pushHist();
-          if (Math.random() < 0.055) {
-            var ev = NEWS_EVENTS[Math.floor(Math.random() * NEWS_EVENTS.length)];
-            ST.price = Math.max(2, ST.price * (1 + ev.p / 100));
-            pushHist();
-            setNews(ev.t + " (تأثير " + (ev.p >= 0 ? "+" : "") + ev.p + "% على السهم)");
-          }
-          if (ST.price < 15 && !ST.crashed) {
-            ST.crashed = true;
-            window.__pressEvent("«سهم شركة بو شنب ينهار!» — الصحافة والمصوّرون عند باب الشركة 📸");
-            feed("📉 انهيار سهم الشركة!", "سهم «شنب» انهار تحت ١٥ ر.ع. والصحافة وقفت عند باب الشركة تصوّر وتسأل! ارفع أداء الموظفين يا مدير — خلّهم يشتغلون وينفّذون التعليمات، وادفع رواتبهم ومكافآتهم، عشان يتعافى السهم.");
-            var o = office(); if (o) o.cafe("📉 السهم انهار والصحافة عند الباب 📸 — ارفع أداء الموظفين يا مدير!");
-            setNews("🚨 انهيار! السهم كسر خط ١٥ ر.ع. والصحافة عند باب الشركة!");
-          }
-          if (ST.price > 19 && ST.crashed) {
-            ST.crashed = false;
-            setNews("🎉 السهم تعافى ورجع فوق ١٩ ر.ع. — الصحافة مشت من الباب.");
-            feed("📈 تعافي السهم", "سهم «شنب» رجع فوق ١٩ ر.ع. والصحافة تركت باب الشركة. أحسنت يا مدير!");
-          }
-          renderStock();
+        function renderTrade() {
+          var pvEl = $("tradePortVal"); if (!pvEl) return;
+          var pv = portValue();
+          var chg = (pv - TR.start) / TR.start * 100;
+          pvEl.textContent = fmtR(pv);
+          pvEl.className = chg >= 0 ? "trade-up" : "trade-down";
+          var pc = $("tradePortChg");
+          pc.textContent = (chg >= 0 ? "▲ +" : "▼ ") + chg.toFixed(1) + "% من بداية التداول · الكاش المتاح " + fmtR(TR.cash) + (TR.crashed ? " · 🚨 المحفظة تنهار!" : "");
+          pc.className = "sub2 " + (chg >= 0 ? "trade-up" : "trade-down");
+          var pf = $("tradeProfit");
+          pf.textContent = fmtR(TR.profit);
+          pf.className = TR.profit >= 0 ? "trade-up" : "trade-down";
+          $("tradeCount").textContent = "من " + TR.trades + " صفقة نفّذها شلول والمدير";
+          var best = COINS[0], bc = -Infinity;
+          COINS.forEach(function (c) { var v = (c.price - c.open) / c.open * 100; if (v > bc) { bc = v; best = c; } });
+          $("tradeBest").textContent = best.icon + " " + best.name;
+          var bch = $("tradeBestChg");
+          bch.textContent = (bc >= 0 ? "▲ +" : "▼ ") + bc.toFixed(1) + "% اليوم";
+          bch.className = "sub2 " + (bc >= 0 ? "trade-up" : "trade-down");
+          var sh = empById("shloul");
+          $("tradeShloul").textContent = sh ? (STATUSES[sh.status] ? STATUSES[sh.status].label : sh.status) : "—";
+          COINS.forEach(function (c) {
+            if (!c._ui) return;
+            var v = (c.price - c.open) / c.open * 100;
+            c._ui.price.textContent = fmtUSD(c.price);
+            c._ui.chg.textContent = (v >= 0 ? "▲ +" : "▼ ") + v.toFixed(1) + "%";
+            c._ui.chg.className = "amt " + (v >= 0 ? "trade-up" : "trade-down");
+            c._ui.hold.textContent = c.hold > 0 ? ("معنا " + fmtQty(c.hold) + " · قيمتها " + fmtR(c.hold * c.price * USD_OMR)) : "ما معنا منها شي";
+            c._ui.sell.disabled = c.hold <= 0;
+          });
+          renderTradeChart();
         }
-        renderStock();
-        setInterval(stockTick, 2500);
+        function tradeTick() {
+          COINS.forEach(function (c) {
+            var ch = (Math.random() - 0.5) * 2 * c.vol;
+            c.price = Math.max(c.price * (1 + ch), c.open * 0.15);
+            c.hist.push(c.price); if (c.hist.length > 60) c.hist.shift();
+          });
+          if (Math.random() < 0.05) {
+            var ev = TRADE_NEWS[Math.floor(Math.random() * TRADE_NEWS.length)];
+            if (ev.sym === "ALL") COINS.forEach(function (c) { c.price = Math.max(c.price * (1 + ev.p / 100), c.open * 0.15); c.hist.push(c.price); if (c.hist.length > 60) c.hist.shift(); });
+            else { var tc = coinBySym(ev.sym); tc.price = Math.max(tc.price * (1 + ev.p / 100), tc.open * 0.15); tc.hist.push(tc.price); if (tc.hist.length > 60) tc.hist.shift(); }
+            setTradeNews(ev.t + " (تأثير " + (ev.p >= 0 ? "+" : "") + ev.p + "%)");
+          }
+          var pv = portValue();
+          if (pv < TR.start * 0.6 && !TR.crashed) {
+            TR.crashed = true;
+            window.__pressEvent("«محفظة شركة بو شنب الرقمية تنهار!» — الصحافة والمصوّرون عند باب الشركة 📸");
+            feed("📉 انهيار محفظة التداول!", "محفظة العملات الرقمية نزلت تحت ٦٠٪ من قيمتها الأولى وشلول يتصبّب عرق قدّام الشاشات! ادخل قسم التداول يا مدير — بِع أو اشترِ عند النزول أو وجّه شلول بالتعليمات عشان تتعافى المحفظة.");
+            var o = office(); if (o) o.cafe("📉 محفظة التداول تنهار والصحافة عند الباب 📸 — شلول يحتاج توجيهك يا مدير!");
+            setTradeNews("🚨 انهيار! المحفظة كسرت ٦٠٪ من قيمتها والصحافة عند باب الشركة!");
+          }
+          if (pv > TR.start * 0.8 && TR.crashed) {
+            TR.crashed = false;
+            setTradeNews("🎉 المحفظة تعافت ورجعت فوق ٨٠٪ من قيمتها — الصحافة مشت من الباب.");
+            feed("📈 تعافي محفظة التداول", "محفظة شلول الرقمية تعافت ورجعت فوق ٨٠٪ من قيمتها الأولى، والصحافة تركت باب الشركة. أحسنت يا مدير!");
+          }
+          renderTrade();
+        }
+        /* ===== شلول يتداول من نفسه: يصيد النزولات ويجني الأرباح ===== */
+        var SH_BUY = ["اشتريت {c} يا مدير — النزول فرصة، والفرص ما تنتظر 😎", "دخلت على {c} بهدوء… شلول يصيد تحت 👀", "{c} نزل وأنا التقطته — هذي شغلتي يا مدير 💪"];
+        var SH_SELL = ["بعت {c} وربحنا {p} 🎉 الشنب يكبر والمحفظة تكبر!", "صفقة {c} خلصت بربح {p} — شلول ما يلعب يا مدير 😎", "جنيت أرباح {c}: {p} دخلت المحفظة ✅"];
+        var SH_SELL_LOSS = ["بعت {c} بخسارة بسيطة {p}… السوق علّمني درس يا مدير 😅", "طلعت من {c} بخسارة {p} — أوقف الخسارة قبل ما تكبر، هذي قاعدة شلول 📉"];
+        function shloulBubble(txt) {
+          var o = office(); var sh = empById("shloul");
+          if (o && sh && o.bubble) o.bubble(sh, txt, 3800);
+        }
+        function shloulTrade() {
+          if (window.__workNow === false) return; // شلول يتداول وقت الدوام فقط — في البريك يرتاح وبالليل ينام في السكن
+          var dips = COINS.filter(function (c) { return c.price < c.avg * 0.97; });
+          if (dips.length && TR.cash > 700) {
+            var dc = dips[Math.floor(Math.random() * dips.length)];
+            if (doBuy(dc, Math.min(TR.cash * 0.3, 900), "شلول")) {
+              shloulBubble(SH_BUY[Math.floor(Math.random() * SH_BUY.length)].split("{c}").join(dc.name));
+              return;
+            }
+          }
+          var ripe = COINS.filter(function (c) { return c.hold > 0 && c.price > c.avg * 1.07; });
+          if (ripe.length) {
+            var rc = ripe[Math.floor(Math.random() * ripe.length)];
+            var res = doSell(rc, 0.5, "شلول");
+            if (res) {
+              if (res.profit >= 0) {
+                shloulBubble(SH_SELL[Math.floor(Math.random() * SH_SELL.length)].split("{c}").join(rc.name).split("{p}").join(fmtR(res.profit)));
+                if (res.profit > 150) feed("🪙 شلول حقق ربحاً حلواً!", "شلول باع " + rc.name + " وحقق ربح " + fmtR(res.profit) + " لمحفظة الشركة — قيمة المحفظة الحين " + fmtR(portValue()) + ".");
+              } else {
+                shloulBubble(SH_SELL_LOSS[Math.floor(Math.random() * SH_SELL_LOSS.length)].split("{c}").join(rc.name).split("{p}").join(fmtR(Math.abs(res.profit))));
+              }
+              return;
+            }
+          }
+          if (Math.random() < 0.45) {
+            var any = COINS[Math.floor(Math.random() * COINS.length)];
+            if (TR.cash > 500 && (any.hold === 0 || Math.random() < 0.6)) {
+              if (doBuy(any, 350, "شلول")) shloulBubble("فتحت صفقة صغيرة في " + any.name + " — أجرّب السوق يا مدير 👀");
+            } else if (any.hold > 0) {
+              doSell(any, 0.25, "شلول");
+            }
+          }
+        }
+        buildTradeRows();
+        renderTrade();
+        tradeLog("🪙 شلول فتح محفظة الشركة الرقمية وبدأ التداول من غرفة التداول — بالتوفيق يا بطل الشاشات!");
+        setInterval(tradeTick, 2500);
+        setInterval(shloulTrade, 16000);
 
         /* ===== مكالمات واردة عشوائية مضحكة على مركز الاتصال ===== */
         var CALLERS = [
