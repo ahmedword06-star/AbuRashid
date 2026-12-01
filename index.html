@@ -573,7 +573,7 @@
         <span class="hint">🖱️ اسحب للتدوير حول المكتب دورة كاملة ٣٦٠° — أو اضغط زر ⟳ ليدور حول الشركة بنفسه — واضغط على أي موظف لعرض بطاقته، وبأزرار الاتجاهات أسفل المكتب تمشّي المدير التنفيذي بنفسك في الشركة (أو بأسهم لوحة المفاتيح)</span>
       </div>
 
-      <div class="shift-bar" data-page="home" role="status"><span class="sdot" id="shiftDot"></span><span id="shiftText">🕐 دوام الشركة: …</span><span class="sb-sched">جدول الدوام: ٨ص–٢ظ على المكاتب · ٢–٥م بريك في السكن والمقهى · ٥م–١٢ل على المكاتب · ١٢ل–٨ص نوم في سكن الموظفين 🏠 (زر 🏠 في المشهد يعرض السكن)</span></div>
+      <div class="shift-bar" data-page="home" role="status"><span class="sdot" id="shiftDot"></span><span id="shiftText">🕐 دوام الشركة: …</span><span class="sb-sched">جدول الدوام: ٨ص–٢ظ على المكاتب · ٢–٥م نوم في السكن · ٥م–١٢ل على المكاتب · ١٢ل–٨ص نوم في سكن الموظفين 🏠 (زر 🏠 في المشهد يعرض السكن)</span></div>
 
       <section class="stage" id="stage" data-page="home" aria-label="المكتب الافتراضي ثلاثي الأبعاد">
         <div id="labels"></div>
@@ -3327,23 +3327,13 @@
       })();
 
       /* ---------- جدول دوام الشركة: الموظفون يتحركون حسب ساعة جهازك ----------
-         ٨ص–٢ظ: دوام صباحي على المكاتب · ٢ظ–٥م: بريك (راحة في السكن والمقهى)
+         ٨ص–٢ظ: دوام صباحي على المكاتب · ٢ظ–٥م: بريك — الكل نايم في سريره بالسكن
          ٥م–١٢ل: دوام مسائي على المكاتب · ١٢ل–٨ص: نوم في سكن الموظفين */
       var shiftTrips = [];
       var currentShift = "";
-      var BREAK_SPOTS = [
-        { x: -3.4, z: 6.85, rot: Math.PI, housing: false },
-        { x: 3.4, z: 6.85, rot: Math.PI, housing: false },
-        { x: -2.0, z: 4.9, rot: 2.43, housing: false },
-        { x: 2.0, z: 4.9, rot: -2.43, housing: false },
-        { x: -6.8, z: 19.0, rot: 0, housing: true },
-        { x: -5.0, z: 21.2, rot: -2.08, housing: true },
-        { x: 7.5, z: 18.8, rot: 0, housing: true },
-        { x: 9.0, z: 21.2, rot: -2.16, housing: true }
-      ];
       var SHIFT_INFO = {
         "work-am": { dot: "#22c55e", text: "🟢 دوام صباحي الآن (٨ص – ٢ظ) — كل الموظفين على مكاتبهم في الشركة", cafe: "🏢 الدوام الصباحي شغّال — الموظفون على مكاتبهم، والمقهى يجهّز قهوة الصباح ☕" },
-        "break": { dot: "#f59e0b", text: "☕ بريك الآن (٢ظ – ٥م) — الموظفون يرتاحون في سكن الموظفين والمقهى، والمدير التنفيذي نايم في سريره بالسكن 💤", cafe: "☕ وقت البريك — الموظفون يرتاحون في السكن والمقهى، والمدير التنفيذي نايم في سريره الذهبي بالسكن 💤 ويرجعون لمكاتبهم الساعة ٥." },
+        "break": { dot: "#f59e0b", text: "😴 بريك الآن (٢ظ – ٥م) — كل الموظفين نايمين في أسرّتهم بسكن الموظفين، والمدير التنفيذي نايم في سريره الذهبي معهم 💤", cafe: "😴 وقت البريك — كل الموظفين والمدير التنفيذي نايمين في أسرّتهم بالسكن 💤 ويرجعون لمكاتبهم الساعة ٥." },
         "work-pm": { dot: "#22c55e", text: "🟢 دوام مسائي الآن (٥م – ١٢ل) — الموظفون رجعوا لمكاتبهم", cafe: "🏢 الدوام المسائي بدأ — الموظفون رجعوا لمكاتبهم بعد البريك." },
         "sleep": { dot: "#818cf8", text: "🌙 وقت النوم الآن (١٢ل – ٨ص) — الموظفون والمدير التنفيذي نائمون في سكن الموظفين 💤", cafe: "🌙 الشركة هادئة — الموظفون والمدير التنفيذي نايمين في السكن، والدوام يبدأ الساعة ٨ الصباح." }
       };
@@ -3422,20 +3412,6 @@
             else if (emp._atHousing) shiftTrips.push(tripFromHousing(emp));
             else { var tr = tripHomeArc(emp); tr.onDone = snapHome(emp); shiftTrips.push(tr); }
             emp._atHousing = false;
-          } else if (phase === "break") {
-            setStatus(emp, "break");
-            var spot = BREAK_SPOTS[idx % BREAK_SPOTS.length];
-            emp._atHousing = !!spot.housing;
-            if (instant) placeAt(emp, spot, spot.rot || 0);
-            else {
-              var p0 = emp._person.position;
-              var path = spot.housing ? housingPath(emp, spot) : [
-                { x: p0.x, z: p0.z }, ringPt(p0.x, p0.z), ringPt(spot.x, spot.z), { x: spot.x, z: spot.z }
-              ];
-              shiftTrips.push({ emp: emp, seg: 0, path: path, onDone: (function (e, s) {
-                return function () { e._person.rotation.y = s.rot || 0; };
-              })(emp, spot) });
-            }
           } else {
             setStatus(emp, "sleeping");
             var bed = BEDS[emp.id];
