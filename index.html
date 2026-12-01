@@ -246,6 +246,20 @@
         font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
       }
       .cafe-bar .cdot { width: 10px; height: 10px; border-radius: 50%; background: #b0714a; flex: none; }
+      .visitors-bar {
+        margin-top: 12px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; padding: 12px 16px; box-shadow: var(--shadow);
+        font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      .visitors-bar .vdot { width: 10px; height: 10px; border-radius: 50%; background: #0e7a6d; flex: none; }
+      .visitors-bar b { font-variant-numeric: tabular-nums; }
+      .visitors-bar .vstatus { color: var(--muted); font-size: 13.5px; font-weight: 600; flex: 1 1 220px; }
+      .visitors-bar .vactions { display: flex; gap: 8px; flex-wrap: wrap; }
+      .visitors-bar .vactions[hidden] { display: none; }
+      .vbtn { border: 0; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
+      .vbtn.ceo { background: #dc2626; color: #fff; }
+      .vbtn.nasha { background: var(--navy); color: #fff; }
+      .vbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .shift-bar { margin: 0 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 11px 16px; box-shadow: var(--shadow); font-size: 14.5px; font-weight: 600; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
       .shift-bar .sdot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; flex: none; }
       .shift-bar .sb-sched { color: var(--muted); font-size: 13px; font-weight: 600; }
@@ -641,6 +655,8 @@
 
       <div class="cafe-bar" id="cafeStatus" data-page="home" role="status"><span class="cdot"></span><span id="cafeStatusText">المقهى والاستراحة جاهزة داخل المكتب — شكولاته مسؤول المقهى يجهّز القهوة والمشروبات للكل، وكل فترة يطلع موظف يشرب قهوته عنده ويرتاح شوي، وبعدها يرجع لمكتبه.</span></div>
 
+      <div class="visitors-bar" data-page="home" role="status"><span class="vdot"></span><span>🚶 مراجعين اليوم: <b id="visToday">٠</b></span><span>⭐ سمعة الشركة: <b id="visRep">٠</b></span><span class="vstatus" id="visStatus">باب الشركة مفتوح — المراجعون يدخلون ويطلعون طول الدوام، ينتظرون في الصالة، وناشع يستقبلهم ويوديهم للمكتب الصح، وكل مراجع ينخدم يرفع سمعة الشركة.</span><span class="vactions" id="visActions" hidden><button type="button" class="vbtn ceo" id="visCeoBtn">🚨 تدخّل يا مدير — حلّ المشكلة بنفسك</button><button type="button" class="vbtn nasha" id="visNashaBtn">🕊️ خلّ ناشع يهدّي الوضع</button></span></div>
+
       <section class="block" data-page="contact" hidden aria-label="مركز الاتصال والتعليمات">
         <h2>📞 مركز الاتصال والتعليمات</h2>
         <p class="lead">هنا مكتبك للتواصل يا مدير: اختر الموظف، اكتب له شو يسوي، وأرسل التعليمات كرسالة — أو اتصل فيه مكالمة داخل المكتب وكلّمه مباشرة. التعليمات تصل للموظفين عبر الخادم المشترك على أجهزتهم، وردودهم وتحديثاتهم تنسجل في سجل المحادثات بصفحة المكتب الرئيسية (قسم «المراسلات» تحت المكتب والموظفين). وناشع المراسل يوصل رسائلك بنفسه بين الغرف داخل المكتب، ويرجع لك بأخبار الشركة وفتنته الخفيفة للضحك.</p>
@@ -981,31 +997,31 @@
       var EMPLOYEES = [
         { id: "ahmed",   name: "أحمد النعيمي", short: "أحمد", role: "المدير التنفيذي", room: "مكتب المدير التنفيذي",
           task: "إدارة الشركة والإشراف على كل الحسابات", platform: null, status: "working",
-          shirt: 0x24344d, skin: 0xc68863, ceo: true, homeRot: 0, pos: { x: 0, z: -9.9 } },
+          shirt: 0x24344d, skin: 0xc68863, ceo: true, homeRot: 0, pos: { x: 0, z: -14.9 } },
         { id: "mansour", name: "عتيق", short: "عتيق", role: "مسؤول حساب إنستغرام", room: "غرفة الإنستغرام",
           task: "إدارة حساب إنستغرام الشركة", platform: "instagram", status: "working",
-          shirt: 0x0e7a6d, skin: 0xd9a075, homeRot: 1.5708, pos: { x: -10.5, z: 2.6 } },
+          shirt: 0x0e7a6d, skin: 0xd9a075, homeRot: 1.5708, pos: { x: -21.7, z: 3.5 } },
         { id: "ghaboush", name: "سبرو", short: "سبرو", role: "مسؤول حساب سناب شات", room: "غرفة السناب شات",
           task: "إدارة حساب سناب شات الشركة", platform: "snapchat", status: "meeting",
-          shirt: 0x6d4fa1, skin: 0xb97e56, homeRot: -1.5708, pos: { x: 10.5, z: 2.6 } },
+          shirt: 0x6d4fa1, skin: 0xb97e56, homeRot: -1.5708, pos: { x: 21.7, z: 3.5 } },
         { id: "ibrahim", name: "إبراهيم", short: "إبراهيم", role: "مسؤول حساب واتساب", room: "غرفة الواتساب",
           task: "إدارة حساب واتساب الشركة والرد على العملاء", platform: "whatsapp", status: "working",
-          shirt: 0xc2691e, skin: 0xe0aa7e, homeRot: -1.117, pos: { x: 9.44, z: -2.0 } },
+          shirt: 0xc2691e, skin: 0xe0aa7e, homeRot: -1.5708, pos: { x: 21.7, z: -7.5 } },
         { id: "khashae", name: "خاشع", short: "خاشع", role: "مسؤول حساب قيت هب", room: "غرفة قيت هب",
           task: "إدارة حساب قيت هب الشركة ورفع المشاريع والمستودعات", platform: "github", status: "working",
-          shirt: 0x2f3a4a, skin: 0xbf8a5f, homeRot: 1.117, pos: { x: -9.44, z: -2.0 } },
+          shirt: 0x2f3a4a, skin: 0xbf8a5f, homeRot: 1.5708, pos: { x: -21.7, z: -7.5 } },
         { id: "nasha", name: "ناشع", short: "ناشع", role: "مراسل الشركة", room: "غرفة المراسلات",
           task: "توصيل الرسائل والمراسلات بين الغرف ونقل أخبار الشركة", platform: null, status: "working",
-          shirt: 0xc0392b, skin: 0xa06a42, messenger: true, homeRot: 0.6632, pos: { x: -6.46, z: -5.67 } },
+          shirt: 0xc0392b, skin: 0xa06a42, messenger: true, homeRot: 0, pos: { x: -10.5, z: -14.7 } },
         { id: "marhoun", name: "مرهون", short: "مرهون", role: "مسؤول حساب تيك توك", room: "غرفة التيك توك",
           task: "إدارة حساب تيك توك الشركة وصناعة الفيديوهات القصيرة ومتابعة الترندات", platform: "tiktok", status: "working",
-          shirt: 0x111827, skin: 0xc98d5f, homeRot: -0.6632, pos: { x: 6.46, z: -5.67 } },
+          shirt: 0x111827, skin: 0xc98d5f, homeRot: 0, pos: { x: 10.5, z: -14.7 } },
         { id: "shokolata", name: "شكولاته", short: "شكولاته", role: "مسؤول مقهى الشركة", room: "المقهى والاستراحة",
           task: "تحضير القهوة والمشروبات للموظفين والضيوف وإدارة مقهى الشركة والاستراحة", platform: null, status: "working",
           shirt: 0xe8730c, skin: 0x8a5a34, cafeWorker: true, homeRot: 0, pos: { x: 0, z: 1.5 } },
         { id: "shloul", name: "شلول", short: "شلول", role: "مسؤول التداول والعملات الرقمية", room: "غرفة التداول",
           task: "تداول العملات الرقمية لمحفظة الشركة من غرفة التداول ومتابعة السوق لحظة بلحظة وتحقيق الأرباح", platform: null, status: "working",
-          shirt: 0x15803d, skin: 0xcaa06a, homeRot: Math.PI, pos: { x: 7.8, z: 8.6 } }
+          shirt: 0x15803d, skin: 0xcaa06a, homeRot: Math.PI, pos: { x: 17.5, z: 9.8 } }
       ];
       var PLATFORMS = {
         instagram: { name: "إنستغرام", desc: "صور ومنشورات وستوري الشركة", handle: "@v2.199", color: "#d62976", emp: "mansour" },
@@ -1041,7 +1057,7 @@
 
       var scene = new THREE.Scene();
       scene.background = new THREE.Color(0xe8f4ff);
-      scene.fog = new THREE.Fog(0xe8f4ff, 60, 125);
+      scene.fog = new THREE.Fog(0xe8f4ff, 85, 175);
       var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
 
       var hemi = new THREE.HemisphereLight(0xfff6e6, 0xcbb28a, 1.4); scene.add(hemi);
@@ -1050,8 +1066,8 @@
       sun.position.set(16, 24, 10);
       sun.castShadow = true;
       sun.shadow.mapSize.set(2048, 2048);
-      sun.shadow.camera.left = -26; sun.shadow.camera.right = 26;
-      sun.shadow.camera.top = 26; sun.shadow.camera.bottom = -26;
+      sun.shadow.camera.left = -36; sun.shadow.camera.right = 36;
+      sun.shadow.camera.top = 36; sun.shadow.camera.bottom = -36;
       sun.shadow.camera.near = 1; sun.shadow.camera.far = 90;
       sun.shadow.bias = -0.0004;
       scene.add(sun);
@@ -1116,26 +1132,26 @@
           g.fillRect((off + 370) % 512, r * rh, 2, rh);
         }
         var t = new THREE.CanvasTexture(c);
-        t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 3);
+        t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 4);
         t.colorSpace = THREE.SRGBColorSpace;
         return t;
       }
-      var floor = box(34, 0.3, 24, new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: 0.75 }), 0, -0.15, 0);
+      var floor = box(48, 0.3, 29.6, new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: 0.75 }), 0, -0.15, -2.2);
       floor.castShadow = false;
       var ground = new THREE.Mesh(new THREE.CircleGeometry(95, 40), M(0x9fd8ef, 1));
       ground.rotation.x = -Math.PI / 2; ground.position.y = -0.33; scene.add(ground);
 
       var wallMat = M(0xf2f8ff, 0.95);
-      box(34.6, 3.4, 0.3, wallMat, 0, 1.7, -12.15);            // back wall
-      box(0.3, 3.4, 24.6, wallMat, -17.15, 1.7, 0);            // left wall
-      box(0.3, 3.4, 24.6, wallMat, 17.15, 1.7, 0);             // right wall
-      box(34.6, 0.35, 0.34, M(0xd97706, 0.6), 0, 3.32, -12.15); // gold trim
+      box(48.6, 3.4, 0.3, wallMat, 0, 1.7, -17.15);            // back wall
+      box(0.3, 3.4, 29.9, wallMat, -24.15, 1.7, -2.2);         // left wall
+      box(0.3, 3.4, 29.9, wallMat, 24.15, 1.7, -2.2);          // right wall
+      box(48.6, 0.35, 0.34, M(0xd97706, 0.6), 0, 3.32, -17.15); // gold trim
 
       /* windows on the back wall */
       var paneMat = new THREE.MeshStandardMaterial({ color: 0x8fb8d8, emissive: 0xbfe0f5, emissiveIntensity: 0.35, roughness: 0.15, metalness: 0.1, side: THREE.DoubleSide });
       var frameMat = M(0x27364d, 0.5);
       function makeWindow(x) {
-        var g = new THREE.Group(); g.position.set(x, 2.0, -11.97);
+        var g = new THREE.Group(); g.position.set(x, 2.0, -16.97);
         box(3.7, 0.14, 0.1, frameMat, 0, 0.88, 0, g);
         box(3.7, 0.14, 0.1, frameMat, 0, -0.88, 0, g);
         box(0.14, 1.9, 0.1, frameMat, -1.78, 0, 0, g);
@@ -1146,10 +1162,10 @@
         pane.position.z = -0.02; g.add(pane);
         scene.add(g);
       }
-      makeWindow(-13.2); makeWindow(-8.6); makeWindow(8.6); makeWindow(13.2);
+      makeWindow(-20.5); makeWindow(-16.5); makeWindow(16.5); makeWindow(20.5);
 
       var mainSign = makeSign("شركة بو شنب", 7.6, 1.55, "#1e293b", "#eec27a", "#d97706", 66);
-      mainSign.position.set(0, 2.45, -11.96); scene.add(mainSign);
+      mainSign.position.set(0, 2.45, -16.96); scene.add(mainSign);
 
       /* ---------- partitions & rooms ---------- */
       var partMat = M(0xbcd9ea, 0.9);
@@ -1161,17 +1177,19 @@
       }
       // مكتب المدير التنفيذي — في أعلى القوس (الشمال)، الأكبر والأوضح، على منصّة مرتفعة
       // في رأس نصف الدائرة، يواجه الساحة والمقهى في قلبها مباشرة وبابه في النص مكشوف
-      var plat = box(11.4, 0.18, 4.9, M(0x54677f, 0.8), 0, 0.09, -9.55); plat.castShadow = false;
-      box(10.2, 0.021, 4.1, M(0xd97706, 0.8), 0, 0.185, -9.55).castShadow = false;
-      box(9.8, 0.026, 3.8, M(0x27364d, 0.98), 0, 0.19, -9.55).castShadow = false;
-      wallRun(-3.55, -7.1, 4.3, 0, 2.5, ceoPartMat); // واجهة مكتب المدير — جهة من الباب
-      wallRun(3.55, -7.1, 4.3, 0, 2.5, ceoPartMat);  // واجهة مكتب المدير — الجهة الثانية (الباب في النص بينهما)
-      wallRun(-5.7, -9.55, 4.9, Math.PI / 2, 2.5, ceoPartMat);
-      wallRun(5.7, -9.55, 4.9, Math.PI / 2, 2.5, ceoPartMat);
+      var plat = box(11.4, 0.18, 4.9, M(0x54677f, 0.8), 0, 0.09, -14.55); plat.castShadow = false;
+      box(10.2, 0.021, 4.1, M(0xd97706, 0.8), 0, 0.185, -14.55).castShadow = false;
+      box(9.8, 0.026, 3.8, M(0x27364d, 0.98), 0, 0.19, -14.55).castShadow = false;
+      wallRun(-3.55, -12.1, 4.3, 0, 2.5, ceoPartMat); // واجهة مكتب المدير — جهة من الباب
+      wallRun(3.55, -12.1, 4.3, 0, 2.5, ceoPartMat);  // واجهة مكتب المدير — الجهة الثانية (الباب في النص بينهما)
+      wallRun(-5.7, -14.55, 4.9, Math.PI / 2, 2.5, ceoPartMat);
+      wallRun(5.7, -14.55, 4.9, Math.PI / 2, 2.5, ceoPartMat);
       var ceoSign = makeSign("مكتب المدير التنفيذي", 5.6, 1.1, "#1e293b", "#eec27a", "#d97706", 52);
-      ceoSign.position.set(0, 2.05, -7.0); scene.add(ceoSign);
-      // قوس المكاتب — الغرف الست على نصف دائرة مرتّبة حول الساحة الوسطية: ثلاث على قوس
-      // اليسار وثلاث على قوس اليمين بزوايا متساوية (٩٠°، ٦٤°، ٣٨° من كل جهة)، وكل غرفة
+      ceoSign.position.set(0, 2.05, -12.01); scene.add(ceoSign);
+      // مكاتب الجدران — الغرف الست موزّعة على جدران الشركة ومحيطها بمسافات واسعة بينها:
+      // غرفتان على الجدار الشمالي بجانب مكتب المدير، وغرفتان على كل جدار جانبي (شرقي
+      // وغربي)، وكل غرفة ظهرها على الجدار وبابها وواجهتها يطلّان على الساحة الكبيرة
+      // المفتوحة في الوسط، فلا تلتصق غرفة بأختها ولا تنحشر المكاتب فوق بعضها، وكل غرفة
       // مبنية في إطارها المحلي ثم مُدارة بزاوية القوس بحيث بابها وواجهتها يطلّان على
       // الساحة والمقهى في قلبها، ومكتب المدير في قمّة القوس شمالاً يكمل نصف الدائرة
       function arcRoom(emp, text, bg, fg, border) {
@@ -1196,11 +1214,11 @@
       arcRoom(empById("ibrahim"), "غرفة الواتساب", "#fffdf7", "#1e293b", "#d97706");
       arcRoom(empById("ghaboush"), "غرفة السناب شات", "#fffdf7", "#1e293b", "#d97706");
       // (الغرف الست كلها على القوس حول الساحة — لا غرفة في الوسط: الوسط للساحة والمقهى)
-      // غرفة التداول — غرفة شلول في الجهة الجنوبية الشرقية، واجهتها وبابها يطلّان شمالاً
-      // على الساحة والمقهى، ولافتتها خضراء داكنة بلون شاشات التداول
+      // غرفة التداول — غرفة شلول على الجدار الجنوبي في الجهة الشرقية الواسعة، ظهرها على
+      // الجدار وواجهتها وبابها يطلّان شمالاً على الساحة المفتوحة، ولافتتها خضراء داكنة بلون شاشات التداول
       arcRoom(empById("shloul"), "غرفة التداول", "#0b2e25", "#4ade80", "#16a34a");
       (function ringLight() {
-        var g = new THREE.Group(); g.position.set(8.6, 0, 9.6); g.rotation.y = -0.55;
+        var g = new THREE.Group(); g.position.set(15.0, 0, 7.4); g.rotation.y = -0.55;
         var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1.5, 8), M(0x22262c, 0.5));
         pole.position.y = 0.75; pole.castShadow = true; g.add(pole);
         var bs2 = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 0.04, 14), M(0x22262c, 0.5));
@@ -1384,10 +1402,10 @@
 
       /* CEO extras: guest chairs + bookshelf */
       [-1.15, 1.15].forEach(function (gx) {
-        var gc = makeChair(0x33415e); gc.position.set(gx, 0.18, -7.85); gc.rotation.y = Math.PI; scene.add(gc);
+        var gc = makeChair(0x33415e); gc.position.set(gx, 0.18, -12.85); gc.rotation.y = Math.PI; scene.add(gc);
       });
       (function makeShelf() {
-        var g = new THREE.Group(); g.position.set(-3.9, 0.18, -11.55);
+        var g = new THREE.Group(); g.position.set(-3.9, 0.18, -16.55);
         var frame = M(0x3a4a63, 0.6);
         box(2.5, 2.15, 0.3, frame, 0, 1.08, 0, g);
         var cols = [0xb03a2e, 0x2874a6, 0x1e8449, 0xb7950b, 0x6c3483, 0xe07b39, 0x117a65];
@@ -1403,16 +1421,16 @@
         }
         scene.add(g);
       })();
-      makePlant(4.7, -11.35, 1.05, 0.18);
-      makePlant(-15.9, -11.2, 1.1);
-      makePlant(15.9, -11.2, 1.1);
-      makePlant(16.0, 3.4, 1.0);
-      makePlant(-16.1, 10.6, 1.1);
-      makePlant(-1.6, 11.0, 0.95);
+      makePlant(4.7, -16.35, 1.05, 0.18);
+      makePlant(-22.9, -15.9, 1.1);
+      makePlant(22.9, -15.9, 1.1);
+      makePlant(22.9, -2.0, 1.0);
+      makePlant(-22.9, -2.0, 1.1);
+      makePlant(-5.2, 11.3, 0.95);
 
       /* meeting table + sofa + front planters */
       (function meeting() {
-        var g = new THREE.Group(); g.position.set(-12.8, 0, 8.6);
+        var g = new THREE.Group(); g.position.set(-18.5, 0, 9.3);
         var rug = new THREE.Mesh(new THREE.CircleGeometry(3.0, 36), M(0x1fa8a0, 1));
         rug.rotation.x = -Math.PI / 2; rug.position.y = 0.012; rug.receiveShadow = true; g.add(rug);
         var top = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.1, 32), M(0x8a97a8, 0.55));
@@ -1437,7 +1455,7 @@
         window.__meetingBall = ball;
       })();
       (function sofa() {
-        var g = new THREE.Group(); g.position.set(12.8, 0, 8.6); g.rotation.y = Math.PI;
+        var g = new THREE.Group(); g.position.set(-8.5, 0, 10.9); g.rotation.y = Math.PI;
         var fab = M(0x46617e, 0.95), fab2 = M(0x557491, 0.95);
         box(3.2, 0.45, 1.15, fab, 0, 0.34, 0, g);
         box(3.2, 0.85, 0.28, fab, 0, 0.82, -0.46, g);
@@ -1447,7 +1465,7 @@
         box(1.42, 0.15, 0.92, fab2, 0.76, 0.62, 0.05, g);
         scene.add(g);
       })();
-      [-7.8, 0, 7.8].forEach(function (fx) {
+      [-13.5, 0, 8.5].forEach(function (fx) {
         var g = new THREE.Group(); g.position.set(fx, 0, 11.55);
         box(3.6, 0.52, 0.7, M(0x7d8ea3, 0.8), 0, 0.26, 0, g);
         [-1.1, 0, 1.1].forEach(function (ox) {
@@ -1526,24 +1544,26 @@
       makePlant(4.8, 0.6, 0.9);
       makePlant(-4.8, 4.9, 0.9);
 
-      /* الساحة الوسطية — دائرة مفتوحة وواضحة في قلب الشركة حول المقهى، تحيط بها غرف
-         القوس من الشمال والشرق والغرب، وتمتدّ جنوباً لساحة ثانية مفتوحة، ومن كل باب
-         ممرّ قصير يوصل لحلقة الساحة، وممرّ المدير الكحلي يمتدّ شمالاً من قلب الساحة
-         لباب مكتب المدير التنفيذي في قمّة القوس */
+      /* الساحة الوسطية — دائرة كبيرة مفتوحة وفاضية في قلب الشركة حول المقهى، والمكاتب
+         كلها على الجدران والمحيط حولها فلا شيء يزحم الوسط، وتمتدّ جنوباً لساحة ثانية
+         مفتوحة، ومن حلقة الساحة ممرّ يوصل لباب كل مكتب على جداره، وممرّ المدير الكحلي
+         يمتدّ شمالاً من قلب الساحة لباب مكتب المدير التنفيذي على الجدار الشمالي */
       (function plaza() {
-        var disc = new THREE.Mesh(new THREE.CircleGeometry(6.9, 48), M(0xf3e3c2, 1));
+        var disc = new THREE.Mesh(new THREE.CircleGeometry(9.2, 48), M(0xf3e3c2, 1));
         disc.rotation.x = -Math.PI / 2; disc.position.set(0, 0.008, 2.6); disc.receiveShadow = true; scene.add(disc);
-        var discIn = new THREE.Mesh(new THREE.CircleGeometry(6.15, 48), M(0xf8ecd4, 1));
+        var discIn = new THREE.Mesh(new THREE.CircleGeometry(8.35, 48), M(0xf8ecd4, 1));
         discIn.rotation.x = -Math.PI / 2; discIn.position.set(0, 0.011, 2.6); discIn.receiveShadow = true; scene.add(discIn);
-        var ringEdge = new THREE.Mesh(new THREE.RingGeometry(6.78, 6.98, 56), M(0xd97706, 0.8));
+        var ringEdge = new THREE.Mesh(new THREE.RingGeometry(9.06, 9.26, 56), M(0xd97706, 0.8));
         ringEdge.rotation.x = -Math.PI / 2; ringEdge.position.set(0, 0.013, 2.6); scene.add(ringEdge);
-        // ممرّات قصيرة من حلقة الساحة إلى أبواب غرف القوس الست
+        // ممرّات من حلقة الساحة إلى أبواب المكاتب على الجدران — طول كل ممرّ على قدّ بُعد بابه
         EMPLOYEES.forEach(function (emp) {
           if (emp.ceo || emp.cafeWorker) return;
           var dx = emp.pos.x, dz = emp.pos.z - 2.6;
           var d = Math.hypot(dx, dz) || 1;
-          var mx = dx / d * 7.75, mz = 2.6 + dz / d * 7.75;
-          var strip = box(1.5, 0.028, 2.1, M(0xe9dcc0, 1), mx, 0.014, mz);
+          var doorD = d - 2.75;
+          var mid = (9.2 + doorD) / 2;
+          var mx = dx / d * mid, mz = 2.6 + dz / d * mid;
+          var strip = box(1.5, 0.028, Math.max(1.6, doorD - 9.2 + 0.5), M(0xe9dcc0, 1), mx, 0.014, mz);
           strip.rotation.y = Math.atan2(dx, dz);
           strip.castShadow = false;
         });
@@ -1553,11 +1573,37 @@
         box(11.4, 0.036, 0.28, M(0xd97706, 0.8), 0, 0.019, 7.5).castShadow = false;
         box(11.4, 0.036, 0.28, M(0xd97706, 0.8), 0, 0.019, 10.9).castShadow = false;
         // ممرّ المدير: سجّاد كحلي بحواف ذهبية من قلب الساحة شمالاً إلى باب مكتب المدير في قمّة القوس
-        var runner = box(3.2, 0.03, 3.4, M(0x27364d, 1), 0, 0.016, -5.6); runner.castShadow = false;
-        box(0.22, 0.036, 3.4, M(0xd97706, 0.8), -1.49, 0.019, -5.6).castShadow = false;
-        box(0.22, 0.036, 3.4, M(0xd97706, 0.8), 1.49, 0.019, -5.6).castShadow = false;
-        makePlant(-3.6, -3.4, 0.9);
-        makePlant(3.6, -3.4, 0.9);
+        var runner = box(3.2, 0.03, 5.5, M(0x27364d, 1), 0, 0.016, -9.35); runner.castShadow = false;
+        box(0.22, 0.036, 5.5, M(0xd97706, 0.8), -1.49, 0.019, -9.35).castShadow = false;
+        box(0.22, 0.036, 5.5, M(0xd97706, 0.8), 1.49, 0.019, -9.35).castShadow = false;
+        makePlant(-3.4, -9.35, 0.9);
+        makePlant(3.4, -9.35, 0.9);
+      })();
+
+      /* ---------- باب الشركة الرئيسي جنوباً + صالة انتظار المراجعين ----------
+         المراجعون يدخلون من تحت قوس الباب، يمشون حول أحواض الزرع، ويقعدون على
+         كراسي الصالة في الساحة الجنوبية لين يستقبلهم ناشع ويوديهم للمكتب الصح */
+      var VIS_WAIT_SEATS = [
+        { x: -3.3, z: 10.35 }, { x: -1.1, z: 10.35 }, { x: 1.1, z: 10.35 }, { x: 3.3, z: 10.35 }
+      ];
+      (function entrance() {
+        var g = new THREE.Group(); scene.add(g);
+        var pilMat = M(0x27364d, 0.6), goldMat = M(0xd97706, 0.45, 0.35);
+        box(0.42, 3.1, 0.42, pilMat, -2.3, 1.55, 12.35, g);
+        box(0.42, 3.1, 0.42, pilMat, 2.3, 1.55, 12.35, g);
+        box(0.62, 0.18, 0.62, goldMat, -2.3, 3.2, 12.35, g);
+        box(0.62, 0.18, 0.62, goldMat, 2.3, 3.2, 12.35, g);
+        box(5.6, 0.55, 0.5, pilMat, 0, 3.52, 12.35, g);
+        box(5.6, 0.1, 0.56, goldMat, 0, 3.24, 12.35, g);
+        var doorSign = makeSign("شركة بو شنب — الاستقبال", 5.2, 0.92, "#1e293b", "#eec27a", "#d97706", 44);
+        doorSign.position.set(0, 3.52, 12.35); g.add(doorSign);
+        VIS_WAIT_SEATS.forEach(function (s) {
+          var ch = makeChair(0x8a5a2b);
+          ch.position.set(s.x, 0, s.z); ch.rotation.y = Math.PI; scene.add(ch);
+        });
+        box(0.07, 1.7, 0.07, M(0x44506b, 0.6), 5.05, 0.85, 10.35, g);
+        var waitSign = makeSign("صالة انتظار المراجعين", 2.7, 0.62, "#1e293b", "#eec27a", "#d97706", 40);
+        waitSign.position.set(5.05, 1.95, 10.35); g.add(waitSign);
       })();
 
       /* pendant lamps */
@@ -1575,14 +1621,15 @@
         lampLights.push(pl); bulbMats.push(bulb.material);
         scene.add(g);
       }
-      makePendant(0, -9.5); makePendant(0, 2.6); makePendant(-8.9, -9.3); makePendant(8.9, -9.3);
-      makePendant(-10.5, 2.6); makePendant(-9.44, -2.0); makePendant(-6.46, -5.67); makePendant(6.46, -5.67); makePendant(9.44, -2.0); makePendant(10.5, 2.6);
+      makePendant(0, -14.55); makePendant(0, 2.6); makePendant(-10.5, -14.7); makePendant(10.5, -14.7);
+      makePendant(-21.7, -7.5); makePendant(-21.7, 3.5); makePendant(21.7, -7.5); makePendant(21.7, 3.5);
+      makePendant(17.5, 9.8);
       makePendant(0, -4.4);
       makePendant(-5.5, 9.2); makePendant(5.5, 9.2);
 
       /* ---------- camera controls ---------- */
       var meetingBall = window.__meetingBall || null;
-      var HOME = { theta: 0.52, phi: 0.97, radius: 37, tx: 0, ty: 0.6, tz: 0.4 };
+      var HOME = { theta: 0.52, phi: 0.97, radius: 52, tx: 0, ty: 0.6, tz: -0.6 };
       var cam = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
       var camGoal = null;
       var spinLeft = 0;
@@ -1598,7 +1645,7 @@
       function clampCam() {
         cam.theta = Math.atan2(Math.sin(cam.theta), Math.cos(cam.theta));
         cam.phi = Math.max(0.5, Math.min(1.28, cam.phi));
-        cam.radius = Math.max(12, Math.min(56, cam.radius));
+        cam.radius = Math.max(12, Math.min(74, cam.radius));
       }
       var pointers = new Map();
       var dragMoved = 0, lastPinch = 0;
@@ -1657,7 +1704,7 @@
         camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.max(12, cam.radius * 0.78), tx: cam.tx, ty: cam.ty, tz: cam.tz };
       });
       document.getElementById("zout").addEventListener("click", function () {
-        camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.min(56, cam.radius * 1.28), tx: cam.tx, ty: cam.ty, tz: cam.tz };
+        camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.min(74, cam.radius * 1.28), tx: cam.tx, ty: cam.ty, tz: cam.tz };
       });
       document.getElementById("zreset").addEventListener("click", function () {
         camGoal = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
@@ -2415,13 +2462,13 @@
 
       /* ---------- مسارات القوس: كل الرحلات تدور عبر حلقة الساحة حول المقهى ----------
          مركز الساحة (٠، ٢٫٦) والمقهى في قلبها؛ كل غرفة على القوس بابها يواجه المركز،
-         فالخروج من أي غرفة باتجاه المركز يمرّ من بابها، وحلقة الساحة (نصف قطر ٦٫٩)
+         فالخروج من أي غرفة باتجاه المركز يمرّ من بابها، وحلقة الساحة (نصف قطر ٩٫٢)
          هي الممرّ الدائري الذي يصل بين كل الأبواب والمقهى ومكتب المدير */
       var PLAZA_C = { x: 0, z: 2.6 };
       function fwdOf(emp) { var r = emp.homeRot || 0; return { x: Math.sin(r), z: Math.cos(r) }; }
       function ringPt(x, z) {
         var dx = x - PLAZA_C.x, dz = z - PLAZA_C.z, d = Math.hypot(dx, dz) || 1;
-        return { x: PLAZA_C.x + dx / d * 6.9, z: PLAZA_C.z + dz / d * 6.9 };
+        return { x: PLAZA_C.x + dx / d * 9.2, z: PLAZA_C.z + dz / d * 9.2 };
       }
       function doorFrontOf(emp) { var f = fwdOf(emp); return { x: emp.pos.x + f.x * 2.75, z: emp.pos.z + f.z * 2.75 }; }
       function insideOf(emp) { var f = fwdOf(emp); return { x: emp.pos.x + f.x * 2.05, z: emp.pos.z + f.z * 2.05 }; }
@@ -2466,6 +2513,7 @@
         var seat = CAFE_SEATS[cafeRotation % CAFE_SEATS.length];
         cafeRotation++;
         if (quarrel && (quarrel.a === emp || quarrel.b === emp)) { cafeCountdown = 5; return; }
+        if (visitorHostOf(emp)) { cafeCountdown = 5; return; }
         // يطلع من باب غرفته على القوس، يدور على حلقة الساحة حول المقهى، ثم ينزل من
         // الجهة الجنوبية المفتوحة إلى مقعده عند طاولات المقهى في قلب الساحة
         var path;
@@ -2599,7 +2647,7 @@
       }
       function updateMessenger(dt, t) {
         if (!nashaEmp) return;
-        if (!deliveryTrip) { if (deliveryQueue.length && !greetTrip && !(quarrel && quarrel.nashaOut)) startDelivery(); return; }
+        if (!deliveryTrip) { if (deliveryQueue.length && !greetTrip && !(quarrel && quarrel.nashaOut) && !visitorNashaBusy()) startDelivery(); return; }
         var trip = deliveryTrip, target = trip.target;
         if (trip.phase === "go") {
           if (moveAlong(trip, dt, t)) {
@@ -2680,7 +2728,7 @@
       function updateGreetTrip(dt, t) {
         if (!nashaEmp || !bossEmp) return;
         if (!greetTrip) {
-          if (greetPending && !deliveryTrip && !(quarrel && quarrel.nashaOut)) { greetPending = false; startGreet(); }
+          if (greetPending && !deliveryTrip && !(quarrel && quarrel.nashaOut) && !visitorNashaBusy()) { greetPending = false; startGreet(); }
           return;
         }
         var trip = greetTrip;
@@ -2713,6 +2761,7 @@
         list.forEach(function (e) { if (e.id === "nasha") toNasha = true; });
         if (toNasha && /(سلّم|سلم|سلام|المدير)/.test(text)) queueGreet();
         if (quarrel && /(صلّح|صلح|اهدوا|اهدأ|الفتنة|فتنة)/.test(text)) endQuarrel(true);
+        if (visTrouble && /(هدّي|هدي|مشكلة|مشاجرة|صلّح|صلح)/.test(text)) resolveVisTrouble("ceo");
       }
 
       /* ---------- فتنة ناشع: مشاجرات كلامية مرحة بين الموظفين (للضحك فقط — كلام وفقاعات، بدون أي عنف) ---------- */
@@ -2739,7 +2788,8 @@
         return { emp: emp, seg: 0, path: t.path };
       }
       function startQuarrel() {
-        var pool = CAFE_WORKERS.filter(function (e) { return !(cafeTrip && cafeTrip.emp === e); });
+        if (visitorNashaBusy()) { quarrelCountdown = 12; return; }
+        var pool = CAFE_WORKERS.filter(function (e) { return !(cafeTrip && cafeTrip.emp === e) && !visitorHostOf(e); });
         if (pool.length < 2 || !nashaEmp) { quarrelCountdown = 12; return; }
         var a = pool[Math.floor(Math.random() * pool.length)];
         var rest = pool.filter(function (e) { return e !== a; });
@@ -2872,6 +2922,406 @@
           }
         }
       }
+
+      /* ---------- مراجعو الشركة: يدخلون من الباب ويطلعون طول الدوام ----------
+         مراجع يدخل من الباب الرئيسي جنوباً، ينتظر دوره على كراسي صالة الانتظار،
+         وناشع يستقبله ويمشي معه للمكتب الصح، يخلّص معاملته ويطلع مبسوط —
+         وكل مراجع ينخدم يرفع عدّاد «مراجعين اليوم» وسمعة الشركة.
+         الشخصيات: عادي، يبي خصم، ضايع، مستعجل… وواحد يسوي مشاكل: يرفع صوته على
+         الموظف وتبدأ مشادة كلامية بفقاعات غضب — المدير يتدخل بنفسه بزر، أو
+         يخلّي ناشع يهدّي الوضع، وإذا طال الجدال ناشع يتدخل من نفسه */
+      var visitors = [];
+      var visServed = 0;
+      var visRep = 0;
+      var visSpawnTimer = 6;
+      var visSeq = 0;
+      var visTrouble = null;
+      var troubleCooldown = 25;
+      var vNashaTrip = null;
+      var vNashaJob = null;
+      var visTodayEl = document.getElementById("visToday");
+      var visRepEl = document.getElementById("visRep");
+      var visStatusEl = document.getElementById("visStatus");
+      var visActionsEl = document.getElementById("visActions");
+      var VIS_NAMES = ["أبو سلطان", "أم مريم", "بو حمد", "أبو فيصل", "أم خالد", "بو سعيد", "أبو ناصر", "أم راشد", "بو ماجد", "أم فهد"];
+      var VIS_SHIRTS = [0x0e7490, 0xb45309, 0x4d7c0f, 0x9f1239, 0x155e75, 0x854d0e, 0x3f6212, 0x7f1d1d, 0x134e4a, 0x713f12];
+      var VIS_SKINS = [0xd9a075, 0xc68863, 0xe0aa7e, 0xa06a42, 0x8a5a34, 0xcaa06a];
+      function visArNum(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
+      function renderVisBar() {
+        if (visTodayEl) visTodayEl.textContent = visArNum(visServed);
+        if (visRepEl) visRepEl.textContent = visArNum(visRep);
+      }
+      function setVisStatus(txt) { if (visStatusEl) visStatusEl.textContent = txt; }
+      function visitorHostOf(emp) {
+        for (var i = 0; i < visitors.length; i++) {
+          var v = visitors[i];
+          if (v.target === emp && v.phase !== "leave") return true;
+        }
+        return false;
+      }
+      function visitorNashaBusy() { return !!vNashaTrip || !!vNashaJob; }
+      function nashaFreeForVisitor() {
+        return !vNashaTrip && !deliveryTrip && !greetTrip && !(quarrel && quarrel.nashaOut);
+      }
+      function seatTaken(s) {
+        for (var i = 0; i < visitors.length; i++) {
+          var v = visitors[i];
+          if (v.seat === s && (v.phase === "enter" || v.phase === "wait" || v.phase === "pickup")) return true;
+        }
+        return false;
+      }
+      function visTargetPool() {
+        return ROOM_WORKERS.filter(function (e) {
+          return e.id !== "nasha" && !e.cafeWorker &&
+            !(cafeTrip && cafeTrip.emp === e) &&
+            !(quarrel && (quarrel.a === e || quarrel.b === e)) &&
+            !visitorHostOf(e);
+        });
+      }
+      function nextWaitingVisitor() {
+        var waiting = visitors.filter(function (v) { return v.phase === "wait"; });
+        if (!waiting.length) return null;
+        waiting.sort(function (a, b) {
+          var ah = a.type === "hurry" ? 0 : 1, bh = b.type === "hurry" ? 0 : 1;
+          return ah - bh || a.id - b.id;
+        });
+        return waiting[0];
+      }
+      function visEnterLine(vis) {
+        var e = vis.target.short;
+        if (vis.type === "discount") return "سمعت إن عندكم خصومات قوية… أنا جاي للخصم 😎💸";
+        if (vis.type === "lost") return "أنا ضايع 😵 وين مكتب " + e + "؟ دوّرت الشركة كلها!";
+        if (vis.type === "hurry") return "بسرعة بسرعة! مستعجل ⏰ موعدي عند " + e + " الحين!";
+        if (vis.type === "trouble") return "وين المسؤول؟! معاملتي متأخرة من الصبح 😤";
+        return "السلام عليكم! عندي معاملة عند " + e + " 👋";
+      }
+      function visWaitLine(vis) {
+        if (vis.type === "hurry") return ["طال الانتظار! ⏰", "بسرعة يا جماعة! 😖", "موعدي بيروح عليّ! ⏰"][vis.id % 3];
+        if (vis.type === "lost") return vis.id % 2 ? "أنا في المكان الصح؟ 😵" : "شكلي ضايع صدق… 👀";
+        if (vis.type === "discount") return "الخصم يستاهل الانتظار 😎";
+        if (vis.type === "trouble") return "من الصبح وأنا أنتظر… 😤";
+        return vis.id % 2 ? "شركة مرتّبة، الانتظار ما يضر 😌" : "…ينتظر دوره بهدوء ☕";
+      }
+      function visTalkLines(vis) {
+        var e = vis.target.short;
+        if (vis.type === "discount") return [
+          ["v", "أقولك يا " + e + "… ما عندكم خصم للزباين الطيّبين؟ 😎"],
+          ["e", "الخصومات عند الإدارة… بس عشان خاطرك: خصم ١٥٪ 🤝"],
+          ["v", "١٥؟ كنت أبي ٥٠… بس تمام، رضيت 😄 يعطيك العافية!"]
+        ];
+        if (vis.type === "lost") return [
+          ["v", "أخيراً لقيت المكتب! دوّرت الشركة كلها 😅"],
+          ["e", "حياك الله — ناشع وصّلك للمكان الصح، شو معاملتك؟"],
+          ["v", "خلّصتها بثواني! شكراً لكم 🙏⭐"]
+        ];
+        if (vis.type === "hurry") return [
+          ["v", "بسرعة بسرعة أرجوك! مستعجل ⏰"],
+          ["e", "حاضر حاضر — معاملتك جاهزة، تفضّل ✅"],
+          ["v", "أسرع خدمة شفتها في حياتي! شكراً 🏃💨"]
+        ];
+        return [
+          ["v", "السلام عليكم، عندي معاملة عندك يا " + e + " 👋"],
+          ["e", "وعليكم السلام — حياك الله، معاملتك جاهزة ✅"],
+          ["v", "خدمة محترمة وسريعة ⭐ يعطيكم العافية!"]
+        ];
+      }
+      var VIS_ARGUE_LINES = [
+        ["v", "ليش معاملتي متأخرة؟! أنتظر من الصبح! 😤"],
+        ["e", "يا أخوي، المعاملات تمشي بالدور… 😠"],
+        ["v", "الدور؟! أنا زبون مهم وعندي أشغال! 😤"],
+        ["e", "وكل زباينا مهمين — بس الصوت العالي ما يفيد! 😠"],
+        ["v", "بشتكي للمدير نفسه! 😤"],
+        ["e", "المدير موجود… بس خلّنا نتفاهم بالهدوء! 😠"]
+      ];
+      function spawnVisitor() {
+        if (visitors.length >= 5) return;
+        var seat = null;
+        for (var i = 0; i < VIS_WAIT_SEATS.length; i++) if (!seatTaken(VIS_WAIT_SEATS[i])) { seat = VIS_WAIT_SEATS[i]; break; }
+        if (!seat) return;
+        var pool = visTargetPool();
+        if (!pool.length) return;
+        var roll = Math.random();
+        var type = "normal";
+        if (!visTrouble && troubleCooldown <= 0 && roll < 0.14) type = "trouble";
+        else if (roll < 0.32) type = "discount";
+        else if (roll < 0.50) type = "lost";
+        else if (roll < 0.68) type = "hurry";
+        var target;
+        var ibrahim = empById("ibrahim");
+        if (type === "discount" && ibrahim && pool.indexOf(ibrahim) >= 0) target = ibrahim;
+        else target = pool[Math.floor(Math.random() * pool.length)];
+        var name = null;
+        for (var n = 0; n < VIS_NAMES.length; n++) {
+          var cand = VIS_NAMES[(visSeq + n) % VIS_NAMES.length];
+          var used = false;
+          visitors.forEach(function (v) { if (v.name === cand) used = true; });
+          if (!used) { name = cand; break; }
+        }
+        if (!name) name = VIS_NAMES[visSeq % VIS_NAMES.length];
+        visSeq++;
+        var fake = { id: "vis" + visSeq, name: name, short: name, status: "working",
+          shirt: VIS_SHIRTS[visSeq % VIS_SHIRTS.length], skin: VIS_SKINS[visSeq % VIS_SKINS.length], pos: { x: 0, z: 13.4 } };
+        var g = makePerson(fake);
+        g.position.set(0, 0, 13.4);
+        var anchor = new THREE.Object3D(); anchor.position.set(0, 2.0, 0); g.add(anchor);
+        fake._person = g; fake._anchor = anchor; fake._baseY = 0;
+        scene.add(g);
+        var side = seat.x < 0 ? -2.7 : 2.7;
+        var vis = { id: visSeq, type: type, name: name, target: target, seat: seat, fake: fake, group: g,
+          phase: "enter", seg: 0,
+          path: [ { x: 0, z: 13.4 }, { x: 0, z: 12.55 }, { x: side, z: 11.05 }, { x: seat.x, z: 10.95 }, { x: seat.x, z: seat.z } ],
+          waitBubbleTimer: 5 + Math.random() * 5, lineTimer: 0, lineIdx: 0, lines: null, argueLines: null, prevEmpStatus: null };
+        visitors.push(vis);
+        setVisStatus("🚪 دخل مراجع جديد من الباب: " + name + " — رايح يقعد في صالة الانتظار، وناشع بيستقبله ويوديه لمكتب " + target.short + ".");
+      }
+      function moveVisitor(vis, dt, t) {
+        var target = vis.path[vis.seg + 1];
+        if (!target) return true;
+        var p = vis.group.position;
+        var dx = target.x - p.x, dz = target.z - p.z;
+        var dist = Math.hypot(dx, dz);
+        var step = (vis.type === "hurry" ? 5.1 : 4.2) * dt;
+        if (dist <= step) { p.x = target.x; p.z = target.z; vis.seg++; }
+        else {
+          p.x += (dx / dist) * step; p.z += (dz / dist) * step;
+          vis.group.rotation.y = Math.atan2(dx, dz);
+        }
+        p.y = reduceMotion ? 0 : Math.abs(Math.sin(t * 9 + vis.id * 1.3)) * 0.055;
+        return vis.seg >= vis.path.length - 1;
+      }
+      function nashaToSeatTrip(seat) {
+        var p = nashaEmp._person.position;
+        return { emp: nashaEmp, seg: 0, path: [
+          { x: p.x, z: p.z }, ringPt(p.x, p.z), { x: 0, z: 9.5 }, { x: seat.x, z: seat.z - 1.4 }
+        ] };
+      }
+      function sendNashaHome() {
+        vNashaTrip = tripHomeArc(nashaEmp);
+        vNashaJob = { kind: "return" };
+      }
+      function snapNashaHome() {
+        nashaEmp._person.position.set(nashaEmp.pos.x, nashaEmp._baseY, nashaEmp.pos.z);
+        nashaEmp._person.rotation.y = nashaEmp.homeRot || 0;
+        followPerson(nashaEmp);
+      }
+      function startEscort(vis) {
+        var np = nashaEmp._person.position, vp = vis.group.position;
+        nashaEmp._person.rotation.y = Math.atan2(vp.x - np.x, vp.z - np.z);
+        vis.group.rotation.y = Math.atan2(np.x - vp.x, np.z - vp.z);
+        showBubble(nashaEmp, "حياك الله يا " + vis.name + "! أنا ناشع 🚶 أوصلك لمكتب " + vis.target.short + " — اتبعني!", 3400);
+        vis.phase = "toOffice";
+        vNashaTrip = tripToRoom(nashaEmp, vis.target);
+        vNashaJob = { kind: "escort", vis: vis };
+        setVisStatus("🚶 ناشع يوصّل " + vis.name + " إلى مكتب " + vis.target.short + "…");
+      }
+      function arriveAtOffice(vis) {
+        var p = vis.group.position;
+        vis.phase = "approach"; vis.seg = 0;
+        var inside = insideOf(vis.target);
+        vis.path = [ { x: p.x, z: p.z }, inside ];
+        sendNashaHome();
+      }
+      function startVisTalk(vis) {
+        if (vis.type === "trouble") {
+          vis.phase = "argue";
+          vis.argueLines = VIS_ARGUE_LINES;
+          vis.lineIdx = 0; vis.lineTimer = 0.4;
+          vis.prevEmpStatus = vis.target.status;
+          setStatus(vis.target, "angry");
+          visTrouble = { vis: vis, emp: vis.target, autoTimer: 42, nashaCalled: false };
+          if (visActionsEl) visActionsEl.hidden = false;
+          addBubble("them", "😤 مشكلة عند مكتب " + vis.target.short + "!", "المراجع " + vis.name + " رفع صوته على " + vis.target.short + " وبدت مشادة كلامية بينهم — تدخّل بنفسك يا مدير من شريط المراجعين تحت المكتب، أو خلّ ناشع يهدّي الوضع 🕊️");
+          setVisStatus("😤 مشادة كلامية بين المراجع " + vis.name + " و" + vis.target.short + " عند مكتبه! تدخّل يا مدير، أو خلّ ناشع يهدّي الوضع.");
+          setCafeText("😤 مشكلة في الشركة! مراجع يتشاجر مع " + vis.target.short + " — فقاعات غضب فوق روسهم، والمدير يقدر يتدخل أو ناشع يهدّي الوضع.");
+        } else {
+          vis.phase = "talk";
+          vis.lines = visTalkLines(vis);
+          vis.lineIdx = 0; vis.lineTimer = 0.5;
+          setVisStatus("📋 " + vis.name + " وصل مكتب " + vis.target.short + " — المعاملة تمشي الحين…");
+        }
+      }
+      function faceVisParty(vis) {
+        var vp = vis.group.position, ep = vis.target._person.position;
+        vis.target._person.rotation.y = Math.atan2(vp.x - ep.x, vp.z - ep.z);
+        vis.group.rotation.y = Math.atan2(ep.x - vp.x, ep.z - vp.z);
+        if (vis.phase === "calmTalk" && nashaEmp) {
+          var np = nashaEmp._person.position;
+          nashaEmp._person.rotation.y = Math.atan2(vp.x - np.x, vp.z - np.z);
+        }
+      }
+      function finishVisit(vis) {
+        visServed++; visRep++;
+        if (vis.prevEmpStatus) { setStatus(vis.target, vis.prevEmpStatus === "angry" ? "working" : vis.prevEmpStatus); vis.prevEmpStatus = null; }
+        vis.target._person.rotation.y = vis.target.homeRot || 0;
+        renderVisBar();
+        setVisStatus("⭐ طلع " + vis.name + " مبسوط من عند " + vis.target.short + " — مراجعين اليوم: " + visArNum(visServed) + "، وسمعة الشركة ترتفع من خدمة المراجعين.");
+        if (visServed === 1) addBubble("them", "🚶 أول مراجع اليوم انخدم", "استقبل ناشع المراجع " + vis.name + " من الباب، قعّده في الصالة، ووصّله لمكتب " + vis.target.short + " — وطلع مبسوط. خدمة المراجعين ترفع سمعة الشركة ⭐");
+        if (visServed % 10 === 0) {
+          addBubble("them", "⭐ سمعة الشركة ترتفع!", "خدمت الشركة " + visServed + " مراجع اليوم — السمعة الطيبة من خدمة المراجعين حرّكت السوق لصالح محفظة الشركة 📈");
+          if (window.__tradeBoost) window.__tradeBoost(2);
+        }
+        showBubble(vis.fake, "مع السلامة! شركة محترمة 👋⭐", 2600);
+        var p = vis.group.position;
+        var side = p.x < 0 ? -2.7 : 2.7;
+        vis.phase = "leave"; vis.seg = 0;
+        vis.path = [ { x: p.x, z: p.z }, doorFrontOf(vis.target), ringPt(p.x, p.z), { x: 0, z: 9.5 }, { x: side, z: 11.05 }, { x: 0, z: 12.55 }, { x: 0, z: 13.8 } ];
+      }
+      function resolveVisTrouble(mode) {
+        if (!visTrouble) return;
+        var vis = visTrouble.vis, emp = visTrouble.emp;
+        if (visActionsEl) visActionsEl.hidden = true;
+        if (mode === "ceo") {
+          if (vNashaJob && vNashaJob.kind === "calmGo") sendNashaHome();
+          visTrouble = null; troubleCooldown = 50;
+          showBubble(ceoEmp, "هدوء يا جماعة! 😠 أنا المدير — المشكلة تنحل بالكلام الطيّب، ومعاملتك تخلص الحين.", 4600);
+          addBubble("them", "🚨 المدير تدخّل في مشكلة مراجع", "نزلت بنفسك يا مدير وهدّيت المشادة بين المراجع " + vis.name + " و" + emp.short + " — المراجع اعتذر والموظف رضي، والسمعة ارتفعت ⭐");
+          setVisStatus("🚨 تدخّلت يا مدير وهدّيت المشادة عند مكتب " + emp.short + " — المراجع يعتذر الحين وبيطلع راضي.");
+          vis.phase = "ceoTalk";
+          vis.lines = [ ["v", "…تمام يا مدير، آسف على الصوت 🙏"], ["e", "وإحنا بخدمتك دايماً — معاملتك جاهزة ✅"] ];
+          vis.lineIdx = 0; vis.lineTimer = 1.8;
+        } else {
+          visTrouble.nashaCalled = true;
+          addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "🕊️ ناشع بيتحرك يهدّي المشادة بين المراجع " + vis.name + " و" + emp.short + " — عنده أسلوب يروّق أعنف زبون 😄");
+          setVisStatus("🕊️ ناشع رايح يهدّي الوضع عند مكتب " + emp.short + " أول ما يفضى…");
+        }
+      }
+      var visCeoBtn = document.getElementById("visCeoBtn");
+      if (visCeoBtn) visCeoBtn.addEventListener("click", function () { resolveVisTrouble("ceo"); });
+      var visNashaBtn = document.getElementById("visNashaBtn");
+      if (visNashaBtn) visNashaBtn.addEventListener("click", function () { resolveVisTrouble("nasha"); });
+      function startCalmTalk(vis) {
+        visTrouble = null; troubleCooldown = 50;
+        vis.phase = "calmTalk";
+        vis.lines = [
+          ["n", "يا جماعة صلّوا على النبي 🕊️ المشاكل تنحل بالهدوء — والقهوة عليّ من المقهى!"],
+          ["v", "…طيب، هديت 😅 آسف على الصوت، كنت مستعجل بس"],
+          ["e", "حياك الله — نشوف معاملتك الحين وتخلص بسرعة 🤝"]
+        ];
+        vis.lineIdx = 0; vis.lineTimer = 0.5;
+        vNashaJob = { kind: "calmTalk" };
+        addBubble("them gossip", "ناشع — مراسل الشركة 🗞️", "🕊️ ناشع وصل عند " + vis.target.short + " وهدّى الوضع بكلمتين وقهوة — المراجع اعتذر والموظف رضي، والسمعة ارتفعت ⭐");
+        setVisStatus("🕊️ ناشع يهدّي الوضع عند مكتب " + vis.target.short + "…");
+      }
+      function clearVisitors() {
+        visitors.forEach(function (vis) { hideBubble(vis.fake); scene.remove(vis.group); });
+        visitors = [];
+        visTrouble = null;
+        vNashaTrip = null; vNashaJob = null;
+        visSpawnTimer = 8;
+        if (visActionsEl) visActionsEl.hidden = true;
+      }
+      function updateVisitors(dt, t) {
+        visSpawnTimer -= dt;
+        if (troubleCooldown > 0) troubleCooldown -= dt;
+        if (visSpawnTimer <= 0) { spawnVisitor(); visSpawnTimer = 12 + Math.random() * 8; }
+        /* ناشع: رحلات الاستقبال والمرافقة والتهدئة */
+        if (vNashaTrip) {
+          if (moveAlong(vNashaTrip, dt, t)) {
+            var job = vNashaJob; vNashaTrip = null; vNashaJob = null;
+            if (job) {
+              if (job.kind === "pickup") startEscort(job.vis);
+              else if (job.kind === "escort") arriveAtOffice(job.vis);
+              else if (job.kind === "return") snapNashaHome();
+              else if (job.kind === "calmGo") startCalmTalk(job.vis);
+            }
+          }
+        } else if (!vNashaJob) {
+          if (visTrouble && visTrouble.nashaCalled && nashaFreeForVisitor()) {
+            var tv = visTrouble.vis;
+            vNashaTrip = tripToRoom(nashaEmp, tv.target);
+            vNashaJob = { kind: "calmGo", vis: tv };
+            setVisStatus("🕊️ ناشع تحرّك يهدّي الوضع عند مكتب " + tv.target.short + "…");
+          } else if (nashaFreeForVisitor()) {
+            var next = nextWaitingVisitor();
+            if (next) {
+              next.phase = "pickup";
+              vNashaTrip = nashaToSeatTrip(next.seat);
+              vNashaJob = { kind: "pickup", vis: next };
+              setVisStatus("🚶 ناشع رايح يستقبل " + next.name + " من صالة الانتظار…");
+            }
+          }
+        }
+        /* تحديث كل مراجع حسب مرحلته */
+        for (var i = visitors.length - 1; i >= 0; i--) {
+          var vis = visitors[i];
+          if (vis.phase === "enter") {
+            if (moveVisitor(vis, dt, t)) {
+              vis.phase = "wait";
+              vis.group.rotation.y = Math.PI;
+              vis.group.position.y = 0;
+              showBubble(vis.fake, visEnterLine(vis), 3800);
+              vis.waitBubbleTimer = 6 + Math.random() * 5;
+              setVisStatus("🪑 " + vis.name + " قعد في صالة الانتظار — دوره بيجي، وناشع بيستقبله ويوديه لمكتب " + vis.target.short + ".");
+            }
+          } else if (vis.phase === "wait") {
+            if (vis.type === "lost" && !reduceMotion) vis.group.userData.head.rotation.y = Math.sin(t * 0.9 + vis.id * 2) * 0.35;
+            vis.waitBubbleTimer -= dt;
+            if (vis.waitBubbleTimer <= 0) {
+              showBubble(vis.fake, visWaitLine(vis), 2600);
+              vis.waitBubbleTimer = vis.type === "hurry" ? 5.5 : 10 + Math.random() * 5;
+            }
+          } else if (vis.phase === "pickup") {
+            var np0 = nashaEmp._person.position, vp0 = vis.group.position;
+            vis.group.rotation.y = Math.atan2(np0.x - vp0.x, np0.z - vp0.z);
+          } else if (vis.phase === "toOffice") {
+            var np = nashaEmp._person.position, vp = vis.group.position;
+            var dx = np.x - vp.x, dz = np.z - vp.z, d = Math.hypot(dx, dz);
+            if (d > 1.15) {
+              var step = 5.0 * dt;
+              if (d <= step) { vp.x = np.x; vp.z = np.z; }
+              else { vp.x += (dx / d) * step; vp.z += (dz / d) * step; }
+              vis.group.rotation.y = Math.atan2(dx, dz);
+              vp.y = reduceMotion ? 0 : Math.abs(Math.sin(t * 9 + vis.id * 1.3)) * 0.055;
+            }
+          } else if (vis.phase === "approach") {
+            if (moveVisitor(vis, dt, t)) { vis.group.position.y = 0; startVisTalk(vis); }
+          } else if (vis.phase === "talk" || vis.phase === "ceoTalk" || vis.phase === "calmTalk") {
+            faceVisParty(vis);
+            vis.lineTimer -= dt;
+            if (vis.lineTimer <= 0) {
+              if (vis.lineIdx < vis.lines.length) {
+                var L = vis.lines[vis.lineIdx++];
+                var spk = L[0] === "e" ? vis.target : (L[0] === "n" ? nashaEmp : vis.fake);
+                showBubble(spk, L[1], 2300);
+                vis.lineTimer = 2.3;
+              } else {
+                var donePhase = vis.phase;
+                finishVisit(vis);
+                if (donePhase === "calmTalk") sendNashaHome();
+              }
+            }
+          } else if (vis.phase === "argue") {
+            faceVisParty(vis);
+            if (!reduceMotion) {
+              var arms = vis.group.userData.arms;
+              arms[0].rotation.x = -0.9 + Math.sin(t * 10 + vis.id) * 0.45;
+              arms[1].rotation.x = -0.9 + Math.cos(t * 10 + vis.id) * 0.45;
+              vis.target._arms[0].rotation.x = -0.9 + Math.cos(t * 10 + 1) * 0.45;
+              vis.target._arms[1].rotation.x = -0.9 + Math.sin(t * 10 + 1) * 0.45;
+            }
+            vis.lineTimer -= dt;
+            if (vis.lineTimer <= 0) {
+              var AL = vis.argueLines[vis.lineIdx % vis.argueLines.length]; vis.lineIdx++;
+              showBubble(AL[0] === "e" ? vis.target : vis.fake, AL[1], 2300, "angry");
+              vis.lineTimer = 2.4;
+            }
+            if (visTrouble && visTrouble.vis === vis && !visTrouble.nashaCalled) {
+              visTrouble.autoTimer -= dt;
+              if (visTrouble.autoTimer <= 0) {
+                resolveVisTrouble("nasha");
+                setVisStatus("🕊️ طال الجدال عند مكتب " + vis.target.short + " — ناشع تدخّل من نفسه ورايح يهدّي الوضع…");
+              }
+            }
+          } else if (vis.phase === "leave") {
+            if (moveVisitor(vis, dt, t)) {
+              hideBubble(vis.fake);
+              scene.remove(vis.group);
+              visitors.splice(i, 1);
+            }
+          }
+        }
+      }
+      renderVisBar();
 
       /* ---------- مالية الشركة: رصيد ورواتب ومصاريف تشغيل (محاكاة للضحك بالريال العماني) ---------- */
       var SALARIES = { mansour: 450, ghaboush: 420, ibrahim: 480, khashae: 520, nasha: 380, marhoun: 430, shokolata: 350, shloul: 470 };
@@ -3132,7 +3582,7 @@
       var ceoReturning = false;
       var ceoTrip = null;
       function ceoGroundY(x, z) {
-        return (x >= -5.7 && x <= 5.7 && z >= -12.0 && z <= -7.1) ? 0.18 : 0;
+        return (x >= -5.7 && x <= 5.7 && z >= -17.0 && z <= -12.1) ? 0.18 : 0;
       }
       function syncCeo() {
         ceoEmp.pos.x = ceoEmp._person.position.x;
@@ -3211,8 +3661,8 @@
           return;
         }
         var speed = 4.6;
-        p.x = Math.max(-15.8, Math.min(15.8, p.x + dx * speed * dt));
-        p.z = Math.max(-11.2, Math.min(24.8, p.z + dz * speed * dt));
+        p.x = Math.max(-22.8, Math.min(22.8, p.x + dx * speed * dt));
+        p.z = Math.max(-16.2, Math.min(24.8, p.z + dz * speed * dt));
         ceoEmp._person.rotation.y = Math.atan2(dx, dz);
         if (!ceoWalking) {
           ceoWalking = true;
@@ -3233,7 +3683,7 @@
         renderer.setSize(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        if (w / h < 0.9 && cam.radius === HOME.radius && !camGoal) { cam.radius = 54; cam.phi = 1.03; }
+        if (w / h < 0.9 && cam.radius === HOME.radius && !camGoal) { cam.radius = 66; cam.phi = 1.03; }
       }
       new ResizeObserver(resize).observe(stage);
       resize();
@@ -3251,7 +3701,7 @@
         var g = new THREE.Group(); scene.add(g);
         var wallM = M(0xf2f8ff, 0.95);
         var slab = box(28, 0.66, 11, M(0xd9c9a8, 0.9), 0, -0.33, 20.1, g); slab.castShadow = false;
-        var walk = box(2.4, 0.66, 2.6, M(0xc9b489, 0.9), 3.9, -0.33, 13.3, g); walk.castShadow = false;
+        var walk = box(2.4, 0.66, 2.0, M(0xc9b489, 0.9), 3.9, -0.33, 13.6, g); walk.castShadow = false;
         // الجدار الشمالي — الباب في النص عند x=3.9 بمحاذاة ممر المشاة وباب الشركة الجنوبي
         box(16.7, 2.3, 0.14, wallM, -5.65, 1.15, 14.75, g);
         box(8.9, 2.3, 0.14, wallM, 9.55, 1.15, 14.75, g);
@@ -3345,7 +3795,7 @@
         return "sleep";
       }
       function isWorkPhase(p) { return p === "work-am" || p === "work-pm"; }
-      function sidePtFor(x) { return x < 0 ? { x: -6.9, z: 2.6 } : { x: 6.9, z: 2.6 }; }
+      function sidePtFor(x) { return x < 0 ? { x: -9.2, z: 2.6 } : { x: 9.2, z: 2.6 }; }
       function housingPath(emp, dest) {
         var p = emp._person.position;
         return [
@@ -3403,6 +3853,7 @@
         cafeTrip = null; cafeCountdown = 25;
         if (quarrel) { quarrel = null; if (peaceBtn) peaceBtn.hidden = true; }
         deliveryTrip = null; greetTrip = null; greetPending = false;
+        clearVisitors();
         shiftTrips.length = 0;
         ROOM_WORKERS.forEach(function (emp, idx) {
           wakeUp(emp);
@@ -3519,12 +3970,13 @@
             updateMessenger(dt, t);
             updateGreetTrip(dt, t);
             updateQuarrel(dt, t);
+            updateVisitors(dt, t);
           }
           updateShiftTrips(dt, t);
           updateFinance(dt);
           updateCeoWalk(dt, t);
           updateInspector(dt, t);
-          if (cctv.on) { cam.theta = 0.785; cam.phi = 1.08; cam.radius = 29; cam.tx = 0; cam.ty = 0.8; cam.tz = -2; camGoal = null; spinLeft = 0; }
+          if (cctv.on) { cam.theta = 0.785; cam.phi = 1.08; cam.radius = 40; cam.tx = 0; cam.ty = 0.8; cam.tz = -2; camGoal = null; spinLeft = 0; }
           updateBubbles();
           applyCam();
           renderer.render(scene, camera);
