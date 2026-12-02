@@ -589,6 +589,13 @@
       .feat-bar.jail { border-color: #b91c1c; background: #fef2f2; }
       @media (prefers-color-scheme: dark) { .feat-bar.jail { background: #2b1616; } }
       .agenda-list { margin: 0 0 6px; padding: 0 20px 0 0; line-height: 2.05; font-size: 14.5px; font-weight: 600; }
+      .meet-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+      .meet-chip {
+        border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 999px; padding: 8px 16px; min-height: 40px; font-weight: 700; font-size: 14px; cursor: pointer;
+      }
+      .meet-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #231303; }
+      .meet-pick-count { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 2px; }
       .eom-box { margin-bottom: 14px; border: 2px solid var(--gold); background: var(--gold-soft); }
       .eom-now { font-size: 17px; margin: 4px 0 6px; }
       .eom-now b { color: #92400e; }
@@ -1066,7 +1073,7 @@
 
       <section class="block" data-page="meet" hidden aria-label="غرفة الاجتماعات">
         <h2>📋 غرفة الاجتماعات</h2>
-        <p class="lead">غرفة اجتماعات حقيقية داخل المكتب ثلاثي الأبعاد — طاولة طويلة وكراسٍ حولها في الركن الجنوبي الغربي من الشركة. ادعُ الفريق لاجتماع، والمدير التنفيذي نفسه يمشي من مكتبه ويقعد على رأس الطاولة ويرأس الاجتماع، والموظفون يمشون من مكاتبهم ويقعدون حوله، ويدور بينهم نقاش بالذكاء الاصطناعي عبر الخادم المشترك (نفس محرك المحكمة والعيادة) — وإذا الخادم مشغول، عندهم كلام جاهز ما يوقف الاجتماع. وتقدر بعد تكتب موضوع اجتماعك بنفسك، ويدور النقاش كله عنه.</p>
+        <p class="lead">غرفة اجتماعات حقيقية داخل المكتب ثلاثي الأبعاد — طاولة طويلة وكراسٍ حولها في الركن الجنوبي الغربي من الشركة. ادعُ الفريق لاجتماع، والمدير التنفيذي نفسه يمشي من مكتبه ويقعد على رأس الطاولة ويرأس الاجتماع، والموظفون يمشون من مكاتبهم ويقعدون حوله، ويدور بينهم نقاش بالذكاء الاصطناعي عبر الخادم المشترك (نفس محرك المحكمة والعيادة) — وإذا الخادم مشغول، عندهم كلام جاهز ما يوقف الاجتماع. وتقدر بعد تكتب موضوع اجتماعك بنفسك، ويدور النقاش كله عنه. وتقدر بعد تختار مين يحضر الاجتماع: تدعو الفريق كله، أو تختار بالاسم الموظفين اللي عندهم المشكلة بس — واللي ما تختارهم يبقون في مكاتبهم يكملون شغلهم.</p>
         <div class="comm">
           <div class="comm-box">
             <div class="comm-label">📌 جدول أعمال الاجتماع الطارئ اليوم:</div>
@@ -1079,6 +1086,13 @@
             </ul>
             <div class="comm-label" style="margin-top:16px">✍️ أو اجتماع بموضوع من عندك يا مدير — اكتب الموضوع وابدأ النقاش:</div>
             <input class="court-input" id="meetTopicInput" type="text" maxlength="140" placeholder="اكتب موضوع الاجتماع هنا… مثال: خطة لزيادة مبيعات الشركة" aria-label="موضوع الاجتماع" />
+            <div class="comm-label" style="margin-top:16px">👥 مين يحضر الاجتماع؟ اختر الموظفين اللي عندهم المشكلة — أو ادعُ الكل:</div>
+            <div class="comm-actions">
+              <button type="button" class="mini-btn ok" id="meetAllBtn">✅ دعوة الكل</button>
+              <button type="button" class="mini-btn" id="meetNoneBtn">🚫 إلغاء اختيار الكل</button>
+            </div>
+            <div class="meet-pick" id="meetPick" role="group" aria-label="اختيار حضور الاجتماع"></div>
+            <div class="meet-pick-count" id="meetPickCount" role="status"></div>
             <div class="comm-actions">
               <button type="button" class="btn-gold" id="meetStartBtn">📋 بدء اجتماع طارئ — ادعُ الفريق</button>
               <button type="button" class="btn-gold" id="meetCustomBtn">✍️ ابدأ اجتماعاً بموضوعي</button>
@@ -1090,7 +1104,7 @@
           <div class="comm-box">
             <div class="comm-label">🗣️ محضر الاجتماع — حوار الفريق حول الطاولة</div>
             <div class="court-log" id="meetLog">
-              <div class="feed-empty" id="meetLogEmpty">ما انعقد اجتماع بعد.<br />اضغط «بدء اجتماع طارئ»، أو اكتب موضوعك واضغط «ابدأ اجتماعاً بموضوعي» — وشوف المدير والفريق يتحركون لغرفة الاجتماعات ويدور النقاش جدّامك.</div>
+              <div class="feed-empty" id="meetLogEmpty">ما انعقد اجتماع بعد.<br />اختر مين يحضر من قائمة الحضور (أو ادعُ الكل)، وبعدها اضغط «بدء اجتماع طارئ»، أو اكتب موضوعك واضغط «ابدأ اجتماعاً بموضوعي» — وشوف المدير والمدعوين يتحركون لغرفة الاجتماعات ويدور النقاش جدّامك.</div>
             </div>
           </div>
         </div>
@@ -1392,9 +1406,41 @@
       ground.rotation.x = -Math.PI / 2; ground.position.y = -0.33; scene.add(ground);
 
       var wallMat = M(0xf2f8ff, 0.95);
-      box(48.6, 3.4, 0.3, wallMat, 0, 1.7, -17.15);            // back wall
-      box(0.3, 3.4, 29.9, wallMat, -24.15, 1.7, -2.2);         // left wall
-      box(0.3, 3.4, 29.9, wallMat, 24.15, 1.7, -2.2);          // right wall
+      /* جدران الشركة الخارجية — مبنى واحد موحّد: الجدار الشمالي فيه بابان
+         (باب الجيم غرباً وباب المسبح شرقاً) يفتحان على جناح المرافق الشمالي،
+         والجدار الغربي فيه باب الحديقة، والجدار الشرقي فيه باب المواقف —
+         كل قسم من أقسام الشركة يوصل للثاني بباب، لا بحائط مصمت */
+      var doorPostMat = M(0x27364d, 0.5);
+      // الجدار الشمالي: ثلاث قطع بينها باب الجيم (x=-7) وباب المسبح (x=7)
+      box(16.2, 3.4, 0.3, wallMat, -16.2, 1.7, -17.15);
+      box(11.8, 3.4, 0.3, wallMat, 0, 1.7, -17.15);
+      box(16.2, 3.4, 0.3, wallMat, 16.2, 1.7, -17.15);
+      box(2.2, 0.9, 0.3, wallMat, -7, 2.95, -17.15);   // عتبة باب الجيم
+      box(2.2, 0.9, 0.3, wallMat, 7, 2.95, -17.15);    // عتبة باب المسبح
+      box(0.18, 2.5, 0.34, doorPostMat, -8.15, 1.25, -17.15);
+      box(0.18, 2.5, 0.34, doorPostMat, -5.85, 1.25, -17.15);
+      box(0.18, 2.5, 0.34, doorPostMat, 5.85, 1.25, -17.15);
+      box(0.18, 2.5, 0.34, doorPostMat, 8.15, 1.25, -17.15);
+      var gymDoorSign = makeSign("باب الجيم 🏋️", 2.2, 0.6, "#1e293b", "#fecaca", "#dc2626", 44);
+      gymDoorSign.position.set(-7, 2.95, -16.96); scene.add(gymDoorSign);
+      var poolDoorSign = makeSign("باب المسبح 🏊", 2.2, 0.6, "#1e293b", "#bae6fd", "#0284c7", 44);
+      poolDoorSign.position.set(7, 2.95, -16.96); scene.add(poolDoorSign);
+      // الجدار الغربي: قطعتان بينهما باب الحديقة (z=0)
+      box(0.3, 3.4, 15.15, wallMat, -24.15, 1.7, -9.575);
+      box(0.3, 3.4, 10.75, wallMat, -24.15, 1.7, 7.375);
+      box(0.3, 0.9, 4.0, wallMat, -24.15, 2.95, 0);    // عتبة باب الحديقة
+      box(0.34, 2.5, 0.18, doorPostMat, -24.15, 1.25, -2.05);
+      box(0.34, 2.5, 0.18, doorPostMat, -24.15, 1.25, 2.05);
+      var gardenDoorSign = makeSign("باب الحديقة 🌳", 2.6, 0.6, "#1e293b", "#bbf7d0", "#16a34a", 44);
+      gardenDoorSign.position.set(-23.96, 2.95, 0); gardenDoorSign.rotation.y = Math.PI / 2; scene.add(gardenDoorSign);
+      // الجدار الشرقي: قطعتان بينهما باب المواقف (z=-2)
+      box(0.3, 3.4, 14.05, wallMat, 24.15, 1.7, -10.125);
+      box(0.3, 3.4, 13.65, wallMat, 24.15, 1.7, 5.925);
+      box(0.3, 0.9, 2.2, wallMat, 24.15, 2.95, -2);    // عتبة باب المواقف
+      box(0.34, 2.5, 0.18, doorPostMat, 24.15, 1.25, -3.15);
+      box(0.34, 2.5, 0.18, doorPostMat, 24.15, 1.25, -0.85);
+      var parkDoorSign = makeSign("باب المواقف 🚗", 2.6, 0.6, "#1e293b", "#eec27a", "#d97706", 44);
+      parkDoorSign.position.set(23.96, 2.95, -2); parkDoorSign.rotation.y = -Math.PI / 2; scene.add(parkDoorSign);
       box(48.6, 0.35, 0.34, M(0xd97706, 0.6), 0, 3.32, -17.15); // gold trim
 
       /* windows on the back wall */
@@ -1879,7 +1925,7 @@
 
       /* ---------- camera controls ---------- */
       var meetingBall = window.__meetingBall || null;
-      var HOME = { theta: 0.52, phi: 0.97, radius: 52, tx: 0, ty: 0.6, tz: -0.6 };
+      var HOME = { theta: 0.52, phi: 0.97, radius: 62, tx: 0, ty: 0.6, tz: -3.5 };
       var cam = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
       var camGoal = null;
       var spinLeft = 0;
@@ -1954,7 +2000,7 @@
         camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.max(12, cam.radius * 0.78), tx: cam.tx, ty: cam.ty, tz: cam.tz };
       });
       document.getElementById("zout").addEventListener("click", function () {
-        camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.min(74, cam.radius * 1.28), tx: cam.tx, ty: cam.ty, tz: cam.tz };
+        camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.min(115, cam.radius * 1.28), tx: cam.tx, ty: cam.ty, tz: cam.tz };
       });
       document.getElementById("zreset").addEventListener("click", function () {
         camGoal = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
@@ -2738,16 +2784,22 @@
           insideOf(target)
         ] };
       }
-      // رحلة رجوع الموظف إلى داخل غرفته عبر الحلقة وبابها
+      // رحلة رجوع الموظف إلى داخل غرفته عبر الحلقة وبابها — وإذا كان راجعاً من
+      // قسم ثانٍ في المبنى الموحّد (الجيم/المسبح شمالاً، الحديقة غرباً، السينما
+      // جنوباً) يمرّ من أبواب الأقسام الرسمية بدل اختراق الجدران
       function tripHomeArc(emp) {
         var p = emp._person.position;
-        return { emp: emp, seg: 0, path: [
-          { x: p.x, z: p.z },
+        var path = [{ x: p.x, z: p.z }];
+        if (p.z < -18) { var dx7 = p.x < 0 ? -7 : 7; path.push({ x: dx7, z: -19.5 }, { x: dx7, z: -13.5 }); }
+        else if (p.x < -25) path.push({ x: -26.5, z: 0 }, { x: -21.5, z: 0 });
+        else if (p.x > 16.5 && p.z > 13) path.push({ x: 19, z: 16.5 }, { x: 19, z: 13.6 }, { x: 19, z: 11 });
+        path.push(
           { x: (emp.pos.x < 0 ? -8.6 : 8.6), z: 5.6 },
           ringPt(emp.pos.x, emp.pos.z),
           doorFrontOf(emp),
           { x: emp.pos.x, z: emp.pos.z }
-        ] };
+        );
+        return { emp: emp, seg: 0, path: path };
       }
 
       /* ---------- café trips: an employee goes for coffee & a break, then returns ---------- */
@@ -3950,7 +4002,7 @@
         renderer.setSize(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        if (w / h < 0.9 && cam.radius === HOME.radius && !camGoal) { cam.radius = 66; cam.phi = 1.03; }
+        if (w / h < 0.9 && cam.radius === HOME.radius && !camGoal) { cam.radius = 84; cam.phi = 1.03; }
       }
       new ResizeObserver(resize).observe(stage);
       resize();
@@ -4066,11 +4118,15 @@
       function sidePtFor(x) { return x < 0 ? { x: -9.2, z: 2.6 } : { x: 9.2, z: 2.6 }; }
       function housingPath(emp, dest) {
         var p = emp._person.position;
-        return [
-          { x: p.x, z: p.z }, ringPt(p.x, p.z), sidePtFor(p.x),
+        // من أي قسم كان فيه الموظف، يخرج من باب قسمه أولاً ثم يدور على الحلقة
+        var path = [{ x: p.x, z: p.z }];
+        if (p.z < -18) { var dx7 = p.x < 0 ? -7 : 7; path.push({ x: dx7, z: -19.5 }, { x: dx7, z: -13.5 }); }
+        else if (p.x < -25) path.push({ x: -26.5, z: 0 }, { x: -21.5, z: 0 });
+        else if (p.x > 16.5 && p.z > 13) path.push({ x: 19, z: 16.5 }, { x: 19, z: 13.6 }, { x: 19, z: 11 });
+        path.push(ringPt(p.x, p.z), sidePtFor(p.x),
           { x: 3.02, z: 8.8 }, { x: 3.9, z: 10.6 }, { x: 3.9, z: 13.4 }, { x: 3.9, z: 16.4 },
-          { x: dest.x, z: dest.z }
-        ];
+          { x: dest.x, z: dest.z });
+        return path;
       }
       function snapHome(emp) {
         return function () {
@@ -4081,12 +4137,16 @@
       }
       function tripFromHousing(emp) {
         var p = emp._person.position;
-        return { emp: emp, seg: 0, onDone: snapHome(emp), path: [
+        var path = [
           { x: p.x, z: p.z },
           { x: 3.9, z: 16.4 }, { x: 3.9, z: 13.4 }, { x: 3.9, z: 10.6 }, { x: 3.02, z: 8.8 },
-          sidePtFor(emp.pos.x), ringPt(emp.pos.x, emp.pos.z), doorFrontOf(emp),
-          { x: emp.pos.x, z: emp.pos.z }
-        ] };
+          sidePtFor(emp.pos.x), ringPt(emp.pos.x, emp.pos.z)
+        ];
+        // موظفا الجيم والمسبح يدخلان قسميهما من بابيهما في الجدار الشمالي
+        if (emp.facility === "gym") path.push({ x: -7, z: -13.5 }, { x: -7, z: -19.5 });
+        else if (emp.facility === "pool") path.push({ x: 7, z: -13.5 }, { x: 7, z: -19.5 });
+        path.push(doorFrontOf(emp), { x: emp.pos.x, z: emp.pos.z });
+        return { emp: emp, seg: 0, onDone: snapHome(emp), path: path };
       }
       function placeAt(emp, p, rot) {
         emp._person.rotation.x = 0;
@@ -6939,6 +6999,40 @@
           meetHistory.push(meta + ": " + text);
           if (meetHistory.length > 14) meetHistory.shift();
         }
+        /* اختيار الحضور: المدير يختار بالاسم الموظفين اللي عندهم المشكلة، أو يدعو الكل — والافتراضي: الكل مدعو */
+        var meetSelected = {};
+        workers().forEach(function (e) { meetSelected[e.id] = true; });
+        var meetPick = $("meetPick"), meetPickCount = $("meetPickCount");
+        function refreshMeetPick() {
+          if (!meetPick) return;
+          var total = 0, sel = 0;
+          Array.prototype.forEach.call(meetPick.children, function (chip) {
+            var on = !!meetSelected[chip.getAttribute("data-emp")];
+            chip.setAttribute("aria-pressed", on ? "true" : "false");
+            total++; if (on) sel++;
+          });
+          if (meetPickCount) meetPickCount.textContent = sel === total
+            ? "المدعوون: الفريق كله — " + arNum(sel) + " موظف 👥"
+            : "المدعوون: " + arNum(sel) + " من " + arNum(total) + " — بس اللي اخترتهم بيحضرون، والباقون يبقون في مكاتبهم.";
+          var sb = $("meetStartBtn"), cb = $("meetCustomBtn");
+          if (sb) sb.textContent = sel === total ? "📋 بدء اجتماع طارئ — ادعُ الفريق" : "📋 بدء اجتماع طارئ — ادعُ المختارين (" + arNum(sel) + ")";
+          if (cb) cb.textContent = sel === total ? "✍️ ابدأ اجتماعاً بموضوعي" : "✍️ ابدأ اجتماعاً بموضوعي — مع المختارين (" + arNum(sel) + ")";
+        }
+        if (meetPick) {
+          workers().forEach(function (emp) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "meet-chip";
+            b.setAttribute("data-emp", emp.id);
+            b.setAttribute("aria-pressed", "true");
+            b.title = emp.role;
+            b.textContent = emp.short;
+            b.addEventListener("click", function () { meetSelected[emp.id] = !meetSelected[emp.id]; refreshMeetPick(); });
+            meetPick.appendChild(b);
+          });
+          refreshMeetPick();
+        }
+        if ($("meetAllBtn")) $("meetAllBtn").addEventListener("click", function () { workers().forEach(function (e) { meetSelected[e.id] = true; }); refreshMeetPick(); });
+        if ($("meetNoneBtn")) $("meetNoneBtn").addEventListener("click", function () { workers().forEach(function (e) { meetSelected[e.id] = false; }); refreshMeetPick(); });
         var AGENDA = "اجتماع طارئ في شركة بو شنب. جدول الأعمال: ١) التحقيق: من سرق قهوة المدير من المطبخ؟ ٢) بند قطو المكتب: هل نعطيه راتباً شهرياً بالسمك؟ ٣) نتائج بطولة غرفة الألعاب. ٤) المتأخرون عن بصمة الدخول. ٥) شلول يشرح ليه اشترى دوجكوين الساعة ٣ الفجر.";
         var MEET_FALLBACK = [
           "أنا عندي نظرية في موضوع قهوة المدير: القطو هو الوحيد اللي يتحرك في الشركة بدون ما حد يحاسبه… بس ما عندي دليل، والقطو محبوب، فخلّونا نسكت.",
@@ -7025,10 +7119,15 @@
         }
         function runDialogue(attendees, topic) {
           var ceoQ = ceoQuestions(topic);
+          var targeted = !!(meeting && meeting.targeted);
           if (topic) {
-            meetLine("judge", "👨‍⚖️ المدير التنفيذي — يفتتح الاجتماع", "السلام عليكم جميعاً. دعيتكم اليوم لاجتماع مهم، والموضوع من اختياري أنا: «" + topic + "». أبغا نقاش جدّي ومفيد من الكل، وكل واحد يجهّز رأيه وخطوته العملية. " + ceoQ[0]);
+            meetLine("judge", "👨‍⚖️ المدير التنفيذي — يفتتح الاجتماع", targeted
+              ? "السلام عليكم. دعيتكم أنتم بالاسم اليوم — مو الفريق كله — لاجتماع مهم، والموضوع من اختياري أنا: «" + topic + "». أبغا نقاش جدّي ومفيد منكم، وكل واحد يجهّز رأيه وخطوته العملية. " + ceoQ[0]
+              : "السلام عليكم جميعاً. دعيتكم اليوم لاجتماع مهم، والموضوع من اختياري أنا: «" + topic + "». أبغا نقاش جدّي ومفيد من الكل، وكل واحد يجهّز رأيه وخطوته العملية. " + ceoQ[0]);
           } else {
-            meetLine("judge", "👨‍⚖️ المدير التنفيذي — يفتتح الاجتماع", "السلام عليكم جميعاً. اجتماعنا الطارئ اليوم عنده جدول أعمال خطير: قهوتي انسرقت، والقطو يطالب براتب سمك، وفي متأخرين عن البصمة. نبدأ: " + ceoQ[0]);
+            meetLine("judge", "👨‍⚖️ المدير التنفيذي — يفتتح الاجتماع", targeted
+              ? "السلام عليكم. دعيتكم أنتم بالذات اليوم — عندنا موضوع يخصّكم أنتم. اجتماعنا الطارئ عنده جدول أعمال خطير: قهوتي انسرقت، والقطو يطالب براتب سمك، وفي متأخرين عن البصمة. نبدأ: " + ceoQ[0]
+              : "السلام عليكم جميعاً. اجتماعنا الطارئ اليوم عنده جدول أعمال خطير: قهوتي انسرقت، والقطو يطالب براتب سمك، وفي متأخرين عن البصمة. نبدأ: " + ceoQ[0]);
           }
           var chain = Promise.resolve();
           attendees.slice(0, 5).forEach(function (emp, i) {
@@ -7064,17 +7163,34 @@
         function startMeeting(topic) {
           if (meeting) { if (meetHint) meetHint.textContent = "في اجتماع شغال الحين — انتظر يخلص أو ارجع بعد شوي."; return; }
           if (!O3.isWork()) { if (meetHint) meetHint.textContent = "الفريق برّا الدوام الحين (بريك/نوم) — الاجتماعات تنعقد وقت الدوام: ٨ص–٢ظ و٥م–١٢ل."; return; }
-          var attendees = workers().filter(function (e) { return freeWorker(e); });
-          if (attendees.length < 3) { if (meetHint) meetHint.textContent = "الفريق مشغول الحين (سجن/إجازات) — جرّب بعد شوي."; return; }
-          if (meetHint) meetHint.textContent = "";
+          var chosen = workers().filter(function (e) { return meetSelected[e.id]; });
+          if (!chosen.length) { if (meetHint) meetHint.textContent = "ما اخترت أحد يا مدير — اختر الموظفين اللي عندهم المشكلة من قائمة الحضور فوق، أو اضغط «دعوة الكل»."; return; }
+          var attendees = chosen.filter(function (e) { return freeWorker(e); });
+          var skipped = chosen.filter(function (e) { return !freeWorker(e); });
+          if (!attendees.length) { if (meetHint) meetHint.textContent = "اللي اخترتهم ما يقدرون يحضرون الحين (سجن/إجازة) — اختر غيرهم أو جرّب بعد شوي."; return; }
+          var targeted = chosen.length < workers().length;
+          if (meetHint) meetHint.textContent = skipped.length
+            ? "تنبيه: " + skipped.map(function (e) { return e.short; }).join("، ") + " ما قدروا يحضرون (سجن/إجازة) — الاجتماع بيبدأ بالباقين."
+            : "";
           var ceo = O3.ceoEmp || null;
-          meeting = { attendees: attendees, arrived: 0, topic: topic || null, ceoArrived: !ceo, started: false };
+          meeting = { attendees: attendees, arrived: 0, topic: topic || null, ceoArrived: !ceo, started: false, targeted: targeted };
+          var names = attendees.map(function (e) { return e.short; }).join("، ");
           if (topic) {
-            feed("them", "📋 اجتماع برئاسة المدير: «" + topic + "»", "المدير التنفيذي دعا الفريق لغرفة الاجتماعات ويمشي بنفسه من مكتبه ليرأس النقاش حول الموضوع اللي اختاره: «" + topic + "». الكل تحرك من مكتبه!");
-            window.__newsPush("📋 اجتماع برئاسة المدير في شركة بو شنب", "المدير التنفيذي يعقد اجتماعاً بموضوع من اختياره: «" + topic + "» — والفريق كله متجه لغرفة الاجتماعات، والمدير على رأس الطاولة.");
+            if (targeted) {
+              feed("them", "📋 اجتماع خاص برئاسة المدير: «" + topic + "»", "المدير التنفيذي دعا بالاسم: " + names + " — ويمشي بنفسه من مكتبه ليرأس النقاش حول الموضوع اللي اختاره: «" + topic + "». المدعوون تحركوا من مكاتبهم، والباقون يكملون شغلهم!");
+              window.__newsPush("📋 اجتماع خاص برئاسة المدير في شركة بو شنب", "المدير التنفيذي يعقد اجتماعاً بموضوع من اختياره: «" + topic + "» — والمدعوون بالاسم فقط: " + names + ".");
+            } else {
+              feed("them", "📋 اجتماع برئاسة المدير: «" + topic + "»", "المدير التنفيذي دعا الفريق لغرفة الاجتماعات ويمشي بنفسه من مكتبه ليرأس النقاش حول الموضوع اللي اختاره: «" + topic + "». الكل تحرك من مكتبه!");
+              window.__newsPush("📋 اجتماع برئاسة المدير في شركة بو شنب", "المدير التنفيذي يعقد اجتماعاً بموضوع من اختياره: «" + topic + "» — والفريق كله متجه لغرفة الاجتماعات، والمدير على رأس الطاولة.");
+            }
           } else {
-            feed("them", "📋 اجتماع طارئ في الشركة!", "المدير دعا الفريق لغرفة الاجتماعات ويمشي بنفسه من مكتبه ليرأس الاجتماع — جدول الأعمال: سرقة قهوة المدير، راتب القطو بالسمك، والمتأخرون عن البصمة. الكل تحرك من مكتبه!");
-            window.__newsPush("📋 اجتماع طارئ يعصف بشركة بو شنب", "جدول الأعمال تسرّب للصحيفة: التحقيق في سرقة قهوة المدير، ومطالبة قطو المكتب براتب سمك. الشركة كلها على أعصابها.");
+            if (targeted) {
+              feed("them", "📋 اجتماع خاص في الشركة!", "المدير دعا بالاسم: " + names + " — ويمشي بنفسه من مكتبه ليرأس الاجتماع، شكلهم عندهم مشكلة! جدول الأعمال: سرقة قهوة المدير، راتب القطو بالسمك، والمتأخرون عن البصمة. والباقون بقوا في مكاتبهم.");
+              window.__newsPush("📋 اجتماع خاص يعصف بشركة بو شنب", "المدير استدعى بالاسم فقط: " + names + " — والشركة كلها تسأل: وش صاير؟ جدول الأعمال تسرّب للصحيفة: التحقيق في سرقة قهوة المدير، ومطالبة قطو المكتب براتب سمك.");
+            } else {
+              feed("them", "📋 اجتماع طارئ في الشركة!", "المدير دعا الفريق لغرفة الاجتماعات ويمشي بنفسه من مكتبه ليرأس الاجتماع — جدول الأعمال: سرقة قهوة المدير، راتب القطو بالسمك، والمتأخرون عن البصمة. الكل تحرك من مكتبه!");
+              window.__newsPush("📋 اجتماع طارئ يعصف بشركة بو شنب", "جدول الأعمال تسرّب للصحيفة: التحقيق في سرقة قهوة المدير، ومطالبة قطو المكتب براتب سمك. الشركة كلها على أعصابها.");
+            }
           }
           attendees.forEach(function (emp, i) {
             emp._inMeeting = true;
@@ -7459,11 +7575,11 @@
             var r = doy % rest.length;
             var ordered = rest.slice(r).concat(rest.slice(0, r));
             var plan = [
-              { kind: "gym", status: "gym", spots: GYM_SPOTS, mids: [{ x: -24, z: -14 }, { x: -24, z: -23 }], pick: doy % GYM_SPOTS.length },
-              { kind: "gym", status: "gym", spots: GYM_SPOTS, mids: [{ x: -24, z: -14 }, { x: -24, z: -23 }], pick: (doy + 1) % GYM_SPOTS.length },
-              { kind: "pool", status: "swim", spots: POOL_SPOTS, mids: [{ x: 24, z: -14 }, { x: 24, z: -23 }], pick: doy % POOL_SPOTS.length },
-              { kind: "garden", status: "garden", spots: GARDEN_SPOTS, mids: [{ x: -26, z: 1 }], pick: doy % GARDEN_SPOTS.length },
-              { kind: "cinema", status: "cinema", spots: CINEMA_SPOTS, mids: [{ x: 19, z: 11 }], pick: doy % CINEMA_SPOTS.length }
+              { kind: "gym", status: "gym", spots: GYM_SPOTS, mids: [{ x: -7, z: -13.5 }, { x: -7, z: -19.5 }], pick: doy % GYM_SPOTS.length },
+              { kind: "gym", status: "gym", spots: GYM_SPOTS, mids: [{ x: -7, z: -13.5 }, { x: -7, z: -19.5 }], pick: (doy + 1) % GYM_SPOTS.length },
+              { kind: "pool", status: "swim", spots: POOL_SPOTS, mids: [{ x: 7, z: -13.5 }, { x: 7, z: -19.5 }], pick: doy % POOL_SPOTS.length },
+              { kind: "garden", status: "garden", spots: GARDEN_SPOTS, mids: [{ x: -21.5, z: 0 }, { x: -26.5, z: 0 }], pick: doy % GARDEN_SPOTS.length },
+              { kind: "cinema", status: "cinema", spots: CINEMA_SPOTS, mids: [{ x: 19, z: 11 }, { x: 19, z: 13.6 }, { x: 19, z: 16.5 }], pick: doy % CINEMA_SPOTS.length }
             ];
             ordered.forEach(function (emp, i) {
               var p = plan[i % plan.length];
@@ -7693,8 +7809,14 @@
           var slab = O3.box(14, 0.6, 11, O3.M(0x39445c, 0.9), cx, -0.3, cz, g); slab.castShadow = false;
           O3.box(12.5, 0.05, 9.5, O3.M(0x4a1525, 1), cx, 0.03, cz, g).castShadow = false;
           var wallM = O3.M(0x232c3f, 0.9);
-          O3.box(14, 3.4, 0.18, wallM, cx, 1.7, 14.6, g);
-          O3.box(0.18, 3.4, 11, wallM, 17.1, 1.7, cz, g);
+          // الجدار الشمالي: باب السينما الرئيسي عند x=19 (بمحاذاة باب قسم المكاتب الجنوبي)
+          O3.box(0.9, 3.4, 0.18, wallM, 17.45, 1.7, 14.6, g);
+          O3.box(10.9, 3.4, 0.18, wallM, 25.55, 1.7, 14.6, g);
+          O3.box(2.2, 0.9, 0.18, wallM, 19, 2.95, 14.6, g);
+          // الجدار الغربي: باب ثانٍ عند z=20 يواجه السكن عبر فاصل الأقسام
+          O3.box(0.18, 3.4, 4.3, wallM, 17.1, 1.7, 16.75, g);
+          O3.box(0.18, 3.4, 4.4, wallM, 17.1, 1.7, 23.3, g);
+          O3.box(0.18, 0.9, 2.2, wallM, 17.1, 2.95, 20, g);
           O3.box(0.18, 3.4, 11, wallM, 30.9, 1.7, cz, g);
           O3.box(5.2, 3.4, 0.18, wallM, 19.5, 1.7, 25.4, g);
           O3.box(5.2, 3.4, 0.18, wallM, 28.5, 1.7, 25.4, g);
@@ -7759,7 +7881,7 @@
 
         /* ================= 🧭 التنقل السريع ================= */
         var DESTS = {
-          offices: { theta: 0.52, phi: 0.97, radius: 52, tx: 0, ty: 0.6, tz: -0.6 },
+          offices: { theta: 0.52, phi: 0.97, radius: 62, tx: 0, ty: 0.6, tz: -3.5 },
           cafe: { theta: 0.5, phi: 1.02, radius: 15, tx: 0, ty: 0.6, tz: 2.6 },
           dorm: { theta: 0.15, phi: 1.02, radius: 27, tx: 0, ty: 0, tz: 15.5 },
           parking: { theta: 0.85, phi: 1.03, radius: 30, tx: 33.5, ty: 0, tz: -2 },
@@ -7833,6 +7955,92 @@
           feed("them", "👥 توظيف جديد في مرافق الشركة!", "المدير وظّف أربعة موظفين جدد مختصين بالمرافق: غطاس منقذ المسبح 🛟، بستان مسؤول الحديقة 🌳، عضلات مسؤول الجيم 💪، ورقيب شرطي سجن الشركة ⛓️ — كل واحد يبقى في مرفقه يديره طول الدوام والبريك، وباقي الموظفين يستخدمون المرافق وقت البريك براحتهم كمستخدمين. وكل واحد منهم له بطاقته وغرفته وراتبه وسريره في السكن مثل الكل.");
           if (window.__newsPush) window.__newsPush("👥 أربعة موظفين جدد ينضمون لمرافق بو شنب!", "غطاس للمسبح، بستان للحديقة، عضلات للجيم، ورقيب لسجن الشركة — التوظيف الجديد حرّر الموظفين القدامى: صاروا يروحون الجيم والمسبح وقت البريك زبائن مدلّلين، لا موظفين فيها.");
         }, 15000);
+
+        /* ================= 🏢 المبنى الموحّد: كل أقسام الشركة في بناء واحد =================
+           بأمر المدير التنفيذي: المكاتب والسكن والحديقة والجيم والسينما والمسبح
+           والمواقف صارت كلها أقساماً في مبنى واحد — أرضية واحدة وسور خارجي واحد
+           ببوابة رئيسية، وبين كل قسم وجاره جدار فاصل فيه باب بلافتة، والموظفون
+           يتنقلون بين الأقسام من أبوابها (مساراتهم محدثة في جدول الدوام). */
+        (function buildOneBuilding() {
+          var g = new THREE.Group(); scene.add(g);
+          var wallM = O3.M(0xf2f8ff, 0.95), partM = O3.M(0xbcd9ea, 0.9), postM = O3.M(0x27364d, 0.5), goldM = O3.M(0xd97706, 0.6);
+          function lintelX(cx, cz, len) { O3.box(len, 0.9, 0.3, wallM, cx, 2.95, cz, g); }
+          function lintelZ(cx, cz, len) { O3.box(0.3, 0.9, len, wallM, cx, 2.95, cz, g); }
+          function partLintelX(cx, cz, len) { O3.box(len, 0.4, 0.16, partM, cx, 2.4, cz, g); }
+          function partLintelZ(cx, cz, len) { O3.box(0.16, 0.4, len, partM, cx, 2.4, cz, g); }
+          function sign(text, w, bg, fg, border, x, y, z, rotY) {
+            var s = O3.makeSign(text, w, 0.6, bg, fg, border, 44);
+            s.position.set(x, y, z); if (rotY) s.rotation.y = rotY; g.add(s); return s;
+          }
+
+          /* أرضية المبنى الواحدة: قاعدة خرسانية فاتحة تحت كل الأقسام */
+          var slab = O3.box(92.5, 0.2, 62.8, O3.M(0xdfe7ee, 1), 0, -0.345, -3.75, g); slab.castShadow = false;
+
+          /* السور الخارجي الموحّد (ارتفاع ٣٫٤ مثل جدران المكاتب) بخط ذهبي فوقه،
+             وبوابة رئيسية جنوبية على محور مدخل الشركة وباب السكن */
+          O3.box(91.6, 3.4, 0.3, wallM, 0, 1.7, -34.5, g);                 // السور الشمالي
+          O3.box(44.3, 3.4, 0.3, wallM, -23.65, 1.7, 27, g);               // السور الجنوبي — غرب البوابة
+          O3.box(44.3, 3.4, 0.3, wallM, 23.65, 1.7, 27, g);                // السور الجنوبي — شرق البوابة
+          O3.box(3.0, 0.9, 0.3, wallM, 0, 2.95, 27, g);                    // عتبة البوابة الرئيسية
+          O3.box(0.34, 2.5, 0.18, postM, -1.6, 1.25, 27, g);
+          O3.box(0.34, 2.5, 0.18, postM, 1.6, 1.25, 27, g);
+          O3.box(0.3, 3.4, 61.5, wallM, -45.5, 1.7, -3.75, g);             // السور الغربي
+          O3.box(0.3, 3.4, 61.5, wallM, 45.5, 1.7, -3.75, g);              // السور الشرقي
+          O3.box(91.6, 0.35, 0.34, goldM, 0, 3.32, -34.5, g);
+          O3.box(91.6, 0.35, 0.34, goldM, 0, 3.32, 27, g);
+          O3.box(0.34, 0.35, 61.5, goldM, -45.5, 3.32, -3.75, g);
+          O3.box(0.34, 0.35, 61.5, goldM, 45.5, 3.32, -3.75, g);
+          var gateSign = O3.makeSign("مبنى شركة بو شنب 🏢", 5.6, 1.0, "#1e293b", "#eec27a", "#d97706", 52);
+          gateSign.position.set(0, 2.95, 27.2); g.add(gateSign);
+
+          /* الجدار الجنوبي لقسم المكاتب: المدخل الرئيسي (x=0، طريق المراجعين)،
+             وباب السكن (x=3.9، على محور باب السكن وممر المشاة)، وباب السينما
+             (x=19) — وقطعة غرفة الألعاب القائمة أصلاً تكمل خط الجدار بينهما */
+          O3.box(23, 3.4, 0.3, wallM, -12.8, 1.7, 12.75, g);
+          O3.box(1.6, 3.4, 0.3, wallM, 2.1, 1.7, 12.75, g);
+          O3.box(2.7, 3.4, 0.3, wallM, 6.25, 1.7, 12.75, g);
+          O3.box(2.5, 3.4, 0.3, wallM, 16.65, 1.7, 12.75, g);
+          O3.box(4.2, 3.4, 0.3, wallM, 22.2, 1.7, 12.75, g);
+          lintelX(0, 12.75, 2.6); lintelX(3.9, 12.75, 2.0); lintelX(19, 12.75, 2.2);
+          [[-1.4], [1.4]].forEach(function (px) { O3.box(0.18, 2.5, 0.34, postM, px[0], 1.25, 12.75, g); });
+          [[2.85], [4.95], [17.85], [20.15]].forEach(function (px) { O3.box(0.18, 2.5, 0.34, postM, px[0], 1.25, 12.75, g); });
+          sign("مدخل الشركة 🚪", 3.0, "#1e293b", "#eec27a", "#d97706", 0, 2.95, 12.93, 0);
+          sign("باب السكن 🛏️", 2.2, "#1e293b", "#eec27a", "#d97706", 3.9, 2.95, 12.57, Math.PI);
+          sign("باب السينما 🎬", 2.2, "#1e293b", "#fbcfe8", "#9333ea", 19, 2.95, 12.57, Math.PI);
+
+          /* فاصل الجيم والمسبح: جدار بين القسمين الشماليين بباب عند z=-27،
+             ويمتد جنوباً لين الجدار الشمالي للمكاتب فيفصل ممرّي البابين */
+          O3.box(0.16, 2.6, 4.9, partM, -1.25, 1.3, -30.55, g);
+          O3.box(0.16, 2.6, 8.75, partM, -1.25, 1.3, -21.525, g);
+          partLintelZ(-1.25, -27, 2.2);
+          sign("باب المسبح 🏊", 1.8, "#1e293b", "#bae6fd", "#0284c7", -1.44, 2.4, -27, -Math.PI / 2);
+          sign("باب الجيم 🏋️", 1.8, "#1e293b", "#fecaca", "#dc2626", -1.06, 2.4, -27, Math.PI / 2);
+
+          /* فاصل السكن والسينما: جدار عند x=15.5 بباب عند z=20 بمحاذاة باب
+             السينما الغربي الجديد — من صالة السكن للسينما ببابين متقابلين */
+          O3.box(0.16, 2.6, 4.3, partM, 15.5, 1.3, 16.75, g);
+          O3.box(0.16, 2.6, 4.4, partM, 15.5, 1.3, 23.3, g);
+          partLintelZ(15.5, 20, 2.2);
+          sign("باب السينما 🎬", 1.8, "#1e293b", "#fbcfe8", "#9333ea", 15.31, 2.4, 20, -Math.PI / 2);
+
+          /* فاصلا الحديقة الشمالي والجنوبي: لكل واحد باب عند النافورة (x=-35) */
+          O3.box(7.4, 2.6, 0.16, partM, -39.8, 1.3, -7.5, g);
+          O3.box(7.4, 2.6, 0.16, partM, -30.2, 1.3, -7.5, g);
+          partLintelX(-35, -7.5, 2.2);
+          O3.box(7.4, 2.6, 0.16, partM, -39.8, 1.3, 7.5, g);
+          O3.box(7.4, 2.6, 0.16, partM, -30.2, 1.3, 7.5, g);
+          partLintelX(-35, 7.5, 2.2);
+
+          /* فاصل المواقف الشمالي: جدار على حدّ المواقف بباب واسع في الوسط */
+          O3.box(7.9, 2.6, 0.16, partM, 29.45, 1.3, -10.25, g);
+          O3.box(7.9, 2.6, 0.16, partM, 39.55, 1.3, -10.25, g);
+          partLintelX(34.5, -10.25, 2.2);
+        })();
+
+        setTimeout(function () {
+          feed("them", "🏢 الشركة كلها صارت مبنى واحد!", "بأمر المدير التنفيذي اكتمل توحيد الشركة: المكاتب والسكن والحديقة والجيم والمسبح والسينما والمواقف — كلها أقسام في مبنى واحد بسور خارجي واحد وبوابة رئيسية، وبين كل قسم وجاره باب بلافتة. والموظفون صاروا يتنقلون بين الأقسام من أبوابها الرسمية: باب الجيم وباب المسبح في الجدار الشمالي، وباب الحديقة غرباً، وباب المواقف شرقاً، وباب السكن وباب السينما جنوباً.");
+          if (window.__newsPush) window.__newsPush("🏢 بو شنب توحّد كل أقسامها في مبنى واحد!", "انتهت أيام الأقسام المتفرقة: سور واحد وبوابة واحدة وأبواب داخلية بين كل قسمين — ناشع يطالب بخريطة رسمية للمبنى الجديد، وبستان يشتكي أن باب الحديقة صار عليه زحمة وقت البريك.");
+        }, 21000);
       })();
     </script>
   </body>
