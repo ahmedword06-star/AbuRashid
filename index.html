@@ -1066,7 +1066,7 @@
 
       <section class="block" data-page="meet" hidden aria-label="غرفة الاجتماعات">
         <h2>📋 غرفة الاجتماعات</h2>
-        <p class="lead">غرفة اجتماعات حقيقية داخل المكتب ثلاثي الأبعاد — طاولة طويلة وكراسٍ حولها في الركن الجنوبي الغربي من الشركة. ادعُ الفريق لاجتماع طارئ، والموظفون يمشون بنفسهم من مكاتبهم ويقعدون حول الطاولة، ويدور بينهم حوار بالذكاء الاصطناعي عبر الخادم المشترك (نفس محرك المحكمة والعيادة) — وإذا الخادم مشغول، عندهم كلام جاهز مضحك ما يوقف الاجتماع.</p>
+        <p class="lead">غرفة اجتماعات حقيقية داخل المكتب ثلاثي الأبعاد — طاولة طويلة وكراسٍ حولها في الركن الجنوبي الغربي من الشركة. ادعُ الفريق لاجتماع، والمدير التنفيذي نفسه يمشي من مكتبه ويقعد على رأس الطاولة ويرأس الاجتماع، والموظفون يمشون من مكاتبهم ويقعدون حوله، ويدور بينهم نقاش بالذكاء الاصطناعي عبر الخادم المشترك (نفس محرك المحكمة والعيادة) — وإذا الخادم مشغول، عندهم كلام جاهز ما يوقف الاجتماع. وتقدر بعد تكتب موضوع اجتماعك بنفسك، ويدور النقاش كله عنه.</p>
         <div class="comm">
           <div class="comm-box">
             <div class="comm-label">📌 جدول أعمال الاجتماع الطارئ اليوم:</div>
@@ -1077,8 +1077,11 @@
               <li>⏰ المتأخرون عن البصمة — ناشع عنده القائمة كاملة</li>
               <li>🪙 شلول يشرح: ليه اشترى دوجكوين الساعة ٣ الفجر؟</li>
             </ul>
+            <div class="comm-label" style="margin-top:16px">✍️ أو اجتماع بموضوع من عندك يا مدير — اكتب الموضوع وابدأ النقاش:</div>
+            <input class="court-input" id="meetTopicInput" type="text" maxlength="140" placeholder="اكتب موضوع الاجتماع هنا… مثال: خطة لزيادة مبيعات الشركة" aria-label="موضوع الاجتماع" />
             <div class="comm-actions">
               <button type="button" class="btn-gold" id="meetStartBtn">📋 بدء اجتماع طارئ — ادعُ الفريق</button>
+              <button type="button" class="btn-gold" id="meetCustomBtn">✍️ ابدأ اجتماعاً بموضوعي</button>
               <button type="button" class="btn-navy" id="meetCamBtn">🔍 شوف الغرفة في المكتب</button>
             </div>
             <div class="msg-hint" id="meetHint" role="alert"></div>
@@ -1087,7 +1090,7 @@
           <div class="comm-box">
             <div class="comm-label">🗣️ محضر الاجتماع — حوار الفريق حول الطاولة</div>
             <div class="court-log" id="meetLog">
-              <div class="feed-empty" id="meetLogEmpty">ما انعقد اجتماع بعد.<br />اضغط «بدء اجتماع طارئ» وشوف الفريق يتحرك لغرفة الاجتماعات ويدور الحوار جدّامك.</div>
+              <div class="feed-empty" id="meetLogEmpty">ما انعقد اجتماع بعد.<br />اضغط «بدء اجتماع طارئ»، أو اكتب موضوعك واضغط «ابدأ اجتماعاً بموضوعي» — وشوف المدير والفريق يتحركون لغرفة الاجتماعات ويدور النقاش جدّامك.</div>
             </div>
           </div>
         </div>
@@ -3850,6 +3853,34 @@
       var ceoEmp = empById("ahmed");
       var CEO_HOME = { x: ceoEmp.pos.x, z: ceoEmp.pos.z };
       var ceoTrip = null;
+      /* جسر غرفة الاجتماعات: المدير يمشي بنفسه من مكتبه إلى مقعده على رأس
+         طاولة الاجتماعات إذا انعقد اجتماع، ويرجع لمكتبه إذا انتهى */
+      window.__office3d.ceoEmp = ceoEmp;
+      window.__office3d.ceoGoTo = function (dest, onDone) {
+        wakeUp(ceoEmp);
+        var p = ceoEmp._person.position;
+        ceoTrip = { emp: ceoEmp, seg: 0, path: [
+          { x: p.x, z: p.z },
+          ringPt(p.x, p.z),
+          ringPt(dest.x, dest.z),
+          { x: dest.x, z: dest.z }
+        ], onDone: onDone || null };
+      };
+      window.__office3d.ceoGoHome = function (onDone) {
+        wakeUp(ceoEmp);
+        var p = ceoEmp._person.position;
+        ceoTrip = { emp: ceoEmp, seg: 0, path: [
+          { x: p.x, z: p.z },
+          ringPt(p.x, p.z),
+          ringPt(CEO_HOME.x, CEO_HOME.z),
+          doorFrontOf(ceoEmp),
+          { x: CEO_HOME.x, z: CEO_HOME.z }
+        ], onDone: function () {
+          ceoEmp._person.rotation.y = ceoEmp.homeRot || 0;
+          syncCeo();
+          if (onDone) onDone();
+        } };
+      };
       function ceoGroundY(x, z) {
         return (x >= -5.7 && x <= 5.7 && z >= -17.0 && z <= -12.1) ? 0.18 : 0;
       }
@@ -6865,6 +6896,9 @@
           { x: -17.3, z: 10.5 }, { x: -15.5, z: 10.55 }, { x: -13.7, z: 10.5 },
           { x: -18.4, z: 9.4 }, { x: -12.6, z: 9.4 }
         ];
+        // مقعد رأس الطاولة (الطرف الغربي) محجوز للمدير التنفيذي — يقعد عليه ويرأس الاجتماع
+        var CEO_SEAT = MEET_SEATS[6];
+        var EMP_SEATS = MEET_SEATS.filter(function (s, i) { return i !== 6; });
         (function buildMeetingRoom() {
           var g = new THREE.Group(); scene.add(g);
           var rug = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.04, 5.8), O3.M(0x7a4a2b, 1));
@@ -6916,13 +6950,28 @@
           "أقترح اجتماعاً ثانياً لمناقشة نتائج هذا الاجتماع، لأن الاجتماعات عندنا أهم من الشغل نفسه.",
           "أنا مع أي قرار ياخذه المدير، خصوصاً إذا القرار فيه إجازة جماعية للفريق كله."
         ];
-        function meetAiLine(emp, ceoQuestion) {
+        // كلام جاهز لاجتماع بموضوع كتبه المدير بنفسه — كل سطر يدور حول الموضوع نفسه
+        var MEET_FALLBACK_TOPIC = [
+          "بخصوص موضوع «{t}»: أنا أشوف إنه مهم ويستاهل نتحرك فيه من اليوم، مو من بكرة — التأجيل هو عدونا الأول.",
+          "رأيي في «{t}» واضح: الفكرة ممتازة، بس التنفيذ يحتاج خطة ومسؤول واحد يتابعها، مو الكل يرميها على الكل.",
+          "أنا مع «{t}» قلباً وقالباً — وإذا احتجتوا مساعدة من قسمي، إحنا جاهزين… بعد قهوة الصباح طبعاً ☕",
+          "خلّوني أكون صريحاً في موضوع «{t}»: عندنا تحدّي حقيقي، بس فريقنا قدّها، وأنا أول المتطوعين للتنفيذ.",
+          "بخصوص «{t}»: اقترح نبدأ بنطاق صغير ونجرّب، وإذا نجحت التجربة نعمّمها على الشركة كلها.",
+          "سجّلوا في المحضر: أنا مؤيّد لموضوع «{t}»، وبشتغل عليه بنفسي وأعطي المدير تقريراً كل أسبوع.",
+          "موضوع «{t}» ذكّرني بشي: إحنا فريق واحد، وأي قرار يفيد الشركة يفيدنا كلنا — أنا معكم خطوة بخطوة.",
+          "عندي ملاحظة صغيرة على «{t}»: خلّونا نسمع رأي الكل قبل القرار النهائي، وبعدها نمشي كلنا بقرار واحد."
+        ];
+        function meetCase(topic) {
+          if (!topic) return AGENDA;
+          return "اجتماع رسمي في شركة بو شنب دعا له المدير التنفيذي أحمد النعيمي ويرأسه بنفسه، والموضوع الذي اختاره المدير بنفسه للنقاش هو: «" + topic + "». ناقش هذا الموضوع تحديداً من زاوية عملك ومهامك في الشركة، برأي واضح ومفيد وخطوة عملية، ولمسة خفيفة من روح الشركة المرحة — بدون الخروج عن الموضوع.";
+        }
+        function meetAiLine(emp, ceoQuestion, topic) {
           var payload = {
             action: "courtReply",
             party: emp.name, partyShort: emp.short, partyJob: emp.role + " — " + emp.task,
-            role: "مشارك في اجتماع طارئ بالشركة",
+            role: topic ? "مشارك في اجتماع رسمي بالشركة حول موضوع اختاره المدير" : "مشارك في اجتماع طارئ بالشركة",
             plaintiff: "المدير التنفيذي أحمد النعيمي (رئيس الاجتماع)", defendant: "—",
-            case: AGENDA, judge: ceoQuestion, history: meetHistory.slice(-8).join("\n")
+            case: meetCase(topic), judge: ceoQuestion, history: meetHistory.slice(-8).join("\n")
           };
           return new Promise(function (resolve) {
             var done = false;
@@ -6940,8 +6989,10 @@
         var meeting = null;
         function endMeeting() {
           if (!meeting) return;
-          var list = meeting.attendees; meeting = null;
-          meetLine("system", "📋 انتهى الاجتماع", "رفع المدير الجلسة، والفريق راجع لمكاتبه — وقضية قهوة المدير ما زالت غامضة، والقطو ما زال حراً طليقاً.");
+          var list = meeting.attendees, topic = meeting.topic; meeting = null;
+          meetLine("system", "📋 انتهى الاجتماع", topic
+            ? "رفع المدير الجلسة بعد نقاش مثمر حول «" + topic + "» — الفريق طلع بقرارات وأفكار ورجع كل واحد لمكتبه، والمدير رجع لمكتبه بعد."
+            : "رفع المدير الجلسة، والفريق راجع لمكاتبه والمدير راجع لمكتبه — وقضية قهوة المدير ما زالت غامضة، والقطو ما زال حراً طليقاً.");
           list.forEach(function (emp) {
             emp._inMeeting = false;
             moveEmp(emp, pathHome(emp), function () {
@@ -6949,28 +7000,53 @@
               O.setStatus(emp, O3.isWork() ? "working" : emp.status);
             });
           });
+          // المدير التنفيذي يرجع لمكتبه بعد ما يرفع الجلسة
+          var ceo = O3.ceoEmp;
+          if (ceo) {
+            ceo._inMeeting = false;
+            if (O3.ceoGoHome) O3.ceoGoHome(function () { O.setStatus(ceo, O3.isWork() ? "working" : ceo.status); });
+            else O.setStatus(ceo, O3.isWork() ? "working" : ceo.status);
+          }
           if (meetHint) meetHint.textContent = "";
         }
-        function runDialogue(attendees) {
-          var ceoQ = [
+        function ceoQuestions(topic) {
+          if (!topic) return [
             "نبدأ بأهم بند: منو سرق قهوتي من المطبخ؟ أبغا الحقيقة بدون لف ودوران.",
             "والحين بند قطو المكتب: يستاهل راتب سمك شهري؟ وليش؟",
             "سمعوني رأيكم في المتأخرين عن البصمة — وش الحل العادل؟",
             "آخر بند: بطولة الألعاب وحدث غسيل السيارات — منو متحمس ومنو يتهرب؟"
           ];
-          meetLine("judge", "👨‍⚖️ المدير التنفيذي — يفتتح الاجتماع", "السلام عليكم جميعاً. اجتماعنا الطارئ اليوم عنده جدول أعمال خطير: قهوتي انسرقت، والقطو يطالب براتب سمك، وفي متأخرين عن البصمة. نبدأ: " + ceoQ[0]);
+          return [
+            "نبدأ بموضوعنا: «" + topic + "» — كل واحد يقول رأيه بصراحة وبدون مجاملة.",
+            "طيب، وش أول خطوة عملية نقدر نسويها في موضوع «" + topic + "» من بكرة الصباح؟",
+            "منو عنده تحفّظ أو شايف مشكلة في «" + topic + "»؟ أبغا أسمع الاعتراضات قبل الحماس.",
+            "آخر سؤال: لو نجحنا في «" + topic + "»، وش بيفرق على الشركة والفريق؟"
+          ];
+        }
+        function runDialogue(attendees, topic) {
+          var ceoQ = ceoQuestions(topic);
+          if (topic) {
+            meetLine("judge", "👨‍⚖️ المدير التنفيذي — يفتتح الاجتماع", "السلام عليكم جميعاً. دعيتكم اليوم لاجتماع مهم، والموضوع من اختياري أنا: «" + topic + "». أبغا نقاش جدّي ومفيد من الكل، وكل واحد يجهّز رأيه وخطوته العملية. " + ceoQ[0]);
+          } else {
+            meetLine("judge", "👨‍⚖️ المدير التنفيذي — يفتتح الاجتماع", "السلام عليكم جميعاً. اجتماعنا الطارئ اليوم عنده جدول أعمال خطير: قهوتي انسرقت، والقطو يطالب براتب سمك، وفي متأخرين عن البصمة. نبدأ: " + ceoQ[0]);
+          }
           var chain = Promise.resolve();
           attendees.slice(0, 5).forEach(function (emp, i) {
             chain = chain.then(function () {
               if (!meeting) return;
               if (i > 0 && i % 2 === 0) meetLine("judge", "👨‍⚖️ المدير التنفيذي", ceoQ[Math.min(i / 2, ceoQ.length - 1)]);
-              return meetAiLine(emp, ceoQ[Math.floor(i / 2)] || ceoQ[0]).then(function (ai) {
+              return meetAiLine(emp, ceoQ[Math.floor(i / 2)] || ceoQ[0], topic).then(function (ai) {
                 if (!meeting) return;
                 if (meetAiStatus) {
                   meetAiStatus.className = "court-ai-status" + (ai ? " on" : "");
                   meetAiStatus.textContent = ai ? "🟢 حوار الاجتماع يجي من الذكاء الاصطناعي (Gemini) عبر الخادم المشترك." : "⚪ الذكاء الاصطناعي ما رد هالمرة — الحوار كمل بكلام الفريق الجاهز، وبيحاول من جديد الاجتماع الجاي.";
                 }
-                var text = ai || MEET_FALLBACK[(i + Math.floor(Math.random() * 3)) % MEET_FALLBACK.length];
+                var text = ai;
+                if (!text) {
+                  text = topic
+                    ? MEET_FALLBACK_TOPIC[(i + Math.floor(Math.random() * 3)) % MEET_FALLBACK_TOPIC.length].split("{t}").join(topic)
+                    : MEET_FALLBACK[(i + Math.floor(Math.random() * 3)) % MEET_FALLBACK.length];
+                }
                 meetLine("witness", emp.name + (ai ? " · 🤖 رد بالذكاء الاصطناعي" : ""), text);
                 bubble(emp, text.length > 90 ? text.slice(0, 90) + "…" : text, 4600);
               });
@@ -6978,28 +7054,62 @@
           });
           chain.then(function () { if (meeting) setTimeout(endMeeting, 3500); });
         }
-        if ($("meetStartBtn")) $("meetStartBtn").addEventListener("click", function () {
+        function maybeStartDialogue() {
+          if (!meeting || meeting.started) return;
+          if (meeting.arrived < meeting.attendees.length) return;
+          if (!meeting.ceoArrived) return;
+          meeting.started = true;
+          runDialogue(meeting.attendees, meeting.topic);
+        }
+        function startMeeting(topic) {
           if (meeting) { if (meetHint) meetHint.textContent = "في اجتماع شغال الحين — انتظر يخلص أو ارجع بعد شوي."; return; }
           if (!O3.isWork()) { if (meetHint) meetHint.textContent = "الفريق برّا الدوام الحين (بريك/نوم) — الاجتماعات تنعقد وقت الدوام: ٨ص–٢ظ و٥م–١٢ل."; return; }
           var attendees = workers().filter(function (e) { return freeWorker(e); });
           if (attendees.length < 3) { if (meetHint) meetHint.textContent = "الفريق مشغول الحين (سجن/إجازات) — جرّب بعد شوي."; return; }
           if (meetHint) meetHint.textContent = "";
-          meeting = { attendees: attendees, arrived: 0 };
-          feed("them", "📋 اجتماع طارئ في الشركة!", "المدير دعا الفريق لغرفة الاجتماعات — جدول الأعمال: سرقة قهوة المدير، راتب القطو بالسمك، والمتأخرون عن البصمة. الكل تحرك من مكتبه!");
-          window.__newsPush("📋 اجتماع طارئ يعصف بشركة بو شنب", "جدول الأعمال تسرّب للصحيفة: التحقيق في سرقة قهوة المدير، ومطالبة قطو المكتب براتب سمك. الشركة كلها على أعصابها.");
+          var ceo = O3.ceoEmp || null;
+          meeting = { attendees: attendees, arrived: 0, topic: topic || null, ceoArrived: !ceo, started: false };
+          if (topic) {
+            feed("them", "📋 اجتماع برئاسة المدير: «" + topic + "»", "المدير التنفيذي دعا الفريق لغرفة الاجتماعات ويمشي بنفسه من مكتبه ليرأس النقاش حول الموضوع اللي اختاره: «" + topic + "». الكل تحرك من مكتبه!");
+            window.__newsPush("📋 اجتماع برئاسة المدير في شركة بو شنب", "المدير التنفيذي يعقد اجتماعاً بموضوع من اختياره: «" + topic + "» — والفريق كله متجه لغرفة الاجتماعات، والمدير على رأس الطاولة.");
+          } else {
+            feed("them", "📋 اجتماع طارئ في الشركة!", "المدير دعا الفريق لغرفة الاجتماعات ويمشي بنفسه من مكتبه ليرأس الاجتماع — جدول الأعمال: سرقة قهوة المدير، راتب القطو بالسمك، والمتأخرون عن البصمة. الكل تحرك من مكتبه!");
+            window.__newsPush("📋 اجتماع طارئ يعصف بشركة بو شنب", "جدول الأعمال تسرّب للصحيفة: التحقيق في سرقة قهوة المدير، ومطالبة قطو المكتب براتب سمك. الشركة كلها على أعصابها.");
+          }
           attendees.forEach(function (emp, i) {
             emp._inMeeting = true;
             O.setStatus(emp, "meeting");
             O3.wakeUp(emp);
-            var seat = MEET_SEATS[i % MEET_SEATS.length];
+            var seat = EMP_SEATS[i % EMP_SEATS.length];
             moveEmp(emp, pathVia(emp, seat), function () {
               emp._person.rotation.y = Math.atan2(MEET_C.x - seat.x, MEET_C.z - seat.z);
               if (!meeting) return;
               meeting.arrived++;
-              if (meeting.arrived >= attendees.length) runDialogue(attendees);
+              maybeStartDialogue();
             });
           });
-          setTimeout(function () { if (meeting && meeting.arrived < attendees.length) runDialogue(attendees); }, 26000);
+          // المدير التنفيذي يمشي بنفسه من مكتبه إلى مقعده على رأس الطاولة ويرأس الاجتماع
+          if (ceo && O3.ceoGoTo) {
+            ceo._inMeeting = true;
+            O.setStatus(ceo, "meeting");
+            O3.ceoGoTo(CEO_SEAT, function () {
+              ceo._person.rotation.y = Math.atan2(MEET_C.x - CEO_SEAT.x, MEET_C.z - CEO_SEAT.z);
+              bubble(ceo, "وصلت يا فريق 👔 نقعد ونبدأ اجتماعنا — كل واحد يجهّز رأيه.", 3800);
+              if (!meeting) return;
+              meeting.ceoArrived = true;
+              maybeStartDialogue();
+            });
+          }
+          setTimeout(function () {
+            if (meeting && !meeting.started) { meeting.started = true; runDialogue(meeting.attendees, meeting.topic); }
+          }, 26000);
+        }
+        if ($("meetStartBtn")) $("meetStartBtn").addEventListener("click", function () { startMeeting(null); });
+        if ($("meetCustomBtn")) $("meetCustomBtn").addEventListener("click", function () {
+          var inp = $("meetTopicInput");
+          var topic = inp ? inp.value.trim() : "";
+          if (!topic) { if (meetHint) meetHint.textContent = "اكتب موضوع الاجتماع في الخانة أولاً يا مدير، وبعدها اضغط الزر ✍️"; if (inp) inp.focus(); return; }
+          startMeeting(topic);
         });
         if ($("meetCamBtn")) $("meetCamBtn").addEventListener("click", function () {
           if (window.__showPage) window.__showPage("home");
