@@ -1321,8 +1321,8 @@
 
       var scene = new THREE.Scene();
       scene.background = new THREE.Color(0xe8f4ff);
-      scene.fog = new THREE.Fog(0xe8f4ff, 85, 175);
-      var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 300);
+      scene.fog = new THREE.Fog(0xe8f4ff, 170, 430);
+      var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 700);
 
       var hemi = new THREE.HemisphereLight(0xfff6e6, 0xcbb28a, 1.4); scene.add(hemi);
       var amb = new THREE.AmbientLight(0xffffff, 0.45); scene.add(amb);
@@ -1330,8 +1330,8 @@
       sun.position.set(16, 24, 10);
       sun.castShadow = true;
       sun.shadow.mapSize.set(2048, 2048);
-      sun.shadow.camera.left = -36; sun.shadow.camera.right = 36;
-      sun.shadow.camera.top = 36; sun.shadow.camera.bottom = -36;
+      sun.shadow.camera.left = -52; sun.shadow.camera.right = 52;
+      sun.shadow.camera.top = 52; sun.shadow.camera.bottom = -52;
       sun.shadow.camera.near = 1; sun.shadow.camera.far = 90;
       sun.shadow.bias = -0.0004;
       scene.add(sun);
@@ -1402,7 +1402,7 @@
       }
       var floor = box(48, 0.3, 29.6, new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: 0.75 }), 0, -0.15, -2.2);
       floor.castShadow = false;
-      var ground = new THREE.Mesh(new THREE.CircleGeometry(95, 40), M(0x9fd8ef, 1));
+      var ground = new THREE.Mesh(new THREE.CircleGeometry(175, 48), M(0x9fd8ef, 1));
       ground.rotation.x = -Math.PI / 2; ground.position.y = -0.33; scene.add(ground);
 
       var wallMat = M(0xf2f8ff, 0.95);
@@ -1925,8 +1925,14 @@
 
       /* ---------- camera controls ---------- */
       var meetingBall = window.__meetingBall || null;
-      var HOME = { theta: 0.52, phi: 0.97, radius: 62, tx: 0, ty: 0.6, tz: -3.5 };
+      /* العرض الافتراضي: المبنى الموحّد كله (٩٢×٦٣) يظهر في الشاشة مرة وحدة
+         بدون قص — وعلى الشاشات الضيقة (الجوال) مسافة أبعد وزاوية أوسع لنفس الهدف */
+      var HOME = { theta: 0.52, phi: 0.97, radius: 128, tx: 0, ty: 0.6, tz: -3.5 };
       var cam = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
+      function homeGoal() {
+        var narrow = (stage.clientWidth / Math.max(1, stage.clientHeight)) < 0.9;
+        return { theta: HOME.theta, phi: narrow ? 1.0 : HOME.phi, radius: narrow ? 152 : HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
+      }
       var camGoal = null;
       var spinLeft = 0;
       function applyCam() {
@@ -1941,7 +1947,7 @@
       function clampCam() {
         cam.theta = Math.atan2(Math.sin(cam.theta), Math.cos(cam.theta));
         cam.phi = Math.max(0.5, Math.min(1.28, cam.phi));
-        cam.radius = Math.max(12, Math.min(74, cam.radius));
+        cam.radius = Math.max(12, Math.min(175, cam.radius));
       }
       var pointers = new Map();
       var dragMoved = 0, lastPinch = 0;
@@ -2000,10 +2006,10 @@
         camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.max(12, cam.radius * 0.78), tx: cam.tx, ty: cam.ty, tz: cam.tz };
       });
       document.getElementById("zout").addEventListener("click", function () {
-        camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.min(115, cam.radius * 1.28), tx: cam.tx, ty: cam.ty, tz: cam.tz };
+        camGoal = { theta: cam.theta, phi: cam.phi, radius: Math.min(175, cam.radius * 1.28), tx: cam.tx, ty: cam.ty, tz: cam.tz };
       });
       document.getElementById("zreset").addEventListener("click", function () {
-        camGoal = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
+        camGoal = homeGoal();
       });
       document.getElementById("spin360").addEventListener("click", function () {
         camGoal = null;
@@ -3791,7 +3797,7 @@
         stage.classList.toggle("cctv", cctv.on);
         var ui = document.getElementById("cctvUi"); if (ui) ui.hidden = !cctv.on;
         var btn = document.getElementById("cctvBtn"); if (btn) btn.setAttribute("aria-pressed", cctv.on ? "true" : "false");
-        if (!cctv.on) camGoal = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
+        if (!cctv.on) camGoal = homeGoal();
         return cctv.on;
       };
 
@@ -3951,7 +3957,7 @@
         var dir = btn.getAttribute("data-cam");
         if (dir === "reset") {
           btn.addEventListener("click", function () {
-            camGoal = { theta: HOME.theta, phi: HOME.phi, radius: HOME.radius, tx: HOME.tx, ty: HOME.ty, tz: HOME.tz };
+            camGoal = homeGoal();
             spinLeft = 0;
           });
           return;
@@ -4001,8 +4007,9 @@
         if (!w || !h) return;
         renderer.setSize(w, h);
         camera.aspect = w / h;
+        camera.fov = (w / h < 0.9) ? 58 : 40;
         camera.updateProjectionMatrix();
-        if (w / h < 0.9 && cam.radius === HOME.radius && !camGoal) { cam.radius = 84; cam.phi = 1.03; }
+        if (w / h < 0.9 && cam.radius === HOME.radius && !camGoal) { cam.radius = 152; cam.phi = 1.0; }
       }
       new ResizeObserver(resize).observe(stage);
       resize();
@@ -7881,7 +7888,7 @@
 
         /* ================= 🧭 التنقل السريع ================= */
         var DESTS = {
-          offices: { theta: 0.52, phi: 0.97, radius: 62, tx: 0, ty: 0.6, tz: -3.5 },
+          offices: { theta: 0.52, phi: 0.97, radius: 128, tx: 0, ty: 0.6, tz: -3.5 },
           cafe: { theta: 0.5, phi: 1.02, radius: 15, tx: 0, ty: 0.6, tz: 2.6 },
           dorm: { theta: 0.15, phi: 1.02, radius: 27, tx: 0, ty: 0, tz: 15.5 },
           parking: { theta: 0.85, phi: 1.03, radius: 30, tx: 33.5, ty: 0, tz: -2 },
@@ -7973,6 +7980,51 @@
             s.position.set(x, y, z); if (rotY) s.rotation.y = rotY; g.add(s); return s;
           }
 
+          /* ---------- باب حقيقي: إطار بقائمتين وعارضة علوية بخط ذهبي، ولوح باب
+             خشبي بألواح غائرة ومقبض ذهبي، مفتوح على مصراعيه جهة القسم اللي
+             يودّي له — يتركب في إطار محلي (المحور س على طول الجدار) ثم يُدار
+             بزاوية الجدار، فتنطبق نفس الدالة على كل الأبواب أيّاً كان اتجاهها */
+          var doorWoodM = O3.M(0x8a5a2b, 0.6), doorPanelM = O3.M(0x6f4520, 0.65),
+              doorFrameM = O3.M(0x27364d, 0.5), doorGoldM = O3.M(0xd97706, 0.45, 0.35);
+          function doorLeafMesh(wd, ht, dirSign) {
+            var lg = new THREE.Group();
+            O3.box(wd, ht, 0.09, doorWoodM, dirSign * wd / 2, ht / 2, 0, lg);
+            O3.box(wd * 0.6, ht * 0.32, 0.04, doorPanelM, dirSign * wd / 2, ht * 0.7, 0.055, lg);
+            O3.box(wd * 0.6, ht * 0.32, 0.04, doorPanelM, dirSign * wd / 2, ht * 0.3, 0.055, lg);
+            O3.box(wd * 0.6, ht * 0.32, 0.04, doorPanelM, dirSign * wd / 2, ht * 0.7, -0.055, lg);
+            O3.box(wd * 0.6, ht * 0.32, 0.04, doorPanelM, dirSign * wd / 2, ht * 0.3, -0.055, lg);
+            var knob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), doorGoldM);
+            knob.position.set(dirSign * (wd - 0.16), ht * 0.48, 0.1); knob.castShadow = true; lg.add(knob);
+            var knob2 = knob.clone(); knob2.position.z = -0.1; lg.add(knob2);
+            return lg;
+          }
+          function realDoor(cx, cz, rotY, ow, oh, headH, leafTo, doubleLeaf) {
+            var dg = new THREE.Group(); dg.position.set(cx, 0, cz); dg.rotation.y = rotY || 0; g.add(dg);
+            var postH = oh + headH;
+            O3.box(0.3, postH, 0.48, doorFrameM, -(ow / 2 + 0.12), postH / 2, 0, dg);
+            O3.box(0.3, postH, 0.48, doorFrameM, (ow / 2 + 0.12), postH / 2, 0, dg);
+            O3.box(ow + 0.85, headH, 0.54, doorFrameM, 0, oh + headH / 2, 0, dg);
+            O3.box(ow + 0.85, 0.07, 0.56, doorGoldM, 0, oh + 0.035, 0, dg);
+            var leafH = oh - 0.04, swing = 1.82;
+            if (doubleLeaf) {
+              var lw = ow / 2 - 0.06;
+              var h1 = new THREE.Group(); h1.position.set(-ow / 2 + 0.03, 0, leafTo * 0.05); h1.rotation.y = -leafTo * swing; dg.add(h1);
+              h1.add(doorLeafMesh(lw, leafH, 1));
+              var h2 = new THREE.Group(); h2.position.set(ow / 2 - 0.03, 0, leafTo * 0.05); h2.rotation.y = leafTo * swing; dg.add(h2);
+              h2.add(doorLeafMesh(lw, leafH, -1));
+            } else {
+              var hs = new THREE.Group(); hs.position.set(-ow / 2 + 0.03, 0, leafTo * 0.05); hs.rotation.y = -leafTo * swing; dg.add(hs);
+              hs.add(doorLeafMesh(ow - 0.1, leafH, 1));
+            }
+            return dg;
+          }
+          function doorSign(text, w, h, bg, fg, border, dg, y, side) {
+            var s = O3.makeSign(text, w, h, bg, fg, border, 50);
+            s.position.set(0, y, side * 0.31);
+            if (side < 0) s.rotation.y = Math.PI;
+            dg.add(s); return s;
+          }
+
           /* أرضية المبنى الواحدة: قاعدة خرسانية فاتحة تحت كل الأقسام */
           var slab = O3.box(92.5, 0.2, 62.8, O3.M(0xdfe7ee, 1), 0, -0.345, -3.75, g); slab.castShadow = false;
 
@@ -7990,8 +8042,18 @@
           O3.box(91.6, 0.35, 0.34, goldM, 0, 3.32, 27, g);
           O3.box(0.34, 0.35, 61.5, goldM, -45.5, 3.32, -3.75, g);
           O3.box(0.34, 0.35, 61.5, goldM, 45.5, 3.32, -3.75, g);
-          var gateSign = O3.makeSign("مبنى شركة بو شنب 🏢", 5.6, 1.0, "#1e293b", "#eec27a", "#d97706", 52);
-          gateSign.position.set(0, 2.95, 27.2); g.add(gateSign);
+          /* البوابة الرئيسية: عمودان كبيران بقبّتين ذهبيتين وعارضة علوية عريضة
+             تحمل لافتة كبيرة مقروءة «مبنى شركة بو شنب» تُرى من آخر الشارع،
+             وباب خشبي بمصراعين مفتوحين على إطار بقائمتين وعارضة */
+          O3.box(0.72, 4.3, 0.72, postM, -2.35, 2.15, 27, g);
+          O3.box(0.72, 4.3, 0.72, postM, 2.35, 2.15, 27, g);
+          O3.box(0.95, 0.24, 0.95, goldM, -2.35, 4.42, 27, g);
+          O3.box(0.95, 0.24, 0.95, goldM, 2.35, 4.42, 27, g);
+          O3.box(6.9, 0.85, 0.9, postM, 0, 3.95, 27, g);
+          O3.box(6.9, 0.09, 0.92, goldM, 0, 3.48, 27, g);
+          var gateSign = O3.makeSign("مبنى شركة بو شنب 🏢", 8.4, 1.25, "#1e293b", "#eec27a", "#d97706", 48);
+          gateSign.position.set(0, 3.95, 27.5); g.add(gateSign);
+          realDoor(0, 27, 0, 3.0, 2.5, 0.9, -1, true);
 
           /* الجدار الجنوبي لقسم المكاتب: المدخل الرئيسي (x=0، طريق المراجعين)،
              وباب السكن (x=3.9، على محور باب السكن وممر المشاة)، وباب السينما
@@ -8013,15 +8075,15 @@
           O3.box(0.16, 2.6, 4.9, partM, -1.25, 1.3, -30.55, g);
           O3.box(0.16, 2.6, 8.75, partM, -1.25, 1.3, -21.525, g);
           partLintelZ(-1.25, -27, 2.2);
-          sign("باب المسبح 🏊", 1.8, "#1e293b", "#bae6fd", "#0284c7", -1.44, 2.4, -27, -Math.PI / 2);
-          sign("باب الجيم 🏋️", 1.8, "#1e293b", "#fecaca", "#dc2626", -1.06, 2.4, -27, Math.PI / 2);
+          sign("باب المسبح 🏊", 2.6, "#1e293b", "#bae6fd", "#0284c7", -1.58, 2.45, -27, -Math.PI / 2);
+          sign("باب الجيم 🏋️", 2.6, "#1e293b", "#fecaca", "#dc2626", -0.92, 2.45, -27, Math.PI / 2);
 
           /* فاصل السكن والسينما: جدار عند x=15.5 بباب عند z=20 بمحاذاة باب
              السينما الغربي الجديد — من صالة السكن للسينما ببابين متقابلين */
           O3.box(0.16, 2.6, 4.3, partM, 15.5, 1.3, 16.75, g);
           O3.box(0.16, 2.6, 4.4, partM, 15.5, 1.3, 23.3, g);
           partLintelZ(15.5, 20, 2.2);
-          sign("باب السينما 🎬", 1.8, "#1e293b", "#fbcfe8", "#9333ea", 15.31, 2.4, 20, -Math.PI / 2);
+          sign("باب السينما 🎬", 2.6, "#1e293b", "#fbcfe8", "#9333ea", 15.16, 2.45, 20, -Math.PI / 2);
 
           /* فاصلا الحديقة الشمالي والجنوبي: لكل واحد باب عند النافورة (x=-35) */
           O3.box(7.4, 2.6, 0.16, partM, -39.8, 1.3, -7.5, g);
@@ -8035,6 +8097,54 @@
           O3.box(7.9, 2.6, 0.16, partM, 29.45, 1.3, -10.25, g);
           O3.box(7.9, 2.6, 0.16, partM, 39.55, 1.3, -10.25, g);
           partLintelX(34.5, -10.25, 2.2);
+
+          /* ============ أبواب حقيقية على كل مدخل بين الأقسام ============
+             بأمر المدير: ما عاد فيه فتحة عارية في جدار واطي — كل مدخل بين
+             قسمين صار له إطار بقائمتين وعارضة علوية ولوح باب خشبي مفتوح
+             ولافتة كبيرة مقروءة فوقه من جهة القدوم */
+          var dg;
+          // بابا الجيم والمسبح في الجدار الشمالي للمكاتب — اللوح يفتح داخل المرفق
+          dg = realDoor(-7, -17.15, 0, 2.2, 2.5, 0.85, -1, false);
+          doorSign("باب الجيم 🏋️", 3.2, 0.8, "#1e293b", "#fecaca", "#dc2626", dg, 2.925, 1);
+          dg = realDoor(7, -17.15, 0, 2.2, 2.5, 0.85, -1, false);
+          doorSign("باب المسبح 🏊", 3.2, 0.8, "#1e293b", "#bae6fd", "#0284c7", dg, 2.925, 1);
+          // باب الحديقة في الجدار الغربي — مصراعان يفتحان على الحديقة
+          dg = realDoor(-24.15, 0, -Math.PI / 2, 4.0, 2.5, 0.85, 1, true);
+          doorSign("باب الحديقة 🌳", 3.8, 0.8, "#1e293b", "#bbf7d0", "#16a34a", dg, 2.925, -1);
+          // باب المواقف في الجدار الشرقي — اللوح يفتح داخل المواقف
+          dg = realDoor(24.15, -2, Math.PI / 2, 2.2, 2.5, 0.85, 1, false);
+          doorSign("باب المواقف 🚗", 3.2, 0.8, "#1e293b", "#eec27a", "#d97706", dg, 2.925, -1);
+          // مدخل الشركة الرئيسي في الجدار الجنوبي للمكاتب — مصراعان يفتحان للداخل
+          dg = realDoor(0, 12.75, 0, 2.6, 2.5, 0.85, -1, true);
+          doorSign("مدخل الشركة 🚪", 3.6, 0.8, "#1e293b", "#eec27a", "#d97706", dg, 2.925, 1);
+          // باب السكن في جدار المكاتب الجنوبي — اللوح يفتح جهة السكن
+          dg = realDoor(3.9, 12.75, 0, 2.0, 2.5, 0.85, 1, false);
+          doorSign("باب السكن 🛏️", 3.0, 0.8, "#1e293b", "#eec27a", "#d97706", dg, 2.925, -1);
+          // باب السينما في جدار المكاتب الجنوبي — اللوح يفتح داخل المكاتب لضيق الممرّ
+          dg = realDoor(19, 12.75, 0, 2.2, 2.5, 0.85, -1, false);
+          doorSign("باب السينما 🎬", 3.0, 0.8, "#1e293b", "#fbcfe8", "#9333ea", dg, 2.925, -1);
+          // باب مبنى السكن نفسه — إطار بعارضة فوق جداره الواطي ولافتة من جهة الممرّ
+          dg = realDoor(3.9, 14.75, 0, 2.4, 2.3, 0.55, 1, false);
+          doorSign("باب السكن 🛏️", 3.2, 0.66, "#1e293b", "#eec27a", "#d97706", dg, 2.575, -1);
+          // باب السينما الشمالي — اللوح يفتح داخل السينما ولافتته من جهة الممرّ
+          dg = realDoor(19, 14.6, 0, 2.2, 2.5, 0.85, 1, false);
+          doorSign("باب السينما 🎬", 3.0, 0.8, "#1e293b", "#fbcfe8", "#9333ea", dg, 2.925, -1);
+          // باب السينما الغربي المواجه للسكن عبر الفاصل
+          dg = realDoor(17.1, 20, Math.PI / 2, 2.2, 2.5, 0.85, 1, false);
+          doorSign("باب السينما 🎬", 3.0, 0.75, "#1e293b", "#fbcfe8", "#9333ea", dg, 2.925, -1);
+          // باب فاصل الجيم والمسبح (لافتتاه القائمتان على وجهي عارضته)
+          realDoor(-1.25, -27, Math.PI / 2, 2.2, 2.2, 0.5, 1, false);
+          // باب فاصل السكن والسينما + لافتة «باب السكن» على وجهه الشرقي
+          dg = realDoor(15.5, 20, Math.PI / 2, 2.2, 2.2, 0.5, 1, false);
+          doorSign("باب السكن 🛏️", 2.6, 0.6, "#1e293b", "#eec27a", "#d97706", dg, 2.45, 1);
+          // بابا فاصلي الحديقة الشمالي والجنوبي عند النافورة
+          dg = realDoor(-35, -7.5, 0, 2.4, 2.2, 0.5, 1, false);
+          doorSign("باب الحديقة 🌳", 3.0, 0.66, "#1e293b", "#bbf7d0", "#16a34a", dg, 2.45, 1);
+          dg = realDoor(-35, 7.5, 0, 2.4, 2.2, 0.5, -1, false);
+          doorSign("باب الحديقة 🌳", 3.0, 0.66, "#1e293b", "#bbf7d0", "#16a34a", dg, 2.45, -1);
+          // باب فاصل المواقف الشمالي — لافتته من الشمال واللوح يفتح داخل المواقف
+          dg = realDoor(34.5, -10.25, 0, 2.2, 2.2, 0.5, 1, false);
+          doorSign("باب المواقف 🚗", 3.0, 0.66, "#1e293b", "#eec27a", "#d97706", dg, 2.45, -1);
         })();
 
         setTimeout(function () {
