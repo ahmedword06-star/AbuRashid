@@ -60,7 +60,7 @@
         -webkit-font-smoothing: antialiased;
       }
       button { font-family: inherit; cursor: pointer; }
-      .app { max-width: 1180px; margin: 0 auto; padding: 14px 14px 34px; }
+      .app { max-width: 1180px; margin: 0 auto; padding: 70px 14px calc(130px + env(safe-area-inset-bottom, 0px)); }
 
       /* ---------- Header ---------- */
       header.top {
@@ -90,21 +90,51 @@
       .seg button:focus-visible, .zbtn:focus-visible, .pill:focus-visible, .card:focus-visible, .stbtn:focus-visible, .closebtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .hint { color: var(--muted); font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; }
 
-      /* ---------- Page navigation (buttons open separate pages) ---------- */
-      .pagenav {
-        position: sticky; top: 8px; z-index: 40;
-        display: flex; flex-wrap: wrap; gap: 8px;
-        background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
-        padding: 8px; box-shadow: var(--shadow); margin: 2px 0 14px;
+      /* ---------- Page navigation: hamburger button + side drawer ---------- */
+      .menubtn {
+        position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 12px; z-index: 70;
+        width: 50px; height: 50px; border-radius: 14px; border: 1px solid var(--navy-2);
+        background: var(--navy); color: #fff; font-size: 25px; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: var(--shadow); -webkit-tap-highlight-color: transparent;
       }
+      .menubtn:active { transform: scale(.95); }
+      .menubtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .scrim {
+        position: fixed; inset: 0; z-index: 80;
+        background: rgba(24, 16, 6, .48);
+      }
+      .scrim[hidden] { display: none !important; }
+      .drawer {
+        position: fixed; top: 0; right: 0; z-index: 90;
+        width: min(320px, 86vw); height: 100dvh;
+        background: var(--panel); border-inline-end: 1px solid var(--line);
+        box-shadow: -14px 0 34px rgba(60, 40, 8, .25);
+        transform: translateX(110%); visibility: hidden;
+        transition: transform .32s ease, visibility 0s linear .32s;
+        display: flex; flex-direction: column;
+        padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 18px;
+        overflow-y: auto; -webkit-overflow-scrolling: touch;
+      }
+      .drawer.open { transform: translateX(0); visibility: visible; transition: transform .32s ease; }
+      @media (prefers-reduced-motion: reduce) { .drawer { transition: none; } .menubtn:active { transform: none; } }
+      .drawer-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+      .drawer-title { font-size: 18px; font-weight: 700; }
+      .drawer-close {
+        margin-inline-start: auto; width: 42px; height: 42px; flex: none;
+        border-radius: 11px; border: 1px solid var(--line); background: var(--panel-2);
+        color: var(--ink); font-size: 17px; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .drawer-close:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .pagenav { display: flex; flex-direction: column; gap: 8px; }
       .pagenav button {
-        flex: 1 1 30%; border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink);
-        border-radius: 12px; padding: 10px 10px; min-height: 50px;
-        font-size: 15.5px; font-weight: 700;
-        display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+        width: 100%; border: 1.5px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 12px; padding: 10px 14px; min-height: 52px;
+        font-size: 16px; font-weight: 700; text-align: start;
+        display: flex; align-items: center; gap: 9px;
         transition: background .2s, color .2s;
       }
-      @media (min-width: 900px) { .pagenav button { flex: 1 1 0; } }
       .pagenav button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
       .pagenav button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       [data-page][hidden] { display: none !important; }
@@ -117,7 +147,7 @@
         height: min(74vh, 660px); min-height: 430px;
         background: #dceefb; box-shadow: var(--shadow);
         border: 1px solid var(--line);
-        touch-action: none; user-select: none; -webkit-user-select: none;
+        touch-action: pan-y; user-select: none; -webkit-user-select: none;
       }
       .stage canvas { display: block; width: 100%; height: 100%; }
       #labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -176,6 +206,39 @@
       .quicknav button:active { background: var(--gold); border-color: var(--gold); }
       .quicknav button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       @media (max-width: 640px) { .quicknav button { flex: 1 1 21%; font-size: 13px; padding: 8px 5px; } }
+
+      /* ---------- التنقل السريع داخل درج يسار: زر ☰ يسار يخفي الأزرار عن الواجهة ---------- */
+      .qnbtn {
+        position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 12px; z-index: 70;
+        width: 50px; height: 50px; border-radius: 14px; border: 1px solid var(--navy-2);
+        background: var(--navy); color: #fff; font-size: 25px; line-height: 1;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: var(--shadow); -webkit-tap-highlight-color: transparent;
+      }
+      .qnbtn:active { transform: scale(.95); }
+      .qnbtn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      .qnbtn[hidden] { display: none !important; }
+      @media (prefers-reduced-motion: reduce) { .qnbtn:active { transform: none; } }
+      .drawer-left {
+        left: 0; right: auto;
+        border-inline-end: none; border-inline-start: 1px solid var(--line);
+        box-shadow: 14px 0 34px rgba(60, 40, 8, .25);
+        transform: translateX(-110%);
+      }
+      .drawer-left.open { transform: translateX(0); }
+      #qnDrawer .quicknav {
+        flex-direction: column; flex-wrap: nowrap; align-items: stretch;
+        background: transparent; border: 0; border-radius: 0; box-shadow: none;
+        padding: 0; margin: 0;
+      }
+      #qnDrawer .quicknav .qn-label { display: none; }
+      #qnDrawer .quicknav button {
+        flex: none; width: 100%;
+        background: var(--panel-2); color: var(--ink); border: 1.5px solid var(--line);
+        border-radius: 12px; padding: 10px 14px; min-height: 50px;
+        font-size: 15.5px; justify-content: flex-start; text-align: start; white-space: normal;
+      }
+      #qnDrawer .quicknav button:active { background: var(--gold); border-color: var(--gold); color: #fff; }
 
       /* ---------- Detail panel ---------- */
       .detail {
@@ -520,7 +583,7 @@
       @media (prefers-color-scheme: dark) { .court-line.plaintiff { background: #14251a; } .court-line.defendant { background: #2a1717; } }
       .court-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
       /* ---------- قاعة المحكمة ثلاثية الأبعاد ---------- */
-      .court-stage { position: relative; height: min(64vh, 580px); min-height: 400px; background: #dceefb; touch-action: none; user-select: none; -webkit-user-select: none; }
+      .court-stage { position: relative; height: min(64vh, 580px); min-height: 400px; background: #dceefb; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
       .court-stage canvas { display: block; width: 100%; height: 100%; }
       #courtLabels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
       #courtLabels .pill { pointer-events: none; }
@@ -651,48 +714,62 @@
         </div>
       </header>
 
-      <nav class="pagenav" aria-label="صفحات الشركة">
-        <button type="button" data-nav="home" aria-pressed="true">🏢 المكتب والموظفون</button>
-        <button type="button" data-nav="contact" aria-pressed="false">📞 مركز الاتصال</button>
-        <button type="button" data-nav="finance" aria-pressed="false">💰 مالية الشركة</button>
-        <button type="button" data-nav="trade" aria-pressed="false">🪙 التداول</button>
-        <button type="button" data-nav="rooms" aria-pressed="false">🚪 غرف الموظفين</button>
-        <button type="button" data-nav="accounts" aria-pressed="false">💼 حسابات الشركة</button>
-        <button type="button" data-nav="court" aria-pressed="false">⚖️ المحكمة</button>
-        <button type="button" data-nav="clinic" aria-pressed="false">🏥 العيادة</button>
-        <button type="button" data-nav="meet" aria-pressed="false">📋 غرفة الاجتماعات</button>
-        <button type="button" data-nav="life" aria-pressed="false">🌟 شؤون الموظفين</button>
-        <button type="button" data-nav="news" aria-pressed="false">📰 صحيفة الشركة</button>
-      </nav>
+      <button type="button" class="menubtn" id="menuBtn" aria-label="فتح قائمة أقسام الشركة" aria-expanded="false" aria-controls="mainDrawer">☰</button>
+      <button type="button" class="qnbtn" id="qnBtn" data-page="home" aria-label="فتح قائمة التنقل السريع" aria-expanded="false" aria-controls="qnDrawer">☰</button>
+      <div class="scrim" id="drawerScrim" hidden></div>
+      <aside class="drawer" id="mainDrawer" aria-label="قائمة أقسام الشركة" aria-hidden="true">
+        <div class="drawer-head">
+          <span class="drawer-title">🧭 أقسام الشركة</span>
+          <button type="button" class="drawer-close" id="drawerClose" aria-label="إغلاق القائمة">✕</button>
+        </div>
+        <nav class="pagenav" aria-label="صفحات الشركة">
+          <button type="button" data-nav="home" aria-pressed="true">🏢 المكتب والموظفون</button>
+          <button type="button" data-nav="contact" aria-pressed="false">📞 مركز الاتصال</button>
+          <button type="button" data-nav="finance" aria-pressed="false">💰 مالية الشركة</button>
+          <button type="button" data-nav="trade" aria-pressed="false">🪙 التداول</button>
+          <button type="button" data-nav="rooms" aria-pressed="false">🚪 غرف الموظفين</button>
+          <button type="button" data-nav="accounts" aria-pressed="false">💼 حسابات الشركة</button>
+          <button type="button" data-nav="court" aria-pressed="false">⚖️ المحكمة</button>
+          <button type="button" data-nav="clinic" aria-pressed="false">🏥 العيادة</button>
+          <button type="button" data-nav="meet" aria-pressed="false">📋 غرفة الاجتماعات</button>
+          <button type="button" data-nav="life" aria-pressed="false">🌟 شؤون الموظفين</button>
+          <button type="button" data-nav="news" aria-pressed="false">📰 صحيفة الشركة</button>
+        </nav>
+      </aside>
+
+      <div class="scrim" id="qnScrim" hidden></div>
+      <aside class="drawer drawer-left" id="qnDrawer" aria-label="قائمة التنقل السريع" aria-hidden="true">
+        <div class="drawer-head">
+          <span class="drawer-title">🧭 التنقل السريع</span>
+          <button type="button" class="drawer-close" id="qnClose" aria-label="إغلاق قائمة التنقل السريع">✕</button>
+        </div>
+        <nav class="quicknav" data-page="home" aria-label="التنقل السريع في الشركة">
+          <span class="qn-label">🧭 التنقل السريع:</span>
+          <button type="button" data-dest="offices">🏢 المكاتب</button>
+          <button type="button" data-dest="cafe">☕ المقهى</button>
+          <button type="button" data-dest="dorm">🏠 السكن</button>
+          <button type="button" data-dest="parking">🚗 المواقف</button>
+          <button type="button" data-dest="gym">🏋️ الجيم</button>
+          <button type="button" data-dest="pool">🏊 المسبح</button>
+          <button type="button" data-dest="garden">🌳 الحديقة</button>
+          <button type="button" data-dest="cinema">🎬 السينما</button>
+          <button type="button" data-dest="mosque">🕌 المسجد</button>
+          <button type="button" data-dest="gate">🛡️ البوابة</button>
+          <button type="button" data-dest="wc">🚻 الحمامات</button>
+          <button type="button" data-dest="court">⚖️ المحكمة</button>
+          <button type="button" data-dest="clinic">🏥 العيادة</button>
+          <button type="button" data-dest="jail">⛓️ السجن</button>
+          <button type="button" data-dest="meeting">📋 الاجتماعات</button>
+          <button type="button" data-dest="games">🎮 الألعاب</button>
+          <button type="button" data-dest="cat">🐱 القطو</button>
+        </nav>
+      </aside>
 
       <div class="modebar" data-page="home">
         <span class="autotime" id="autoTimeBadge">🕐 الوقت تلقائي حسب جوالك…</span>
         <button type="button" class="btn-navy" id="inspectBtn" style="min-height:44px;padding:10px 18px;border-radius:999px">🕵️ تفتيش مفاجئ</button>
-        <span class="hint">🧭 شريط «التنقل السريع» تحت يطيّرك لأي مكان في الشركة بضغطة وحدة — أو اسحب للتدوير حول المكتب ٣٦٠°، ولوحة 🎥 أسفل المكتب تحرّك الكاميرا وتقرّبها وتبعّدها (أو بأسهم لوحة المفاتيح)، واضغط على أي موظف لعرض بطاقته</span>
       </div>
 
-      <div class="shift-bar" data-page="home" role="status"><span class="sdot" id="shiftDot"></span><span id="shiftText">🕐 دوام الشركة: …</span><span class="sb-sched">جدول الدوام: ٨ص–٢ظ على المكاتب · ٢–٥م بريك (نوم في السكن + جيم ومسبح وحديقة وسينما وألعاب) · ٥م–١٢ل على المكاتب · ١٢ل–٨ص نوم في سكن الموظفين 🏠 · 🕌 الصلوات في مسجد الشركة بإمامة شيخ خالد: الفجر ٥:٢٢ · الظهر ١٢:٠٦ · العصر ٣:٠٨ · المغرب ٥:٢٨ · العشاء ٦:٥٧ — الفريق يصلي ١٠ دقائق ويرجع لشغله، وقشعوب يحرس البوابة</span></div>
-
-      <nav class="quicknav" data-page="home" aria-label="التنقل السريع في الشركة">
-        <span class="qn-label">🧭 التنقل السريع:</span>
-        <button type="button" data-dest="offices">🏢 المكاتب</button>
-        <button type="button" data-dest="cafe">☕ المقهى</button>
-        <button type="button" data-dest="dorm">🏠 السكن</button>
-        <button type="button" data-dest="parking">🚗 المواقف</button>
-        <button type="button" data-dest="gym">🏋️ الجيم</button>
-        <button type="button" data-dest="pool">🏊 المسبح</button>
-        <button type="button" data-dest="garden">🌳 الحديقة</button>
-        <button type="button" data-dest="cinema">🎬 السينما</button>
-        <button type="button" data-dest="mosque">🕌 المسجد</button>
-        <button type="button" data-dest="gate">🛡️ البوابة</button>
-        <button type="button" data-dest="wc">🚻 الحمامات</button>
-        <button type="button" data-dest="court">⚖️ المحكمة</button>
-        <button type="button" data-dest="clinic">🏥 العيادة</button>
-        <button type="button" data-dest="jail">⛓️ السجن</button>
-        <button type="button" data-dest="meeting">📋 الاجتماعات</button>
-        <button type="button" data-dest="games">🎮 الألعاب</button>
-        <button type="button" data-dest="cat">🐱 القطو</button>
-      </nav>
 
       <section class="stage" id="stage" data-page="home" aria-label="المكتب الافتراضي ثلاثي الأبعاد">
         <div id="labels"></div>
@@ -2004,10 +2081,15 @@
       }
       var pointers = new Map();
       var dragMoved = 0, lastPinch = 0;
+      // قفل اتجاه السحبة: سحبة عمودية = تمرير الصفحة، وغيرها = تدوير الكاميرا —
+      // عشان المستخدم يقدر يمرّر الصفحة من فوق المكتب نفسه ولا يعلق عند المشهد
+      var gestMode = null, gestX = 0, gestY = 0;
       var cvs = renderer.domElement;
       cvs.addEventListener("pointerdown", function (e) {
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         dragMoved = 0; camGoal = null; spinLeft = 0;
+        if (pointers.size === 1) { gestMode = null; gestX = e.clientX; gestY = e.clientY; }
+        else { gestMode = "rot"; }
         cvs.setPointerCapture(e.pointerId);
       });
       cvs.addEventListener("pointermove", function (e) {
@@ -2017,6 +2099,17 @@
         pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
         if (pointers.size === 1) {
           dragMoved += Math.abs(dx) + Math.abs(dy);
+          if (gestMode === "scroll") { window.scrollBy(0, -dy); return; }
+          if (!gestMode) {
+            var tdx = e.clientX - gestX, tdy = e.clientY - gestY;
+            if (Math.max(Math.abs(tdx), Math.abs(tdy)) < 12) return;
+            if (Math.abs(tdy) > Math.abs(tdx) * 1.25) { gestMode = "scroll"; window.scrollBy(0, -tdy); return; }
+            gestMode = "rot";
+            cam.theta -= tdx * 0.0052;
+            cam.phi -= tdy * 0.0042;
+            clampCam();
+            return;
+          }
           cam.theta -= dx * 0.0052;
           cam.phi -= dy * 0.0042;
           clampCam();
@@ -2032,10 +2125,11 @@
         var wasTap = pointers.size === 1 && dragMoved < 7;
         pointers.delete(e.pointerId);
         if (pointers.size < 2) lastPinch = 0;
+        if (!pointers.size) gestMode = null;
         if (wasTap) tapSelect(e);
       }
       cvs.addEventListener("pointerup", endPointer);
-      cvs.addEventListener("pointercancel", function (e) { pointers.delete(e.pointerId); lastPinch = 0; });
+      cvs.addEventListener("pointercancel", function (e) { pointers.delete(e.pointerId); lastPinch = 0; if (!pointers.size) gestMode = null; });
       stage.addEventListener("wheel", function (e) {
         e.preventDefault();
         camGoal = null; spinLeft = 0;
@@ -4597,10 +4691,49 @@
           window.scrollTo(0, 0);
         }
         navBtns.forEach(function (b) {
-          b.addEventListener("click", function () { showPage(b.getAttribute("data-nav")); });
+          b.addEventListener("click", function () { showPage(b.getAttribute("data-nav")); setDrawer(false); });
         });
         window.__showPage = showPage;
         showPage("home");
+
+        /* ---------- قائمة الأقسام: زر ☰ يفتح درجاً من اليمين ---------- */
+        var drawer = document.getElementById("mainDrawer");
+        var scrim = document.getElementById("drawerScrim");
+        var menuBtn = document.getElementById("menuBtn");
+        var drawerCloseBtn = document.getElementById("drawerClose");
+        function setDrawer(open) {
+          if (!drawer) return;
+          drawer.classList.toggle("open", !!open);
+          drawer.setAttribute("aria-hidden", open ? "false" : "true");
+          if (scrim) scrim.hidden = !open;
+          if (menuBtn) menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          document.body.style.overflow = open ? "hidden" : "";
+        }
+        if (menuBtn) menuBtn.addEventListener("click", function () { setDrawer(!drawer.classList.contains("open")); });
+        if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", function () { setDrawer(false); });
+        if (scrim) scrim.addEventListener("click", function () { setDrawer(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setDrawer(false); });
+
+        /* ---------- قائمة التنقل السريع: زر ☰ يسار يفتح درجاً من اليسار ---------- */
+        var qnDrawer = document.getElementById("qnDrawer");
+        var qnScrim = document.getElementById("qnScrim");
+        var qnBtn = document.getElementById("qnBtn");
+        var qnCloseBtn = document.getElementById("qnClose");
+        function setQnDrawer(open) {
+          if (!qnDrawer) return;
+          qnDrawer.classList.toggle("open", !!open);
+          qnDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+          if (qnScrim) qnScrim.hidden = !open;
+          if (qnBtn) qnBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          document.body.style.overflow = open ? "hidden" : "";
+        }
+        if (qnBtn) qnBtn.addEventListener("click", function () { setDrawer(false); setQnDrawer(!qnDrawer.classList.contains("open")); });
+        if (qnCloseBtn) qnCloseBtn.addEventListener("click", function () { setQnDrawer(false); });
+        if (qnScrim) qnScrim.addEventListener("click", function () { setQnDrawer(false); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setQnDrawer(false); });
+        if (qnDrawer) qnDrawer.querySelectorAll("[data-dest]").forEach(function (b) {
+          b.addEventListener("click", function () { setQnDrawer(false); });
+        });
       })();
     </script>
     <script>
@@ -5321,10 +5454,14 @@
         }
         var pointers = new Map();
         var lastPinch = 0;
+        // قفل اتجاه السحبة مثل المكتب: عمودي = تمرير الصفحة، غيره = تدوير الكاميرا
+        var gestMode = null, gestX = 0, gestY = 0;
         var cvs = renderer.domElement;
         cvs.addEventListener("pointerdown", function (e) {
           pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
           camGoal = null;
+          if (pointers.size === 1) { gestMode = null; gestX = e.clientX; gestY = e.clientY; }
+          else { gestMode = "rot"; }
           try { cvs.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
         });
         cvs.addEventListener("pointermove", function (e) {
@@ -5333,6 +5470,17 @@
           var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
           pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
           if (pointers.size === 1) {
+            if (gestMode === "scroll") { window.scrollBy(0, -dy); return; }
+            if (!gestMode) {
+              var tdx = e.clientX - gestX, tdy = e.clientY - gestY;
+              if (Math.max(Math.abs(tdx), Math.abs(tdy)) < 12) return;
+              if (Math.abs(tdy) > Math.abs(tdx) * 1.25) { gestMode = "scroll"; window.scrollBy(0, -tdy); return; }
+              gestMode = "rot";
+              cam.theta -= tdx * 0.0052;
+              cam.phi -= tdy * 0.0042;
+              clampCam();
+              return;
+            }
             cam.theta -= dx * 0.0052;
             cam.phi -= dy * 0.0042;
             clampCam();
@@ -5343,7 +5491,7 @@
             lastPinch = d;
           }
         });
-        function endPointer(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = 0; }
+        function endPointer(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = 0; if (!pointers.size) gestMode = null; }
         cvs.addEventListener("pointerup", endPointer);
         cvs.addEventListener("pointercancel", endPointer);
         stageEl.addEventListener("wheel", function (e) {
@@ -5832,10 +5980,14 @@
         }
         var pointers = new Map();
         var lastPinch = 0;
+        // قفل اتجاه السحبة مثل المكتب: عمودي = تمرير الصفحة، غيره = تدوير الكاميرا
+        var gestMode = null, gestX = 0, gestY = 0;
         var cvs = renderer.domElement;
         cvs.addEventListener("pointerdown", function (e) {
           pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
           camGoal = null;
+          if (pointers.size === 1) { gestMode = null; gestX = e.clientX; gestY = e.clientY; }
+          else { gestMode = "rot"; }
           try { cvs.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
         });
         cvs.addEventListener("pointermove", function (e) {
@@ -5844,6 +5996,17 @@
           var dx = e.clientX - prev.x, dy = e.clientY - prev.y;
           pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
           if (pointers.size === 1) {
+            if (gestMode === "scroll") { window.scrollBy(0, -dy); return; }
+            if (!gestMode) {
+              var tdx = e.clientX - gestX, tdy = e.clientY - gestY;
+              if (Math.max(Math.abs(tdx), Math.abs(tdy)) < 12) return;
+              if (Math.abs(tdy) > Math.abs(tdx) * 1.25) { gestMode = "scroll"; window.scrollBy(0, -tdy); return; }
+              gestMode = "rot";
+              cam.theta -= tdx * 0.0052;
+              cam.phi -= tdy * 0.0042;
+              clampCam();
+              return;
+            }
             cam.theta -= dx * 0.0052;
             cam.phi -= dy * 0.0042;
             clampCam();
@@ -5854,7 +6017,7 @@
             lastPinch = d;
           }
         });
-        function endPointer(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = 0; }
+        function endPointer(e) { pointers.delete(e.pointerId); if (pointers.size < 2) lastPinch = 0; if (!pointers.size) gestMode = null; }
         cvs.addEventListener("pointerup", endPointer);
         cvs.addEventListener("pointercancel", endPointer);
         stageEl.addEventListener("wheel", function (e) {
