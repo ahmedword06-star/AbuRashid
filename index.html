@@ -1252,6 +1252,8 @@
         swim:    { label: "يسبح في المسبح 🏊", color: "#0284c7" },
         garden:  { label: "يستريح في الحديقة 🌳", color: "#16a34a" },
         cinema:  { label: "يتفرج في السينما 🎬", color: "#9333ea" },
+        cafe:    { label: "يشرب قهوته في المقهى ☕", color: "#b45309" },
+        fountain: { label: "يستريح عند ركن النافورة 🌿", color: "#16a34a" },
         onleave: { label: "في إجازة ✈️", color: "#0891b2" }
       };
       var EMPLOYEES = [
@@ -4188,10 +4190,18 @@
         "work-am": { dot: "#22c55e", text: "🟢 دوام صباحي الآن (٨ص – ٢ظ) — كل الموظفين على مكاتبهم في الشركة", cafe: "🏢 الدوام الصباحي شغّال — الموظفون على مكاتبهم، والمقهى يجهّز قهوة الصباح ☕" },
         "break": { dot: "#f59e0b", text: "🏖️ بريك الآن (٢ظ – ٥م) — الموظفون موزّعون على مرافق الشركة: نوم في السكن، تمرين في الجيم 🏋️، سباحة في المسبح 🏊، قعدة في الحديقة 🌳، فيلم في السينما 🎬، ولعب في غرفة الألعاب 🎮 — والمدير التنفيذي نايم في سريره الذهبي 💤", cafe: "🏖️ وقت البريك — الفريق موزّع بين السكن والجيم والمسبح والحديقة والسينما وغرفة الألعاب، والمدير نايم في سريره الذهبي بالسكن 💤 ويرجعون لمكاتبهم الساعة ٥." },
         "work-pm": { dot: "#22c55e", text: "🟢 دوام مسائي الآن (٥م – ١٢ل) — الموظفون رجعوا لمكاتبهم", cafe: "🏢 الدوام المسائي بدأ — الموظفون رجعوا لمكاتبهم بعد البريك." },
-        "sleep": { dot: "#818cf8", text: "🌙 وقت النوم الآن (١٢ل – ٨ص) — الموظفون والمدير التنفيذي نائمون في سكن الموظفين 💤", cafe: "🌙 الشركة هادئة — الموظفون والمدير التنفيذي نايمين في السكن، والدوام يبدأ الساعة ٨ الصباح." }
+        "sleep": { dot: "#818cf8", text: "🌙 وقت النوم الآن (١٢ل – ٨ص) — الموظفون والمدير التنفيذي نائمون في سكن الموظفين 💤", cafe: "🌙 الشركة هادئة — الموظفون والمدير التنفيذي نايمين في السكن، والدوام يبدأ الساعة ٨ الصباح." },
+        "weekend": { dot: "#ec4899", text: "🎉 عطلة نهاية الأسبوع اليوم — اليوم أوف، الموظفون مرتاحون في مرافق الشركة طول اليوم: حديقة 🌳، سينما 🎬، مسبح 🏊، جيم 🏋️، ألعاب 🎮، مقهى ☕، وركن النافورة 🌿 — والمدير التنفيذي يستريح معهم في الحديقة", cafe: "🎉 اليوم أوف — الفريق كله في إجازة ومرتاح في المرافق، والمقهى مفتوح للقهوة والراحة ☕" }
       };
+      // عطلة نهاية الأسبوع في عُمان: الجمعة والسبت — فحص مركزي واحد تستخدمه كل السكربتات
+      function isWeekendDay() {
+        var d = new Date().getDay();
+        return d === 5 || d === 6;
+      }
+      window.__isWeekendDay = isWeekendDay;
       function shiftPhase() {
         var h = new Date().getHours();
+        if (isWeekendDay() && h >= 8) return "weekend";
         if (h >= 8 && h < 14) return "work-am";
         if (h >= 14 && h < 17) return "break";
         if (h >= 17) return "work-pm";
@@ -4266,6 +4276,8 @@
         emp._person.rotation.x = 0;
         emp._person.position.y = emp._baseY;
       }
+      var SCHED_NORMAL = "جدول الدوام: ٨ص–٢ظ على المكاتب · ٢–٥م بريك (نوم في السكن + جيم ومسبح وحديقة وسينما وألعاب) · ٥م–١٢ل على المكاتب · ١٢ل–٨ص نوم في سكن الموظفين 🏠 · 🕌 الصلوات في مسجد الشركة بإمامة شيخ خالد: الفجر ٥:٢٢ · الظهر ١٢:٠٦ · العصر ٣:٠٨ · المغرب ٥:٢٨ · العشاء ٦:٥٧ — الفريق يصلي ١٠ دقائق ويرجع لشغله، وقشعوب يحرس البوابة";
+      var SCHED_WEEKEND = "🎉 عطلة نهاية الأسبوع (جمعة وسبت): اليوم أوف — بدون شغل، الموظفون مرتاحون في المرافق طول اليوم: حديقة 🌳 · سينما 🎬 · مسبح 🏊 · جيم 🏋️ · ألعاب 🎮 · مقهى ☕ · ركن النافورة 🌿 · والليل نوم في السكن 🏠 · 🕌 الصلوات في مسجد الشركة بإمامة شيخ خالد: الفجر ٥:٢٢ · الظهر ١٢:٠٦ · العصر ٣:٠٨ · المغرب ٥:٢٨ · العشاء ٦:٥٧ — الفريق يصلي ١٠ دقائق ويرجع لمكانه، وقشعوب يحرس البوابة";
       function updateShiftBar(phase) {
         var info = SHIFT_INFO[phase];
         if (!info) return;
@@ -4273,6 +4285,8 @@
         if (st) st.textContent = info.text;
         var dot = document.getElementById("shiftDot");
         if (dot) dot.style.background = info.dot;
+        var sched = document.querySelector(".shift-bar .sb-sched");
+        if (sched) sched.textContent = (phase === "weekend") ? SCHED_WEEKEND : SCHED_NORMAL;
       }
       function applyShift(phase, instant) {
         currentShift = phase;
@@ -4285,7 +4299,7 @@
         // وقت البريك: ثلاثة موظفين (يتبدلون كل يوم) يروحون غرفة الألعاب بدل النوم —
         // من موظفي المكاتب فقط: موظفو المرافق (غطاس وبستان وعضلات ورقيب) يبقون في مرافقهم يديرونها
         var breakGamers = {};
-        if (phase === "break") {
+        if (phase === "break" || phase === "weekend") {
           var doy = Math.floor(Date.now() / 86400000);
           var officeOnly = ROOM_WORKERS.filter(function (e) { return !e.facility; });
           [0, 3, 5].forEach(function (off) {
@@ -4296,7 +4310,7 @@
         window.__breakGamers = breakGamers;
         // مرافق البريك الجديدة (جيم/مسبح/حديقة/سينما): توزيعها يحسبه قسم المرافق
         // وينشره في window.__breakSpots — كل موظف له مكانه وحالته وطريقه
-        var breakSpots = (phase === "break" && window.__breakSpots) ? window.__breakSpots : {};
+        var breakSpots = ((phase === "break" || phase === "weekend") && window.__breakSpots) ? window.__breakSpots : {};
         ROOM_WORKERS.forEach(function (emp, idx) {
           wakeUp(emp);
           if (emp._onLeave) {
@@ -4347,32 +4361,60 @@
             else if (emp._atHousing) shiftTrips.push(tripFromHousing(emp));
             else { var tr = tripHomeArc(emp); tr.onDone = snapHome(emp); shiftTrips.push(tr); }
             emp._atHousing = false;
-          } else if (phase === "break" && breakGamers[emp.id]) {
-            // لاعب البريك: يروح غرفة الألعاب (بينج بونج وأركيد) بدل سريره في السكن
+          } else if ((phase === "break" || phase === "weekend") && breakGamers[emp.id]) {
+            // لاعب البريك/العطلة: يروح غرفة الألعاب (بينج بونج وأركيد) بدل سريره في السكن
             setStatus(emp, "gaming");
+            var gWasHousing = !!emp._atHousing;
             emp._atHousing = false;
             var gsp = (window.__gameSpots && window.__gameSpots[emp.id]) || { x: 11.5, z: 10.6 };
             if (instant) placeAt(emp, gsp, Math.PI);
-            else shiftTrips.push({ emp: emp, seg: 0, path: [
-              { x: emp._person.position.x, z: emp._person.position.z },
-              ringPt(emp._person.position.x, emp._person.position.z),
-              { x: gsp.x, z: gsp.z }
-            ] });
-          } else if (phase === "break" && breakSpots[emp.id]) {
-            // نشاط بريك: يروح مرفقه (جيم/مسبح/حديقة/سينما) ويمارس نشاطه لين يرجع الدوام
+            else {
+              var gpath;
+              if (gWasHousing) {
+                // من السرير عبر مخرج السكن وباب الحديقة عشان ما يقطع الجدران
+                gpath = [
+                  { x: emp._person.position.x, z: emp._person.position.z },
+                  { x: -35, z: 17 }, { x: -35, z: 11.5 }, { x: -35, z: 9.5 }, { x: -35, z: 7.5 }, { x: -35, z: 6.6 },
+                  { x: -26.5, z: 6.6 }, { x: -26.5, z: 0 }, { x: -21.5, z: 0 },
+                  ringPt(gsp.x, gsp.z),
+                  { x: gsp.x, z: gsp.z }
+                ];
+              } else {
+                gpath = [
+                  { x: emp._person.position.x, z: emp._person.position.z },
+                  ringPt(emp._person.position.x, emp._person.position.z),
+                  { x: gsp.x, z: gsp.z }
+                ];
+              }
+              shiftTrips.push({ emp: emp, seg: 0, path: gpath });
+            }
+          } else if ((phase === "break" || phase === "weekend") && breakSpots[emp.id]) {
+            // نشاط بريك/عطلة: يروح مرفقه (جيم/مسبح/حديقة/سينما/مقهى/نافورة) ويمارس نشاطه لين يرجع الدوام
             var bs = breakSpots[emp.id];
             setStatus(emp, bs.status);
+            var bWasHousing = !!emp._atHousing;
             emp._atHousing = false;
             var bdest = { x: bs.x, z: bs.z };
             if (instant) {
               placeAt(emp, bdest, bs.rot || 0);
               if (window.__breakPose) window.__breakPose(emp, bs);
             } else {
-              var bpath = [
-                { x: emp._person.position.x, z: emp._person.position.z },
-                ringPt(emp._person.position.x, emp._person.position.z),
-                ringPt(bs.x, bs.z)
-              ];
+              var bpath;
+              if (bWasHousing) {
+                // من السرير عبر مخرج السكن وباب الحديقة عشان ما يقطع الجدران
+                bpath = [
+                  { x: emp._person.position.x, z: emp._person.position.z },
+                  { x: -35, z: 17 }, { x: -35, z: 11.5 }, { x: -35, z: 9.5 }, { x: -35, z: 7.5 }, { x: -35, z: 6.6 },
+                  { x: -26.5, z: 6.6 }, { x: -26.5, z: 0 }, { x: -21.5, z: 0 },
+                  ringPt(bs.x, bs.z)
+                ];
+              } else {
+                bpath = [
+                  { x: emp._person.position.x, z: emp._person.position.z },
+                  ringPt(emp._person.position.x, emp._person.position.z),
+                  ringPt(bs.x, bs.z)
+                ];
+              }
               (bs.mids || []).forEach(function (m) { bpath.push({ x: m.x, z: m.z }); });
               bpath.push(bdest);
               shiftTrips.push({ emp: emp, seg: 0, path: bpath, onDone: (function (e, b) {
@@ -4412,6 +4454,30 @@
               ], onDone: function () { ceoEmp._person.rotation.y = 0; syncCeo(); } };
               ceoEmp._atHousing = false;
             }
+          } else if (phase === "weekend") {
+            // عطلة نهاية الأسبوع: المدير التنفيذي يستريح في الحديقة مع فريقه — ما ينام في سريره الذهبي طول اليوم
+            setStatus(ceoEmp, "garden");
+            ceoEmp._atHousing = false;
+            var gdest = { x: -32.7, z: 2.7 };
+            if (instant) {
+              ceoEmp._baseY = ceoGroundY(gdest.x, gdest.z);
+              placeAt(ceoEmp, gdest, -2.35);
+              syncCeo();
+            } else {
+              var gp = ceoEmp._person.position;
+              var gpath = [{ x: gp.x, z: gp.z }];
+              if (gp.x < -24 && gp.z > 10 && gp.z < 28) {
+                // في السكن: عبر مخرج السكن وباب الحديقة
+                gpath.push(
+                  { x: -35, z: 17 }, { x: -35, z: 11.5 }, { x: -35, z: 9.5 }, { x: -35, z: 7.5 }, { x: -35, z: 6.6 },
+                  { x: -26.5, z: 6.6 }, { x: -26.5, z: 0 }
+                );
+              } else {
+                gpath.push(ringPt(gp.x, gp.z), { x: -21.5, z: 0 }, { x: -26.5, z: 0 });
+              }
+              gpath.push({ x: gdest.x, z: gdest.z });
+              ceoTrip = { emp: ceoEmp, seg: 0, path: gpath, onDone: function () { ceoEmp._person.rotation.y = -2.35; syncCeo(); } };
+            }
           } else {
             setStatus(ceoEmp, "sleeping");
             var cdest = { x: CEO_BED.x, z: CEO_BED.z + 0.72 };
@@ -4429,6 +4495,11 @@
         updateShiftBar(phase);
         var info = SHIFT_INFO[phase];
         if (info && info.cafe) setCafeText(info.cafe);
+        if (phase === "weekend") {
+          setVisStatus("🎉 اليوم عطلة نهاية الأسبوع — ما فيه مراجعين اليوم، والموظفون كلهم في إجازة ومرتاحون في المرافق 🌳🎬🏊");
+        } else if (isWorkPhase(phase)) {
+          setVisStatus("باب الشركة مفتوح — المراجعون يدخلون ويطلعون طول الدوام، ينتظرون في الصالة، وناشع يستقبلهم ويوديهم للمكتب الصح، وكل مراجع ينخدم يرفع سمعة الشركة.");
+        }
       }
       function updateShiftTrips(dt, t) {
         for (var i = shiftTrips.length - 1; i >= 0; i--) {
@@ -7263,7 +7334,9 @@
         }
         function startMeeting(topic) {
           if (meeting) { if (meetHint) meetHint.textContent = "في اجتماع شغال الحين — انتظر يخلص أو ارجع بعد شوي."; return; }
-          if (!O3.isWork()) { if (meetHint) meetHint.textContent = "الفريق برّا الدوام الحين (بريك/نوم) — الاجتماعات تنعقد وقت الدوام: ٨ص–٢ظ و٥م–١٢ل."; return; }
+          if (!O3.isWork()) { if (meetHint) meetHint.textContent = (window.__isWeekendDay && window.__isWeekendDay())
+            ? "🎉 اليوم عطلة نهاية الأسبوع — الفريق في إجازة ومرتاح في المرافق، والاجتماعات تنعقد وقت الدوام: ٨ص–٢ظ و٥م–١٢ل (الأحد–الخميس)."
+            : "الفريق برّا الدوام الحين (بريك/نوم) — الاجتماعات تنعقد وقت الدوام: ٨ص–٢ظ و٥م–١٢ل."; return; }
           var chosen = workers().filter(function (e) { return meetSelected[e.id]; });
           if (!chosen.length) { if (meetHint) meetHint.textContent = "ما اخترت أحد يا مدير — اختر الموظفين اللي عندهم المشكلة من قائمة الحضور فوق، أو اضغط «دعوة الكل»."; return; }
           var attendees = chosen.filter(function (e) { return freeWorker(e); });
@@ -7553,7 +7626,7 @@
           ];
           order.forEach(function (id, i) { window.__gameSpots[id] = spots[i]; });
           // إذا فتحت الصفحة وقت البريك، اللاعبون وُضعوا في نقطة افتراضية — انقلهم لمقاعدهم
-          if (O3.phase() === "break" && window.__breakGamers) {
+          if ((O3.phase() === "break" || O3.phase() === "weekend") && window.__breakGamers) {
             Object.keys(window.__breakGamers).forEach(function (id) {
               var e = empById(id);
               if (e && window.__gameSpots[id]) O3.placeAt(e, window.__gameSpots[id], Math.PI);
@@ -7655,6 +7728,12 @@
           { x: -32.7, z: 2.7, rot: -2.35 }, { x: -37.3, z: -2.7, rot: 0.75 },
           { x: -32.9, z: -3.4, rot: -Math.PI / 2 }
         ];
+        var CAFE_SPOTS = [
+          { x: -3.4, z: 7.0, rot: Math.PI }, { x: 3.4, z: 7.0, rot: Math.PI }
+        ];
+        var FOUNTAIN_SPOTS = [
+          { x: -29.35, z: -22.6, rot: -Math.PI / 2 }, { x: -35.65, z: -22.6, rot: Math.PI / 2 }
+        ];
         var CINEMA_SPOTS = [
           { x: 31.5, z: -31.2, rot: Math.PI }, { x: 34.5, z: -31.2, rot: Math.PI }, { x: 37.5, z: -31.2, rot: Math.PI },
           { x: 31.5, z: -28.6, rot: Math.PI }, { x: 34.5, z: -28.6, rot: Math.PI }, { x: 37.5, z: -28.6, rot: Math.PI }
@@ -7682,6 +7761,11 @@
               { kind: "garden", status: "garden", spots: GARDEN_SPOTS, mids: [{ x: -21.5, z: 0 }, { x: -26.5, z: 0 }], pick: doy % GARDEN_SPOTS.length },
               { kind: "cinema", status: "cinema", spots: CINEMA_SPOTS, mids: [{ x: 22, z: -2 }, { x: 26.5, z: -2 }, { x: 26.5, z: -8.5 }, { x: 34.5, z: -8.5 }, { x: 34.5, z: -12 }, { x: 34.5, z: -22.4 }], pick: doy % CINEMA_SPOTS.length }
             ];
+            // عطلة نهاية الأسبوع: المقهى وركن النافورة ينضمان للتوزيع — سبعة مرافق بدل خمسة
+            if (window.__isWeekendDay && window.__isWeekendDay()) {
+              plan.push({ kind: "cafe", status: "cafe", spots: CAFE_SPOTS, mids: [], pick: doy % CAFE_SPOTS.length });
+              plan.push({ kind: "fountain", status: "fountain", spots: FOUNTAIN_SPOTS, mids: [{ x: -21.5, z: 0 }, { x: -26.5, z: 0 }, { x: -26.2, z: -17.7 }], pick: doy % FOUNTAIN_SPOTS.length });
+            }
             ordered.forEach(function (emp, i) {
               var p = plan[i % plan.length];
               var s = p.spots[p.pick];
@@ -7710,7 +7794,7 @@
           }
         };
         // إذا فتحت الصفحة وقت البريك، جدول الدوام وضعهم في الأسرّة — انقلهم لمرافقهم
-        if (O3.phase() === "break" && window.__breakSpots) {
+        if ((O3.phase() === "break" || O3.phase() === "weekend") && window.__breakSpots) {
           Object.keys(window.__breakSpots).forEach(function (id) {
             var emp = empById(id), entry = window.__breakSpots[id];
             if (!emp || emp._jailed || emp._onLeave) return;
@@ -8040,10 +8124,10 @@
               if (now - filmLast > 700) {
                 filmLast = now;
                 drawFilm(filmFrame++);
-                if (O3.phase() !== "break") EMPLOYEES.forEach(function (e) { if (e._actKind) delete e._actKind; });
+                if (O3.phase() !== "break" && O3.phase() !== "weekend") EMPLOYEES.forEach(function (e) { if (e._actKind) delete e._actKind; });
               }
             }
-            if (O3.phase() === "break" && !reduceMotion) {
+            if ((O3.phase() === "break" || O3.phase() === "weekend") && !reduceMotion) {
               EMPLOYEES.forEach(function (emp) {
                 if (emp._actKind === "gym" && emp._sleeping) {
                   emp._arms[0].rotation.x = -0.85 + Math.sin(t * 2.8 + emp.pos.x) * 0.5;
